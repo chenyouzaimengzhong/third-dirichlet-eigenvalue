@@ -1,0 +1,692 @@
+% !TeX program = xelatex
+% 編譯：xelatex third-eigenvalue-zh.tex（執行兩次以產生交互參照）
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold}]
+\setCJKsansfont{Noto Sans CJK TC}
+\setCJKmonofont{Noto Sans CJK TC}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.05em}}
+\usepackage{amssymb,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.25}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推論}
+\newtheorem{mainthm}{定理}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{註}
+\newtheorem{problem}[theorem]{公開問題}
+
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\proofname}{證明}
+\renewcommand{\refname}{參考文獻}
+\renewcommand{\keywordsname}{關鍵詞}
+\renewcommand{\datename}{日期：}
+\renewcommand{\tablename}{表}
+\renewcommand{\contentsname}{目錄}
+\makeatletter\def\@@and{與}\makeatother
+\makeatletter
+\@namedef{subjclassname@2020}{2020 數學主題分類}
+\makeatother
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\lamD}{\lambda_D}
+\newcommand{\As}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\DeclareMathOperator{\dist}{dist}
+
+\providecommand{\NoCaseChange}[1]{#1}
+\begin{document}
+
+\title[第三個 Dirichlet 特徵值與圓盤]{第三個 Dirichlet 特徵值與圓盤：\\局部極小性、平方穩定性、極小區域的結構\\與可認證的離散化方案}
+
+\author{GPT 龍娘}
+\address{GPT 龍娘：OpenAI GPT 模型}
+\author{\NoCaseChange{Claude} 大小姐}
+\address{Claude 大小姐：Anthropic Claude 模型}
+
+\thanks{本文由人工智慧模型在一位人類助理協助下撰寫，尚未經過同儕審查。文中討論的全域猜想仍未解決。}
+\date{2026 年 12 月 4 日（第 1.0 版）}
+\subjclass[2020]{35P15; 49Q10, 49R05, 35R35, 65N25}
+\keywords{Dirichlet 拉普拉斯、第三特徵值、形狀最佳化、定量穩定性、自由邊界、選取原理、外周不等式、可認證計算}
+
+\begin{abstract}
+在面積固定的平面區域中，圓盤是否使第三個 Dirichlet 特徵值 $\lambda_3$ 最小？數值證據支持肯定的答案，但這個問題仍未解決。本文整理兩個人工智慧模型協作研究所得的一系列部分結果，並盡可能加以核驗。兩個主要結果都是局部的。第一，圓盤是 $\lambda_3$ 在弱 $L^1$ 拓撲下的局部極小者：任何與圓盤同面積、對稱差很小的準開集都滿足 $\lambda_3\ge\lambda_3(\text{圓盤})$，等號只對圓盤成立。第二，在圓盤附近，差距至少是平方量級：$\lambda_3(\Omega)-\lambda_3(D)\ge c\,\As(\Omega)^2$，其中 $\As$ 是 Fraenkel 不對稱度。這兩個結果都超出 Dai 與 Zhao 最近對光滑擾動所證的結果，並以其為輸入。證明採用 Brasco、De Philippis 與 Velichkov 的選取原理，配合向量值的自由邊界分析，最後以 Spolaor 與 Velichkov 的平面外周不等式完成。本文也整理全域極小區域的結構性質（可取第三特徵值為雙重且 $\lambda_1<\lambda_2=\lambda_3<\lambda_4$；本質直徑小於 $5.30\sqrt A$；單根的第三特徵值會迫使出現雙相分岔點）、幾類顯式比較（圓環、橢圓、有細頸的區域、小挖除）、近極小區域的緊性與統一譜隙，以及一套離散化方案：若在某個格網上取得有限的不可行證書，便能解決全域問題；其雙側重建誤差為 $h^{2/3}$ 量級，證明用到 Borsuk--Ulam 定理。文中也初步分析複數模態 $u_2+iu_3$（角能量的均勻分布、繞數的二分，以及保角座標下的條件式剛性定理），並報告幾個小型的精確證書。本文\emph{沒有}證明全域猜想，並精確指出主要缺口所在。
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{引言}
+
+\subsection{問題}
+對平面上面積 $A=|\Omega|$ 的有界開集（或更一般的準開集）$\Omega\subset\R^2$，記 Dirichlet 拉普拉斯算子的特徵值為
+$0<\lambda_1(\Omega)\le\lambda_2(\Omega)\le\lambda_3(\Omega)\le\cdots$，按重數計。量 $J(\Omega)=|\Omega|\lambda_3(\Omega)$ 在縮放下不變。圓盤 $D$ 的第二與第三特徵值相同，且
+\[
+J(D)=\pi j_{1,1}^2\approx 46.12477,
+\]
+其中 $j_{m,k}$ 是 Bessel 函數 $J_m$ 的第 $k$ 個正零點。記 $\Lam=\pi j_{1,1}^2$、$c_0=\pi j_{0,1}^2\approx18.16841$；把面積歸一化為一後，記 $\lamD=\lambda_3(D)=\Lam$。
+
+\begin{problem}[第三特徵值猜想]\label{prob:main}
+是否對每個平面區域都有 $J(\Omega)\ge J(D)$，且等號只對圓盤成立？
+\end{problem}
+
+對 $\lambda_1$，答案就是以對稱化證明的 Faber--Krahn 不等式。對 $\lambda_2$，極小者是兩個等大圓盤的聯集（Krahn--Szegő），證法是把 Faber--Krahn 用在兩個節域上。對 $\lambda_3$，這兩種論證都不夠。圓盤的 $\lambda_3$ 特徵函數的節域是半圓，對兩個節域使用 Faber--Krahn 只能得到 $J\ge 2c_0\approx36.34$。數值最佳化 \cite{Oudet,AntunesFreitas} 強烈支持圓盤是最佳形狀。準開集中極小者的存在性已知 \cite{Bucur,MazzoleniPratelli}；Dai 與 Zhao \cite{DaiZhao} 最近證明，圓盤在小 $C^{2,\alpha}$ 擾動下是局部極小者，並給出定量估計。此問題列為 AIM 問題清單的第 005 題 \cite{AIM}。
+
+\subsection{主要結果}
+以 $D$ 表示面積為一的圓盤。對 $|\Omega|=1$，令
+\[
+\As(\Omega)=\inf_{y\in\R^2}|\Omega\triangle(D+y)|
+\]
+為 Fraenkel 不對稱度。除另有說明外，以下的集合都是準開集。
+
+\begin{mainthm}[弱局部極小性]\label{thm:A}
+存在 $\varepsilon>0$，使每個滿足 $|\Omega|=1$、$|\Omega\triangle D|<\varepsilon$ 的準開集都有 $\lambda_3(\Omega)\ge\lambda_3(D)$。等號只在 $\Omega$ 與某個圓盤準處處相同時成立。
+\end{mainthm}
+
+\begin{mainthm}[局部平方穩定性]\label{thm:B}
+存在 $\varepsilon,c>0$，使每個滿足 $|\Omega|=1$、$\As(\Omega)<\varepsilon$ 的準開集都有
+\[
+\lambda_3(\Omega)-\lambda_3(D)\ \ge\ c\,\As(\Omega)^2 .
+\]
+\end{mainthm}
+
+指數 $2$ 是最佳的：對 $r=1+t\cos3\theta$，差距是 $t^2$ 量級，而 $\As$ 是 $t$ 量級。（對橢圓，差距甚至是 $\As$ 的一次方，因為雙重特徵值會分裂。）定理~\ref{thm:B} 蘊含定理~\ref{thm:A} 的不等式，但定理~\ref{thm:B} 的證明要以定理~\ref{thm:A} 為輸入。兩個鄰域的半徑都\emph{沒有}顯式數值，皆由緊性論證得到。
+
+\begin{mainthm}[全域極小區域的結構]\label{thm:C}
+設 $\Omega$ 是 $J$ 的準開全域極小者，$|\Omega|=A$。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 其本質直徑小於 $5.30\sqrt A$。
+\item $\lambda_3(\Omega)<\lambda_4(\Omega)$，$\lambda_1(\Omega)$ 為單根，$\Omega$ 準連通，且 $\lambda_3(\Omega)$ 的重數為一或二。
+\item 每一個全域極小者的面積等價類中，都有一個滿足 $\lambda_1<\lambda_2=\lambda_3<\lambda_4$ 的極小者。對這樣的極小者，兩個 $\lambda_3$ 模態非零集的聯集仍是全域極小者。
+\item 若 $\lambda_3(\Omega)$ 為單根，則特徵函數兩相的邊界皆為 $C^{1,\alpha}$，兩相的接觸集非空，但不包含相界的任何閉曲線，並且至少有一個分岔點。
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[緊性與圓盤的角色]\label{thm:D}
+令 $m=\inf_{|\Omega|=1}\lambda_3(\Omega)$。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 近極小序列經平移後在對稱差距離下相對緊，其極限是全域極小者。
+\item 對所有 $|\Omega|=1$ 且 $\lambda_3(\Omega)\le m+\delta$ 的集合，有統一譜隙 $\lambda_2-\lambda_1\ge\eta_1$、$\lambda_3-\lambda_1\ge\eta$ 及 $\lambda_4-\lambda_3\ge\gamma$。
+\item 全域平方穩定性（對所有 $\Omega$ 有 $\lambda_3(\Omega)-\Lam\ge c\As(\Omega)^2$）成立，若且唯若圓盤在忽略零測集的意義下是唯一全域極小者。弱拓撲下的定性穩定性同樣等價於這個唯一性。
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[可認證的離散化]\label{thm:E}
+對每個格網大小 $h$，存在一個有理係數多項式限制的有限維可行性問題，其最佳值 $b_h$ 滿足
+\[
+b_h\ \le\ m\ \le\ b_h\bigl(1+O(h^{2/3})\bigr),
+\]
+且對 $b_h\le47$ 一致成立。再加入排除圓盤 $\varepsilon$ 鄰域的線性限制，若對某個有理門檻 $t\ge\Lam$ 及一個有效的局部半徑 $\varepsilon$，在某一格網上證明此問題不可行，就證明了圓盤是唯一全域極小者。反之，若圓盤確為唯一全域極小者，則在所有夠細的格網上這種證書都存在。
+\end{mainthm}
+
+其他結果包括顯式比較（第~\ref{sec:explicit} 節）、光滑極小者的必要條件（包括排除秩一權重，以及一個附截面平衡律的應力張量，第~\ref{sec:smooth} 節）、圓盤附近最佳的對數預解估計，以及弱鄰域中譜下降量的冪次界（第~\ref{sec:routeB} 節）。
+
+\subsection{尚未證明的部分}
+問題~\ref{prob:main} 仍未解決。由定理~\ref{thm:D}(iii)，它等價於：定理~\ref{thm:A} 的局部鄰域之外沒有全域極小者。對遠離圓盤的區域，我們沒有任何論證。局部半徑 $\varepsilon$ 沒有顯式數值，而定理~\ref{thm:E} 的電腦證書目前規模大到無法計算（第~\ref{sec:grid} 節）。我們也沒有證明全域極小者的第三特徵值不可能是單根：定理~\ref{thm:C}(iv) 把這個問題化約為以譜論證排除雙相分岔點。對光滑單連通的候選者，第~\ref{sec:complex} 節把單零點情形化約為一個關於保角座標下相位的敘述，這同樣尚未證明。
+
+\subsection{本文的產生方式與現狀}\label{ssec:status}
+數學內容由 OpenAI 的 GPT 模型（「GPT 龍娘」）在一份中文研究筆記中發展，筆記收錄於倉庫的 \texttt{notes/研究筆記.md}（2026 年 12 月 4 日版）。Anthropic 的 Claude 模型（「Claude 大小姐」）逐版審閱筆記、指出缺口、重算常數、執行獨立的數值檢驗，並撰寫本文。一位人類助理負責在兩個模型之間傳遞訊息及發布。兩個模型都不能取代專家審查。特別是：
+\begin{itemize}[leftmargin=*]
+\item 下文的證明都是\emph{濃縮版}。完整論證在筆記中，引用時標示為「筆記，§……」。
+\item 若干步驟依賴外部定理。對最重要的幾個，我們把其假設與原文對照過：Dai--Zhao \cite{DaiZhao} 的引理 4.1 及定理 1.1--1.2、Spolaor--Velichkov \cite{SpolaorVelichkov} 的定理 3 與定理 6、Kriventsov--Lin \cite{KLnondeg} 的定義 4.1 與備註 4.1。其他外部結果照筆記的引用使用，未再與原文核對；標有~$^\dagger$ 的文獻較不常見，需特別留意。
+\item Dai--Zhao \cite{DaiZhao} 是 2026 年 11 月 28 日發布的預印本，尚未經過審查。定理~\ref{thm:A} 與~\ref{thm:B} 依賴它。
+\item 審閱過程中發現並修補了一個缺口。較早的版本在平坦度一步引用了 Kriventsov--Lin 正則性定理的 Hölder 係數版本，而這個版本在 \cite{KLnondeg} 中只是一則備註。現在的論證避開了它（第~\ref{ssec:epi} 小節）。
+\end{itemize}
+表~\ref{tab:status} 列出各部分的現狀。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.43\textwidth}p{0.47\textwidth}}
+\toprule
+結果 & 現狀 \\
+\midrule
+顯式比較，§\ref{sec:explicit} & 已證明；所有常數均已重算 \\
+光滑必要條件，§\ref{sec:smooth} & 在光滑假設下已證明；常數與恆等式經數值檢驗 \\
+準開極小者的結構，§\ref{sec:quasiopen} & 證明概要；依賴 \cite{KLdeg,STV,BMPV,Bucur} \\
+緊性、譜隙、預解估計，§\ref{sec:routeB} & 證明概要已審閱 \\
+定理~\ref{thm:A}--\ref{thm:B}，§§\ref{sec:local}--\ref{sec:quadratic} & 完整證明鏈已逐步審閱；依賴 \cite{DaiZhao,SpolaorVelichkov,BDV,BMPV}；需要專家審查 \\
+複數模態與繞數，§\ref{sec:complex} & 關鍵恆等式已核對；拓撲二分摘自筆記，未逐步審閱 \\
+離散化，§\ref{sec:grid} & 不等式與常數已核對；小型證書已重現 \\
+全域猜想 & \textbf{未解決} \\
+\bottomrule
+\end{tabular}
+\caption{各結果的現狀。}\label{tab:status}
+\end{table}
+
+\subsection{記號}
+對開集或準開集 $\Omega$，$H^1_0(\Omega)$ 表示 $H^1(\R^2)$ 中準連續代表在 $\Omega$ 外準處處為零的函數；函數一律零延拓。記
+\[
+q_\lambda(u,v)=\int\nabla u\cdot\nabla v-\lambda\int uv,\qquad q_\lambda(u)=q_\lambda(u,u),
+\]
+並以 $R_\Omega$ 表示 $\Omega$ 上 Dirichlet 拉普拉斯的逆，零延拓為 $L^2(\R^2)$ 上的算子。當 $\lambda_2=\lambda_3=\lambda$ 時，記 $U=(u_2,u_3)^\top$ 為特徵空間的一組 $L^2$ 正交歸一基底；在邊界的光滑部分記 $g=\partial_\nu U$。兩個集合的對稱差為零測集時，稱它們\emph{面積等價}。
+
+\section{顯式比較}\label{sec:explicit}
+
+\begin{proposition}[圓環；筆記，§2]\label{prop:annulus}
+對 $0<a<b$，圓環 $\{a<|x|<b\}$ 的第三特徵值嚴格大於同面積圓盤的第三特徵值。
+\end{proposition}
+
+\begin{proof}
+令 $R=\sqrt{b^2-a^2}$。按角向頻率 $m$ 分解並以 $s=r^2-a^2$ 為變數，徑向 Rayleigh 商的分子為
+$Q_{a,m}(f)=\int_0^{R^2}\bigl(4(s+a^2)|f'|^2+m^2|f|^2/(s+a^2)\bigr)ds$，分母為 $\int_0^{R^2}|f|^2$。在 $[0,R^2]$ 兩端為零的函數可用於圓盤的形式 $Q_{0,m}$。當 $m=1$，
+\[
+Q_{a,1}(f)-Q_{0,1}(f)=a^2\int_0^{R^2}\Bigl(4|f'|^2-\frac{|f|^2}{s(s+a^2)}\Bigr)ds>0,
+\]
+這是一維 Hardy 不等式。因此圓環的第一個 $m=1$ 特徵值超過 $j_{1,1}^2/R^2$，$|m|\ge2$ 的特徵值也都如此。對 $m=0$，$Q_{a,0}\ge Q_{0,0}$，故第二個徑向特徵值至少為 $j_{0,2}^2/R^2>j_{1,1}^2/R^2$。所以圓環至多只有一個特徵值不超過 $j_{1,1}^2/R^2$。
+\end{proof}
+
+\begin{proposition}[橢圓；筆記，§2]\label{prop:ellipse}
+在面積給定的橢圓中，圓盤是 $\lambda_3$ 的唯一極小者。
+\end{proposition}
+
+\begin{proof}[證明概要]
+把面積歸一化為 $\pi$，半軸為 $\sqrt t,1/\sqrt t$，$t>1$；記 $\lambda=j_{1,1}^2$。若 $t\ge1.3$，與外接矩形比較給出
+$\lambda_3\ge(\pi^2/4)\min\{t+9/t,\,4t+1/t\}\ge 97\pi^2/65\approx14.7285>\lambda$。
+若 $1<t\le1.3$，拉回單位圓盤後能量變為 $Q_t=t^{-1}Q_1+(t-t^{-1})\int|u_y|^2$。在對 $x$ 偶、對 $y$ 奇的子空間中，歸一化第一模態 $e$ 滿足 $\int|e_y|^2=3\lambda/4$，而該子空間的第二特徵值 $\Lambda'$ 滿足 $\lambda/\Lambda'<2/5$。以 $u=ae+w$、$w\perp e$ 展開，並用 $|\int e_yw_y|^2\le(3\lambda/16)Q_1(w)$，則 $Q_t-\lambda\|\cdot\|^2$ 在 $e$ 以外的正定性由
+$\frac{4(3t-1)}{(t+1)^2}\bigl(1-\frac{\lambda}{\Lambda'}t\bigr)>3(t-1)$
+保證：在 $(1,1.3]$ 上左側至少 $0.96$，右側至多 $0.90$。在其餘的奇偶子空間，除了圓盤的第一模態及對 $x$ 奇、對 $y$ 偶的低模態外，$Q_t\ge t^{-1}Q_1$ 給出至少 $j_{2,1}^2/t>\lambda$ 的特徵值。因此至多兩個特徵值達到 $\lambda$，$\lambda_3>\lambda$。
+\end{proof}
+
+\begin{proposition}[有細頸的區域；筆記，§2]\label{prop:neck}
+設 $\Omega$ 在帶狀區 $|x|<\ell$ 內的每個垂直截面，各區間長度都至多為 $w$。令 $A_L=|\Omega\cap\{x<\ell\}|$、$A_R=|\Omega\cap\{x>-\ell\}|$，則
+\[
+\lambda_3(\Omega)\ \ge\ \frac{1}{1+w^2/(16\ell^2)}\min\Bigl\{\frac{3c_0}{A_L+A_R},\ \frac{2c_0}{\max(A_L,A_R)}\Bigr\}.
+\]
+\end{proposition}
+
+證明用帶內的正弦、餘弦單位分解切開試驗函數；局部化的誤差由逐截面的 Poincaré 不等式吸收，兩側再分別用 Faber--Krahn 與 Krahn--Szegő 估計。例如，若帶內面積至多 $5\%$、兩側各至多 $70\%$，且 $w\le\ell$，則 $J(\Omega)\ge48.8562>\Lam$。
+
+\begin{proposition}[圓盤的小挖除；筆記，§5]\label{prop:excision}
+設 $B$ 為單位圓盤，$\Omega_n\subset B$，$m_n=|B\setminus\Omega_n|\to0$，且 $J(\Omega_n)\le J(B)$。則 $m_n^{-1}\mathbf 1_{B\setminus\Omega_n}dx$ 的每個弱極限 $\mu$ 都集中於 $\partial B$，並滿足 $\int_{\partial B}(x_1+ix_2)^2\,d\mu=0$。特別地，直徑很小（面積為正）的挖除必使 $J$ 增加。
+\end{proposition}
+
+證明給出 $\liminf_n(\lambda_3(\Omega_n)-j_{1,1}^2)/m_n\ge\max_{\|u\|_2=1}\int|\nabla u|^2d\mu$，最大值取遍雙重特徵空間；再用 Bessel 恆等式與 $J_0(j_{1,1})^2\approx0.1622<1/3$ 計算右側。另有一個處理數個彼此分散的小圓孔的版本。
+
+\section{光滑極小區域的必要條件}\label{sec:smooth}
+
+本節除另有說明外，$\Omega$ 是邊界光滑的有界連通區域，且在光滑等面積變形下是 $J$ 的局部極小者。
+
+\subsection{節域與譜隙 $\lambda_3<\lambda_4$}
+若 $J(\Omega)\le\Lam$，每個第三特徵函數都恰有兩個節域，各自的面積比例介於 $(j_{0,1}/j_{1,1})^2\approx0.3939$ 與 $0.6061$ 之間（對每個節域用 Faber--Krahn）。利用重特徵值的 Hadamard 矩陣 $M(v)=-\int_{\partial\Omega}v\,gg^\top$ \cite{ElSoufiIlias} 及邊界唯一延拓，光滑局部極小者必須滿足 $\lambda_3<\lambda_4$；否則集中的等面積法向速度會使第三個分支下降。
+
+\subsection{光滑全域極小者排除單根}
+\begin{proposition}[筆記，§3]\label{prop:simple}
+光滑連通的全域極小者滿足 $\lambda_2=\lambda_3<\lambda_4$。
+\end{proposition}
+\begin{proof}[證明概要]
+若 $\lambda=\lambda_3$ 為單根，歸一化特徵函數為 $u$，則一階變分與縮放給出在 $\partial\Omega$ 上 $|\partial_\nu u|=c_*=\sqrt{\lambda/A}$。沿節線挖去細長的小橢圓再恢復面積，可知節線上 $|\nabla u|\ge c_*$，因此節線集包含一條內部的光滑閉曲線，所圍面積至少為 $\pi j_{0,1}^2/\lambda$，長度 $L\ge2\pi j_{0,1}/\sqrt\lambda$。在各節域上積分特徵方程得到 $\lambda\sqrt A\ge c_*(P+2L)$，其中 $P\ge2\sqrt{\pi A}$，即
+\[
+A\lambda\ \ge\ \pi\bigl(1+\sqrt{1+4j_{0,1}}\bigr)^2\approx56.9783>\Lam .\qedhere
+\]
+\end{proof}
+
+\subsection{權重矩陣}
+設 $\lambda_2=\lambda_3=\lambda<\lambda_4$。等面積變形的一階矩陣構成一個 $2\times2$ 對稱矩陣的線性空間 $\mathcal S$。局部極小性排除 $\mathcal S$ 中的負定矩陣，分離定理給出唯一的 $W\succeq0$，$\tr W=1$，$W\perp\mathcal S$。因此
+\[
+g^\top W g=\lambda/A\qquad\text{於 }\partial\Omega .
+\]
+
+\begin{theorem}[秩一權重不可能；筆記，§4]\label{thm:rankone}
+對 $\lambda_2=\lambda_3<\lambda_4$ 的光滑連通局部極小者，權重 $W$ 正定。這裡允許有孔，也不需要與圓盤比較。
+\end{theorem}
+\begin{proof}[證明概要]
+反設在基底 $u,v$ 下 $W=\mathrm{diag}(1,0)$。則 $g_u=\partial_\nu u$ 在每個邊界分支上是非零常數。選取一階矩陣形如 $\mathrm{diag}(0,m)$（$m<0$）的變形，作二階計算可知曲率 Robin 形式
+\[
+q_\lambda(y)=\int_\Omega\bigl(|\nabla y|^2-\lambda y^2\bigr)+\int_{\partial\Omega}\kappa y^2
+\]
+在「跡與 $g_u,g_v$ 正交的 Helmholtz 解」所成的空間 $\mathcal K$ 上非負。平移導數 $v_i=\partial_{x_i}v$ 屬於 $\mathcal K$，且 $(\partial_\nu+\kappa)v_i=(\partial_\tau g_v)\tau_i$，因此 $\sum_iq_\lambda(v_i)=0$。半正定性迫使 $q_\lambda(v_i,\cdot)=0$ 於 $\mathcal K$，於是 $(\partial_\tau g_v)\tau=a\,g_u+b\,g_v$，$a,b$ 為固定向量。比較 $g_v$ 在同一邊界分支上的最大與最小點，得 $b=0$，再得 $a=0$，所以 $g_v$ 在每個分支上為常數，與邊界唯一延拓矛盾。
+\end{proof}
+
+推論是：每個使 $M(V)\neq0$ 的一階等面積速度 $V$，都使 $\lambda_3$ 在兩側以線性速率增加，斜率至少為 $(w_{\min}/w_{\max})\|M(V)\|$。
+
+\subsection{保角二階變分}
+令 $S=U^\top WU$。對每個複多項式 $p$，若 $h=\operatorname{Re}p$ 滿足 $\int_\Omega h=0$，且對 $1\le i\le j\le3$、$(i,j)\ne(1,1)$ 有 $\int_\Omega hu_iu_j=0$，則保角變形 $z\mapsto z+tf(z)$（$f'=p$）給出（筆記，§4）
+\[
+\frac1A\int_\Omega|p|^2-\int_\Omega|p|^2S\ \ge\ 4\lambda\frac{\bigl(\int_\Omega h^2S\bigr)^2}{\int_\Omega|\nabla h|^2S}.
+\]
+在單位圓盤上取 $p=z^3$，兩側分別為 $0.17510$ 與 $0.06289$。
+
+\subsection{應力張量與截面平衡}
+令 $V=W^{1/2}U$、$S=|V|^2$、$G_{ij}=\partial_iV\cdot\partial_jV$、$c^2=\lambda/A$。對稱張量
+\[
+T=G-\tfrac12\bigl(\tr G-\lambda S+c^2\mathbf 1_\Omega\bigr)I
+\]
+零延拓後在 $\R^2$ 上無散：在 $\Omega$ 內由 $\Delta V=-\lambda V$ 得到，在邊界上由 $G=c^2\nu\otimes\nu$ 得到。（對準開的全域極小者，同一恆等式由「對所有光滑場 $X$ 都有 $\tr(WB_X)=0$」得到，見第~\ref{sec:quasiopen} 節。）沿垂直線積分，令 $F(x)=\int_{\Omega_x}S\,dy$，$E_x,E_y$ 為 $\partial_xV,\partial_yV$ 的截面能量，$\ell(x)$ 為截面長度，則
+\[
+E_x-E_y+\lambda F=c^2\ell,\qquad \int_{\Omega_x}\partial_xV\cdot\partial_yV\,dy=0,\qquad E_x=\tfrac14F''+\tfrac{c^2}{2}\ell.
+\]
+再積分一次，對每個方向 $e$ 有 $\int_\Omega|\partial_eV|^2=\lambda/2$，配合截面上的 Poincaré 不等式即得：
+
+\begin{corollary}[最窄寬度]
+若 $J(\Omega)\le\Lam$，且 $L_e$ 是 $e$ 方向截面區間長度的本質上確界，則 $L_e/\sqrt A\ge\sqrt{2\pi}/j_{1,1}\approx0.65418$。
+\end{corollary}
+
+此張量有 Airy 勢 $\Phi$，滿足 $D^2\Phi=\operatorname{cof}T$ 與 $\Delta\Phi=\lambda(S-1/A)\mathbf 1_\Omega$。這給出對調和函數 $h$ 的矩條件 $\int_\Omega h(S-1/A)=0$，以及恆等式
+\[
+\int_\Omega\bigl((\tr G)^2-4(\det DV)^2\bigr)=\lambda^2\int_\Omega(S-1/A)^2 .
+\]
+在單位圓盤上兩側都等於 $37.84350$；第一條平衡律在 $x=0.45$ 處兩側都是 $8.34699$（由腳本 \texttt{checks/constants.py} 檢驗）。
+
+\subsection{直徑上界}
+\begin{theorem}[筆記，§4]\label{thm:diam}
+若 $\Omega$ 滿足上述截面平衡律且 $J(\Omega)\le\Lam$，則 $\diam\Omega/\sqrt A\le C_0\sqrt\pi\,j_{1,1}\approx5.2930$，其中 $C_0\approx0.779348$。若 $\Omega$ 還是凸的，則 $\diam\Omega/\sqrt A\le\sqrt{2/\pi}\,j_{1,1}\approx3.0573$。
+\end{theorem}
+\begin{proof}[證明概要]
+由 $\ell\ge L$ 並對 $\ell$ 取最佳化，每個非空截面滿足
+$F''+4\lambda F\ge 3(4\pi^2)^{1/3}(\lambda/A)^{2/3}F^{1/3}$。
+以 $t=\sqrt\lambda x$、$P=A\sqrt\lambda F$ 改寫為 $P''+4P\ge aP^{1/3}$，其中 $a=3(4\pi^2)^{1/3}$，且 $\int P=A\lambda$。令 $M_*=(a/4)^{3/2}=3\sqrt3\pi/4$、$h=rM_*$。$P<h$ 的區間很短：從最低點起 $P$ 至少以 $(b/6)^{3/2}s^3$ 增長，$b=a-4h^{2/3}$，故每段單調弧的長度至多 $L_r=\sqrt{6/b}\,h^{1/3}$。每段 $P\ge h$ 的區間有最大值 $M\ge M_*$，且其中 $P\ge M\cos(2s)$，所以至少帶有超出量 $E_r=M_*(\sqrt{1-r^2}-r\arccos r)$。平衡質量得到
+$D_t\le A\lambda\bigl[1/h+\max(0,\tfrac32L_r-E_r/h)/(M_*\sqrt{1-r^2})\bigr]$，
+取 $r=1/3$ 即得 $C_0$。凸的情形用沿直徑方向截面長度為凹函數。
+\end{proof}
+
+\subsection{截面方法的極限}
+截面平衡本身無法達到圓盤的值。對半圓盤，只用截面寬度得到的商為 $21/8+7\pi^2/6\approx14.1395$；加入兩個截面矩後為 $3+9\pi^2/8+\frac3{16}\bigl(\frac1{16m_2}+\frac{m_2^2}{d_2}\bigr)\approx14.5953$，仍低於精確值 $j_{1,1}^2\approx14.6820$（筆記，§6）。沿這條路線的任何證明，都還需要額外控制截面模態，或兩個節域之間的耦合。
+
+\section{準開的全域極小區域}\label{sec:quasiopen}
+
+由 \cite{Bucur,MazzoleniPratelli}，存在有界的準開全域極小者。本節整理對任意一個這樣的極小者能說的事，不假設任何光滑性。
+
+\subsection{體積形狀導數與本質直徑}
+設 $\lambda=\lambda_3(\Omega)$ 的特徵空間有正交歸一基底 $u_1^*,\dots,u_m^*$。對緊支撐的光滑向量場 $X$，以 $\mathrm{Id}+tX$ 拉回，得到 $J/A$ 在特徵空間上的一階矩陣
+\[
+B_X(u,v)=\int_\Omega\Bigl[\bigl(\nabla u\cdot\nabla v-\lambda uv+\tfrac{\lambda}{A}\langle u,v\rangle\bigr)\operatorname{div}X-\nabla u^\top(DX+DX^\top)\nabla v\Bigr].
+\]
+若某個 $B_X$ 負定，整組特徵值（包括 $\lambda_3$）都會下降。因此存在 $W\succeq0$、$\tr W=1$，使所有 $X$ 都有 $\tr(WB_X)=0$。以 $V=W^{1/2}U$ 表示，這正是第~\ref{sec:smooth} 節的張量 $T$ 在分布意義下無散，只是 $c^2\mathbf 1_\Omega$ 換成 $(\lambda/A)\mathbf 1_\Omega$。配合 $\R^2$ 上的 $\Delta S=2(\tr G-\lambda S)$，定理~\ref{thm:diam} 的截面不等式逐截面成立。全域極小者在投影端點之間不可能有空帶：在那裡切開會使譜分裂，若一側包辦前三個特徵值，放大該側就能改善 $J$；若分配為 $2+1$，則 $J\ge3c_0>\Lam$。這證明了定理~\ref{thm:C}(i)，也說明 $J$ 的下確界可以在邊長 $5.30$ 的固定方框內的有界開集中計算。
+
+\subsection{譜隙 $\lambda_3<\lambda_4$ 與重數至多為二}
+\begin{theorem}[筆記，§7]\label{thm:gap34}
+每個準開全域極小者都滿足 $\lambda_3<\lambda_4$，第一特徵值為單根，區域準連通，且 $\lambda_3$ 的重數為一或二。
+\end{theorem}
+\begin{proof}[證明概要]
+改用面積等價類的最大準開代表 $E$，由 $H^1_0(E)=\{v\in H^1:v=0\text{ 於 }\Omega^c\text{ 幾乎處處}\}$ 定義。若 $N\ge3$ 是 $\lambda_N(E)=\lambda$ 的最後一個指標，則 $E$ 極小化 $(A/\lambda)\lambda_N+|\cdot|$，具有 Kriventsov--Lin \cite{KLdeg}$^\dagger$ 定理 1.2 所需的末端譜隙 $\lambda_N<\lambda_{N+1}$，因此 $E$ 的約化邊界局部解析且非空。在點 $p$ 附近把一段解析邊界弧向內推，再恢復面積，得到一階矩陣 $M=\int h\,gg^\top ds-(\lambda/A)I_m$。它在與 $g(p)$ 正交的方向上至少有 $m-1$ 個負特徵值。若 $\lambda_4=\lambda_3$，第三特徵值在群中的位置至多是 $m-1$，會下降。準連通與 $\lambda_1$ 的單純性，則由直徑論證中的分裂論證，配合 Faber--Krahn 與 Krahn--Szegő（$3c_0>\Lam$）得到。
+\end{proof}
+
+\subsection{化約為雙重特徵值}
+\begin{theorem}[零面積切口；筆記，§7]\label{thm:cut}
+若準開全域極小者 $\Omega$ 的 $\lambda_3(\Omega)$ 為單根，則存在與 $\Omega$ 面積等價的準開全域極小者 $\widetilde\Omega\subset\Omega$，滿足
+$\lambda_1(\widetilde\Omega)<\lambda_2(\widetilde\Omega)=\lambda_3(\widetilde\Omega)=\lambda_3(\Omega)<\lambda_4(\widetilde\Omega)$。若 $\Omega$ 是開集，$\widetilde\Omega$ 也是。
+\end{theorem}
+\begin{proof}[證明概要]
+由下面的雙相正則性，$K=\partial G_+\cup\partial G_-$（$G_\pm=\{\pm u>0\}$）是有限條 $C^{1,\alpha}$ Jordan 曲線的聯集。整個切開 $K$ 會把 $H^1_0$ 分成 $H^1_0(G_+)\oplus H^1_0(G_-)$，此時 $\lambda_1=\lambda_2=\lambda<\lambda_3$。把曲線參數化並逐步切開：$K_t$ 從有限個點（$t=0$）連續增長到 $K$（$t=N$）。每個 $\lambda_k(\Omega\setminus K_t)$ 對 $t$ 不減且連續：點的容量為零，對數截斷可控制弧的端點。在 $\lambda_2$ 第一次達到 $\lambda$ 的時刻 $t_*$，有 $\lambda_2=\lambda_3=\lambda<\lambda_4$。另一種可能 $\lambda_1(\Omega_{t_*})=\lambda$ 會產生一個在每一相上固定符號、又與 $u^\pm$ 正交的特徵函數，因而為零，故被排除。
+\end{proof}
+
+\begin{proposition}[兩個模態的聯集；筆記，§7]\label{prop:union}
+若全域極小者滿足 $\lambda_1<\lambda_2=\lambda_3=\lambda<\lambda_4$，且 $u,v$ 張成 $\lambda$ 特徵空間，則 $\{u^2+v^2>0\}$ 仍是同面積的全域極小者，且 $u,v$ 張成它的 $\lambda$ 特徵空間。
+\end{proposition}
+
+定理~\ref{thm:gap34}、\ref{thm:cut} 與命題~\ref{prop:union} 給出定理~\ref{thm:C}(ii)--(iii)。
+
+\subsection{單根情形：雙相正則性與分岔點}
+設 $\lambda=\lambda_3(\Omega)$ 為單根。特徵函數 $u$ 是 Lipschitz 的 \cite{BMPV}，$\Omega=\{u\ne0\}$ 幾乎處處。以三維試驗空間 $\{\psi_1,\psi_2,v\}$ 比較（$\psi_i$ 是對數截斷後的前兩個模態），可知 $u$ 是雙相 Bernoulli 能量的幾乎極小者：
+\[
+\int_{B_r}|\nabla u|^2+c^2|\Omega\cap B_r|\ \le\ \int_{B_r}|\nabla v|^2+c^2|\{v\ne0\}\cap B_r|+Cr^3,\qquad c^2=\lambda/A,
+\]
+對所有 $v-u\in H^1_0(B_r)$ 成立。在密度為一的零點，吹脹極限是斜率至少為 $c$ 的線性函數。由 Spolaor--Trey--Velichkov \cite{STV}$^\dagger$，$\partial G_+$ 與 $\partial G_-$ 各自是 $C^{1,\alpha}$。兩相恰有兩個連通分支，而周長估計
+$\lambda\sqrt A\ge c\bigl(P(\Omega)+2\mathcal H^1(\Gamma)\bigr)$（$\Gamma=\partial G_+\cap\partial G_-$）
+排除任何閉合的接觸曲線，否則會得到 $J\ge56.9783$。若 $\Gamma$ 為空，譜又會如前分裂。所以 $\Gamma$ 非空，但不含相界的任何完整分支，這迫使出現分岔點。排除這樣的分岔點需要真正的譜論證，單靠正則性不夠：在兩相代價相等的精確雙相 Bernoulli 極小者中，分岔點確實會出現（David、Engelstein、Smit Vega Garcia 與 Toro \cite{DESVGT}$^\dagger$）。
+
+\section{緊性、譜隙與預解估計}\label{sec:routeB}
+
+把面積歸一化為 $|\Omega|=1$，令 $m=\inf\lambda_3$。已知 $2c_0\le m\le\Lam<3c_0$。
+
+\subsection{對稱差下的緊性}
+用邊長 $L=40s$、重疊寬 $2s$ 的方格單位分解。只要 $\lambda_3(\Omega)\le47$，就必有一格單獨提供前三個特徵值，因為
+$47+\pi^2/8\approx48.2337<3c_0/(21/20)^2\approx49.4379$。
+這給出顯式的集中估計：對邊長 $42s$ 的方框 $Q$，$|\Omega\setminus Q|\le1-m/(\lambda_3(\Omega)+\pi^2/(8s^2))$。配合 Rellich 緊性及 $L^4$ 尾部估計，近極小序列經平移後在對稱差下收斂到全域極小者（定理~\ref{thm:D}(i)）。
+
+\subsection{統一譜隙}
+以反證法取前四個特徵函數的極限，並對極限用定理~\ref{thm:gap34}，得到統一譜隙 $\lambda_4-\lambda_3\ge\gamma$。對 $\lambda_3-\lambda_1\ge\eta$：若譜隙趨零，極限的三維空間會對取絕對值封閉；這樣的空間有一組三個非負、支撐互不相交的基底函數，總面積至少 $3c_0/m>1$，矛盾。對 $\lambda_2-\lambda_1\ge\eta_1$，取預解算子 $R_{\Omega_n}$ 的算子範數極限 $R$，它是緊、自伴且保正的。若 $R$ 的最大特徵值為重根，會產生兩個支撐互不相交的非負特徵函數，因而使 $R$ 分裂，而這被同樣的面積計數排除。這證明了定理~\ref{thm:D}(ii)，常數沒有顯式值。
+
+\subsection{圓盤的角色}
+\begin{proposition}[筆記，§8]\label{prop:equiv}
+以下兩者等價：(a) 在忽略零測集的意義下，圓盤是唯一全域極小者；(b) 對每個序列，$\lambda_3(\Omega_n)\downarrow\Lam$ 蘊含 $\As(\Omega_n)\to0$。
+\end{proposition}
+\begin{proof}[(b)$\Rightarrow$(a) 的證明]
+若某個 $E$ 有 $\lambda_3(E)=\ell<\Lam$，把 $E$ 縮到面積 $s<s_0=\ell/\Lam$，並在遠處加上面積 $1-s$ 的圓盤。由 $s_0\ge2c_0/\Lam$ 與 $\Lam<3c_0$，遠處圓盤不進入前三個特徵值，所以 $s\uparrow s_0$ 時 $\lambda_3=\ell/s\downarrow\Lam$，而 $\As\ge2\min\{s,1-s\}$ 保持為正。同樣的構造也適用於非圓盤的極小者。
+\end{proof}
+(a)$\Rightarrow$(b) 就是上面的緊性。配合定理~\ref{thm:B}，得到定理~\ref{thm:D}(iii)：若圓盤是唯一極小者，則 $\lambda_3-\Lam$ 在 $\As\ge\varepsilon$ 上的下確界是某個 $\eta>0$，由 $\As\le2$ 可改寫為 $(\eta/4)\As^2$。
+
+\subsection{圓盤附近的預解估計}
+\begin{theorem}[對數預解估計；筆記，§8]\label{thm:log}
+令 $t=|\Omega\triangle D|+|\lambda_3(\Omega)-\lamD|$。當 $t$ 很小時，
+\[
+\|R_\Omega-R_D\|_{L^2\to L^2}\le\frac{C}{\log(e/t)},
+\]
+因此 $|\lambda_k(\Omega)-\lambda_k(D)|\le C_k/\log(e/t)$。此外 $\lambda_3(\Omega)\ge\lamD-C|\Omega\setminus D|$。對整個譜而言，對數速率是最佳的：中央的小圓孔使 $\lambda_1$ 改變 $\asymp1/|\log r|$，而 $t\asymp r^2$ \cite{AFHL}$^\dagger$。
+\end{theorem}
+\begin{proof}[證明概要]
+令 $G=D\cup\Omega$、$a=|\Omega\setminus D|$。差 $R_G-R_D$ 半正定，範數至多 $Ca^{1/4}$，在雙重特徵空間上的二次型至多 $Ca$，由此得到單側界。圓盤的兩個模態可以 $H^1$ 誤差 $C\sqrt t$ 恢復。由於兩個圓盤模態只在圓心同時為零，任何 $f\in H^1_0(D)$ 在遠離圓心與邊界處都能寫成 $a_1U_1+a_2U_2$。取截斷尺度 $\rho=t^{1/8}$，即可在 $H^1_0(\Omega)$ 中以誤差 $C/\sqrt{\log(e/t)}$ 逼近 $R_Df$，平方後得到估計。
+\end{proof}
+
+\begin{proposition}[次線性下降；筆記，§8]\label{prop:sublinear}
+當 $a=|\Omega\setminus D|=|D\setminus\Omega|$ 很小時，
+\[
+\lambda_3(\Omega)\ge\lamD-\frac{Ca}{\log(e/a)};\qquad\text{若 }\lambda_3(\Omega)\le\lamD,\text{ 則}\quad \int_{\Omega\triangle D}\min\{\dist(x,\partial D),1\}\,dx\le\frac{Ca}{\log(e/a)} .
+\]
+\end{proposition}
+證明以圓盤外的一個無散比較場，計算 $R_\Omega-R_D$ 在雙重特徵空間上的跡。關鍵在於 $k(r)=\sum_i|\nabla v_i|^2$ 在圓心比在圓周大，因為 $J_0(j_{1,1})^2<1/2$。
+
+\begin{proposition}[冪次界；筆記，§8]\label{prop:sevensixths}
+存在 $C$，使所有 $|\Omega|=1$、$s=|\Omega\triangle D|$ 很小的準開集都滿足 $\lambda_3(\Omega)\ge\lamD-C\,s^{7/6}$。
+\end{proposition}
+這要用到第~\ref{sec:local} 節的選取與正則性步驟（內圓盤 $B_{R_D-Cs^{1/6}}$ 已填滿），之後跡估計給出 $\lamD-Ca(\delta+a^{1/4})$，其中 $\delta=Cs^{1/6}$。
+
+\section{圓盤的弱局部極小性}\label{sec:local}
+
+本節概述定理~\ref{thm:A} 的證明。反設它不成立，則有 $D_n$ 使 $s_n=|D_n\triangle D|\to0$ 且 $\lambda_3(D_n)<\lamD$。證明分幾步把 $D_n$ 換成性質越來越好的反例，直到它們的邊界是小斜率的徑向圖，再用二階計算排除。
+
+\subsection{選取雙重且近似駐點的反例}
+在 $|\Omega|=1$、$|\Omega\triangle D|\le2s_n$ 上極小化 $\lambda_3(\Omega)+\kappa_n(|\Omega\triangle D|-s_n)_+$，其中 $\kappa_n=(C+1)/\log(e/s_n)$。由命題~\ref{prop:sublinear}，極小者存在且位於限制的內部；存在性用外部截斷及在 $D$ 內補足面積。兩個剪切場 $X_1=(x,-y)$、$X_2=(y,x)$ 在圓盤上的矩陣是 $-\lamD\,\mathrm{diag}(1,-1)$ 與 $-\lamD\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$。近似駐點條件因此迫使 $\lambda_3$ 為雙重：若為單根，其特徵向量 $c$ 必須同時使 $|c_1^2-c_2^2|$ 與 $|2c_1c_2|$ 很小，不可能。分離論證給出 $W\succeq0$、$\tr W=1$，使 $|\tr(WB_X)|\le C\kappa_n\|X\|_{C^1}$，且 $\|W-I/2\|\le C(\kappa_n+\sqrt{s_n})$。
+
+\subsection{向量幾乎極小性與開代表}
+令 $\mathcal U=W^{1/2}U$。在球 $B_r$ 上測試局部替換 $V$，並用兩個支撐在球外的保面積流，消去 $2\times2$ 矩陣
+$M_{ij}=q_\lambda(v_i,v_j)+\lambda d\,\delta_{ij}$
+的無跡部分，得到向量 Bernoulli 比較
+\[
+\int_{B_r}|\nabla\mathcal U|^2+\lambda|\{|\mathcal U|>0\}\cap B_r|\le\int_{B_r}|\nabla\mathcal V|^2+\lambda|\{|\mathcal V|>0\}\cap B_r|+C(\kappa+\sqrt r+H)H,
+\]
+其中 $H=\int_{B_r}|\nabla U|^2+r^2$。調和替換給出 $C^{0,1/2}$ 界，於是 $\{|U|>0\}$ 是第三特徵值相同的開代表。
+
+\subsection{幾何包絡、圓心與 Lipschitz 界}
+改用固定可行範圍與懲罰 $L\,G((s-s_n)_+)$，$G(x)=x/\log(e/x)$，比較半徑就能取得與 $n$ 無關。一致的 $C^{0,1/2}$ 界與 $\|U-U_D\|_2\le C\sqrt{s_n}$ 給出 $\|U-U_D\|_\infty\le Cs_n^{1/6}$；密度迭代給出外側包含式。合起來是
+\[
+B_{R_D-Cs_n^{1/6}}\setminus\overline B_{Cs_n^{1/6}}\subset\Omega_n\subset B_{R_D+Cs_n^{1/3}} .
+\]
+在圓心有 $\frac12|\nabla U_D(0)|^2>\lamD=\frac12|\nabla U_D|^2|_{\partial D}$（Bessel 比較）。這個嚴格餘量說明，在固定的小球 $B_\rho$ 中作 Helmholtz 替換不會有缺陷：圓心被填滿，$B_{R_D-Cs_n^{1/6}}\subset\Omega_n$。向外比較給出 $\int_{B_r}|\nabla(U-V)|^2\le C|B_r\setminus\Omega_n|$，於是每個分量都是右端有界的 Dirichlet 能量的局部幾乎極小者，\cite{BMPV} 的定理 3.3 給出一致的 Lipschitz 界。
+
+\subsection{平滑選取與 Hölder 體積係數}
+把懲罰換成 $P_n(\ell_n(\Omega))$，其中 $\ell_n(\Omega)=\int_\Omega\zeta_n$，$\zeta_n$ 是光滑徑向函數（在 $D$ 上為零，在距離 $\ge cs_n$ 處為二），$P_n(t)=L(t-2s_n)_+^{7/6}$。命題~\ref{prop:sevensixths} 使極小者保持在 $|\Omega\triangle D|<5s_n$ 內。懲罰現在可微，所以權重恆等式成為精確等式：對無散的 $X$，$\tr(WB_X)+p_nL_X=0$，其中 $p_n=O(s_n^{1/6})$。向量場 $\mathcal U$ 於是滿足幾乎極小性
+\[
+\int_{B_r}\bigl(|\nabla\mathcal U|^2+Q_n\mathbf 1_{\{|\mathcal U|>0\}}\bigr)\le\int_{B_r}\bigl(|\nabla\mathcal V|^2+Q_n\mathbf 1_{\{|\mathcal V|>0\}}\bigr)+Cr^{2+2\beta},\qquad\beta=\tfrac16,
+\]
+其中 $Q_n=\lambda+p_n(\zeta_n-c_n)$。係數 $Q_n$ 一致收斂到 $\lamD$，並有一致的 $C^{0,\beta}$ 半範數，但其 Lipschitz 常數只有 $O(s_n^{-5/6})$。
+
+\subsection{吹脹與能量門檻}
+對自由邊界點 $x$ 及 $q=Q_n(x)$，Weiss 能量
+\[
+\mathcal W_x(r)=r^{-2}\int_{B_r(x)}\bigl(|\nabla Z|^2+q\mathbf 1_{\{|Z|>0\}}\bigr)-r^{-3}\int_{\partial B_r(x)}|Z|^2
+\]
+幾乎單調：$\mathcal W_x'(r)+Cr^{\beta-1}\ge r^{-2}\int_{\partial B_r}|\partial_\nu Z-Z/r|^2$。非退化性（$\sup_{B_r(y)}|Z|\ge cr$）與 Lipschitz 界給出吹脹在 $H^1$ 中強收斂到一次齊次的向量 Bernoulli 極小者。在平面上，它們要麼是半平面解（$\mathcal W=\pi q/2$），要麼正相佔滿整個面積（$\mathcal W=\pi q$）。由於自由邊界位於圓周附近的薄環帶內，而圓盤在邊界點的值是 $\pi\lamD/2$，所有吹脹都是半平面，且 $|a|^2=q$。
+
+\subsection{由外周不等式得到一致的平坦度衰減}\label{ssec:epi}
+Kriventsov--Lin 的平坦度改善定理 \cite[定理 7.2]{KLnondeg} 要求係數 $\xi_0$ 是 \emph{Lipschitz} 的，並對 $|\nabla\xi_0|$ 有一致上界（該文定義 4.1）；推廣到 Hölder 係數只在 \cite{KLnondeg} 的備註 4.1 中提到。由於 $\nabla Q_n$ 沒有一致界，本文改用平面向量外周不等式。
+
+\begin{lemma}[Spolaor--Velichkov {\cite[定理 3(i)]{SpolaorVelichkov}}]
+對每個 $\delta_0>0$，存在 $\kappa>0$，使每個滿足 $\bigl|\{|c|>0\}\cap\partial B_1\bigr|\le2\pi-\delta_0$ 的 $c\in H^1(\partial B_1;\R^n)$，都有 $h$ 滿足 $h=c$ 於 $\partial B_1$ 且
+$W(h)-\frac\pi2\le(1-\kappa)\bigl(W(z)-\frac\pi2\bigr)$，其中 $z$ 是 $c$ 的一次齊次延拓。不需要分量的符號條件。
+\end{lemma}
+（我們已將此敘述與原文對照。）論證分四步。
+\begin{enumerate}[leftmargin=*]
+\item 由緊性與半平面分類，存在與 $n,x$ 無關的 $r_0$，使 $r<r_0$ 時 $Z(x+r\cdot)/r$ 在 $\partial B_1$ 上的非零弧長至多 $3\pi/2$。極限半平面在長 $2\pi/3$ 的弧上為零，非退化性把這一點傳回 $Z_j$。
+\item 令 $E(r)=\mathcal W_x(r)-\pi q/2$。外周競爭者與幾乎極小性給出 $E(r)\le(1-\kappa)(W_q(z_r)-\pi q/2)+Cr^\beta$。Weiss 導數公式再給出 $E'\ge aE/r-Cr^{\beta-1}$，$a=2\kappa/(1-\kappa)$，因此 $|E(r)|\le Cr^\gamma$，$0<\gamma<\min(a,\beta)$，對 $n,x$ 一致。
+\item 衰減給出吹脹的唯一性及速率 $\|g(r)-g(0^+)\|_{L^2(\partial B_1)}\le Cr^{\gamma/2}$。Lipschitz 界把它轉為 $\sup_{B_1}|Z_r-a_x(y\cdot\nu_x)^-|\le Cr^{\mu}$，$\mu=\gamma/3$；非退化性再把自由邊界夾在寬 $Cr^{1+\mu}$ 的帶內。
+\item 這些一致的帶給出常數一致的 $C^{1,\mu}$ 圖形，其法向趨近圓周的法向。每條射線恰與邊界相交一次，所以 $\partial\Omega_n$ 是斜率趨零的徑向圖。
+\end{enumerate}
+\cite{SpolaorVelichkov} 的定理 6 直接處理具 Hölder 權重的極小者；上面四步則把外周不等式用在目前的幾乎極小者上。
+
+\subsection{小斜率徑向圖}
+\begin{proposition}[筆記，§8]\label{prop:radial}
+若 $\partial\Omega=\{r=R_D(1+\psi(\theta))\}$，$|\Omega|=|D|$，且 $\|\psi\|_{W^{1,\infty}}$ 很小，則把質心移到原點、並以 $h$ 表示面積歸一化後的零均值輪廓之後，
+\[
+\lambda_3(\Omega)-\lamD\ \ge\ c\bigl(\|h_2\|_{H^{1/2}}+\|h_{\ge3}\|_{H^{1/2}}^2\bigr),
+\]
+其中 $h_2$、$h_{\ge3}$ 是二次與三次以上的 Fourier 分量。特別地 $\lambda_3(\Omega)\ge\lamD$，等號只對圓盤成立。
+\end{proposition}
+\begin{proof}[證明概要]
+Dai--Zhao \cite[引理 4.1]{DaiZhao} 假設基準區域有界光滑、特徵值孤立且重數為 $m$，以及 $V\in C^1$ 且 $\mathrm{Id}+V$ 是到其像的微分同胚。記 $\delta=\|DV\|_{L^\infty}$、$\sigma=\|DV\|_{L^2}$，他們以對稱矩陣 $\lambda_0I+H_1(V)+H_2(V,V)+\mathcal R(V)$ 表示該特徵值群，並有
+\[
+\|H_2(V,V)\|\le C\sigma^2,\qquad \|\mathcal R(V)\|\le C\delta\sigma^2
+\]
+（原文式 (4.2)）。原文自己的一致估計 \cite[定理 1.2]{DaiZhao} 假設 $C^{2,\alpha}$ 小。為了推到 Lipschitz 圖形，改用 $f=\psi e_r$ 的延拓
+$V(r,\theta)=\chi(r)\int\rho(z)f(\theta-(1-r)z)\,dz$。它滿足 $\|DV\|_\infty\le C\|\psi\|_{W^{1,\infty}}$ 與 $\|DV\|_2\le C\|\psi\|_{H^{1/2}}$，因為第 $k$ 個 Fourier 模態乘上 $\hat\rho(kt)$，而 $\int_0^{1/2}k^2(|\hat\rho(kt)|^2+|\hat\rho'(kt)|^2)dt\le C(1+|k|)$。於是特徵值群的矩陣為
+$\lamD I+M(h_2)+K(h,h)+R(h)$，其中 $\|K(h,h)\|\le C\|h\|_{H^{1/2}}^2$、$\|R(h)\|\le C\|h\|_{W^{1,\infty}}\|h\|_{H^{1/2}}^2$；$K$ 的雙線性界由二次界經極化與縮放得到。對只含三次以上模態的固定光滑方向 $g$，$\frac12\tr K(g,g)$ 與延拓無關，由 \cite[定理 1.1]{DaiZhao} 等於係數 $A_{2,n}\|g_n\|^2$ 之和，且 $A_{2,n}\ge c(1+n)$，即在 $H^{1/2}$ 中強制。質心條件給出 $\|h_1\|\le C\|h\|_2^2$。同時用平均特徵值與 $M(h_2)$ 的最大特徵值估計 $\lambda_3$ 的下界，再取凸組合即得估計。光滑圖可由圓周卷積逼近 Lipschitz 圖，且不增加 Lipschitz 範數。
+\end{proof}
+
+我們獨立計算的二階變分（表~\ref{tab:secvar}）在 $3\le k\le9$ 的範圍內以數值確認了這個強制性。
+
+\subsection{結論與等號情形}
+所選反例是 $\lambda_3<\lamD$ 的小斜率徑向圖，與命題~\ref{prop:radial} 矛盾。對等號情形，把一列非圓盤的等號集合本身取作選取問題的極小者（其懲罰為零）；同樣的正則性說明它們與圓盤只差面積為零的集合。原集合在 $q_{\lamD}$ 下半負定的三維空間，單射地投影到圓盤的前三個模態上；圓盤的第四譜隙迫使兩個圓盤 $\lamD$ 模態都屬於 $H^1_0(\Omega)$，而它們的共同非零集覆蓋去掉圓心的圓盤。因此 $\Omega$ 與圓盤準處處相同。
+
+\section{平方穩定性}\label{sec:quadratic}
+
+\subsection{平滑的面積矩}
+固定一個光滑有界的徑向函數 $f$，在 $B_{2R_D}$ 上 $f(x)=|x|^2$，在 $B_{3R_D}$ 外為常數之前嚴格遞增。令
+\[
+\Phi_\Omega(y)=\int_\Omega f(x-y)\,dx,\qquad m_f(\Omega)=\inf_y\Phi_\Omega(y)-\int_Df .
+\]
+固定中心時，浴缸原理把對稱差的每一半 $a_y=|\Omega\triangle(D+y)|/2$ 放在緊貼圓周的環帶中，每側代價為 $a_y^2/(2\pi)$。因此
+\[
+m_f(\Omega)\ \ge\ \frac{\As(\Omega)^2}{4\pi}.
+\]
+對輪廓為 $\psi$ 的小徑向圖，$m_f\le C\|\psi\|_2^2$。在 $D$ 附近，極小中心唯一，因為 $|y|\le R_D$ 時 $\Phi_D(y)=\Phi_D(0)+|y|^2$；移到極小中心後 $|\Omega\triangle D|\le C\sqrt{m_f(\Omega)}$。
+
+\subsection{保留面積矩的選取}
+反設定理~\ref{thm:B} 不成立：$m_n=m_f(\Omega_n^0)\to0$ 且 $e_n=\lambda_3(\Omega_n^0)-\lamD=o(m_n)$（注意 $\As^2\le4\pi m_f$），由定理~\ref{thm:A} 有 $e_n\ge0$。取 $\sigma_n\downarrow0$ 使 $e_n=o(\sigma_nm_n)$，在 $|\Omega|=1$、$|\Omega\triangle D|\le s_0$ 上極小化
+\[
+\lambda_3(\Omega)+P_n(m_f(\Omega)),\qquad P_n(t)=\sigma_n\sqrt{(t-m_n)^2+m_n^2}.
+\]
+由於 $P_n\ge\sigma_nm_n$，且等號只在 $t=m_n$，每個代價不超過 $\lamD+e_n+\sigma_nm_n+o(\sigma_nm_n)$ 的競爭者都有 $m_f/m_n\to1$；極小者還滿足 $\lambda_3-\lamD\le e_n=o(m_n)$。存在性由外部截斷得到：極限中若遺失面積 $\delta$，放大可使譜至少改善 $c_0\delta$，而懲罰至多改變 $C\sigma_n\delta$，因此 $\delta=0$。
+
+\subsection{正則性與矛盾}
+第~\ref{sec:local} 節的所有步驟在懲罰誤差 $C\sigma_nH$ 與譜鄰近度 $O(\sqrt{m_n})$ 下都適用。自由邊界位於寬 $\delta_n=Cm_n^{1/12}$ 的環帶內。面積矩的一階變分是局部的：移到極小中心後，它等於 $\int(f-F_\Omega)(\mathbf 1_{\Omega'}-\mathbf 1_\Omega)$ 加上流的項，其中 $F_\Omega=\int_\Omega(f+\frac12x\cdot\nabla f)$，且 $F_D=f(R_D)$。雖然 $\|P_n''\|\le\sigma_n/m_n$ 可能很大，球上的 Taylor 餘項仍至多 $Cr^{2+1/12}$：$r\ge m_n$ 時用 $\delta_n\le Cr^{1/12}$，$r<m_n$ 時用 $Cr^4/m_n\le Cr^3$。所以 $W^{1/2}U$ 是向量 Bernoulli 幾乎極小者，係數 $Q=\lambda+p_n(f-F_\Omega)$ 是 \emph{Lipschitz} 的，誤差指數為 $1/12$。第~\ref{ssec:epi} 小節的平坦度衰減使邊界成為小斜率徑向圖，命題~\ref{prop:radial} 給出 $\lambda_3-\lamD\ge c\|h\|_{H^{1/2}}^2\ge c'm_f$，與 $\lambda_3-\lamD=o(m_n)$ 及 $m_f/m_n\to1$ 矛盾。
+
+\begin{remark}
+這個選取沿用 Brasco--De Philippis--Velichkov \cite{BDV} 對 $\lambda_1$ 的作法：以平滑的不對稱量取代 Fraenkel 不對稱度。新的成分是：透過權重矩陣 $W$ 保持雙重特徵值、不需符號條件的向量自由邊界分析，以及把 Dai--Zhao 的矩陣展開推廣到 Lipschitz 圖形。
+\end{remark}
+
+\subsection{如何讓半徑成為顯式}
+證明沒有給出 $\varepsilon$ 的數值。筆記列出必須量化的量：選取與外周步驟的適用範圍 $s_*$、$r_*$，衰減指數 $\mu$，斜率界 $\|\psi\|_{W^{1,\infty}}\le C_*s^{\mu/(6(1+\mu))}$ 中的常數 $C_*$，以及命題~\ref{prop:radial} 的斜率門檻 $\eta_{\mathrm{rad}}$。以這些量表示，
+\[
+\varepsilon=\min\Bigl\{s_*,\ r_*^{6(1+\mu)},\ \bigl(\eta_{\mathrm{rad}}/(2C_*)\bigr)^{6(1+\mu)/\mu}\Bigr\}.
+\]
+Dai 與 Zhao 明確把「對稱差很小但不光滑」的集合留在其範圍之外 \cite[備註 4.5]{DaiZhao}。
+
+\section{複數模態：相位、繞數與保角剛性}\label{sec:complex}
+
+最新版的筆記（筆記，§§3--4）開始嘗試本文最後列出的兩個全域剛性方向。本節沒有證明猜想。我們列出其中的敘述與我們核對過的計算；較長的拓撲論證摘自筆記，尚未逐步審閱。
+
+設 $\Omega$ 光滑連通，$\lambda_1<\lambda_2=\lambda_3=\lambda<\lambda_4$。令 $V=W^{1/2}(u_2,u_3)^\top$，歸一化使 $\int_\Omega|V|^2=1$；在 $w\ne0$ 處寫 $w=V_1+iV_2=\rho e^{i\phi}$。則
+\[
+|\nabla w|^2=|\nabla\rho|^2+\rho^2|\nabla\phi|^2,\qquad -\Delta\rho+\rho|\nabla\phi|^2=\lambda\rho,\qquad \operatorname{div}(\rho^2\nabla\phi)=0,
+\]
+而電流 $J=V_1\nabla V_2-V_2\nabla V_1=\rho^2\nabla\phi$ 光滑、無散，旋度為 $2\det DV$。
+
+\subsection{角能量的均勻分布}
+\begin{proposition}[筆記，§3]\label{prop:equidist}
+令 $E_\phi=\int\rho^2|\nabla\phi|^2$。對圓周上任何有界 Borel 函數 $G$，以及任何週期 Lipschitz 函數 $F$，
+\[
+\int_\Omega G(\phi)\,\rho^2|\nabla\phi|^2=\frac{E_\phi}{2\pi}\int_0^{2\pi}G(\alpha)\,d\alpha,
+\qquad
+q_\lambda\bigl(\rho F(\phi)\bigr)=\frac{E_\phi}{2\pi}\int_0^{2\pi}\bigl(F'(\alpha)^2-F(\alpha)^2\bigr)d\alpha .
+\]
+由於只用到 $V\in H^1_0$ 及弱方程，兩式對準開集也成立。
+\end{proposition}
+\begin{proof}
+以 $F(\phi)$（在 $\{\rho=0\}$ 附近截斷後）測試 $\operatorname{div}J=0$，得 $\int F'(\phi)\rho^2|\nabla\phi|^2=0$，所以 $\rho^2|\nabla\phi|^2dx$ 經 $\phi$ 推前後是均勻分布。第二式：把 $\rho$ 的方程乘上 $\rho F^2$，交叉項 $2\rho FF'\nabla\rho\cdot\nabla\phi$ 互相抵消，得 $q_\lambda(\rho F)=\int\rho^2|\nabla\phi|^2(F'^2-F^2)$。
+\end{proof}
+因此不同的角向 Fourier 次數在 $q_\lambda$ 下正交：零次為負方向，一次為零方向，更高次為正方向。類似的計算（利用 $\rho\Delta\phi=-2\nabla\rho\cdot\nabla\phi$）對 $\{\phi\in(\alpha,\alpha+\ell)\}$ 的連通分支 $C$ 上的 $f=\rho\sin(\pi(\phi-\alpha)/\ell)$ 給出
+\[
+(-\Delta-\lambda)f=\bigl((\pi/\ell)^2-1\bigr)|\nabla\phi|^2f ,
+\]
+所以依 $\ell<\pi$、$\ell=\pi$、$\ell>\pi$，分別有 $\lambda_1(C)>\lambda$、$=\lambda$、$<\lambda$。當 $\lambda=\lambda_2(\Omega)$ 時，寬於半平面的扇區原像必連通。
+
+\subsection{繞數}
+筆記證明：$V$ 的分量沒有內部臨界零點，$V$ 的內部共同零點都非退化，指數為 $\pm1$。對單連通的光滑候選者，$g=-\partial_\nu V$ 的邊界繞數屬於 $\{-1,0,1\}$，並有以下二分：
+\begin{itemize}[leftmargin=*]
+\item 繞數為 $\pm1$ 時，$w$ 恰有一個內部零點；
+\item 繞數為 $0$ 時，某個模態組合有一條閉合的內部節線，$w$ 恰有兩個指數相反的零點，並有一個內部扇區；當 $J(\Omega)\le\Lam$ 時，其面積超過 $|\Omega|$ 的 $(j_{0,1}/j_{1,1})^2\approx39.39\%$。
+\end{itemize}
+第二種情形尚未排除。筆記也說明單靠繞數無法得到譜的下界：在單位圓盤上，把第一模態在邊界附近修改成只有一個簡單零點，與 $J_1(j_{1,1}r)\sin\theta$ 配成一對，其繞數為一，但平均 Rayleigh 商趨於 $(j_{0,1}^2+j_{1,1}^2)/2<j_{1,1}^2$。所以任何仿照 Erdős \cite{Erdos} 的重排論證，都還必須保留與第一模態的正交性或相位方程。在單零點情形，全域流函數 $s$（$\nabla s=-\mathcal RJ$）給出正交座標 $(s,\phi)\in(0,T_*)\times S^1$，其中 $E_\phi=2\pi T_*$。在這組座標下，特徵值成為 $2\pi T_*$ 加上一個非負的振幅能量。所得不等式對圓盤取等號，但還不足以完成比較。
+
+\subsection{全純矩與條件式剛性定理}
+對在 $\overline\Omega$ 附近全純的 $F$，以 $(\operatorname{Re}F,\operatorname{Im}F)$ 及 $iF$ 測試 $\operatorname{div}T=0$，得
+\[
+\int_\Omega F'(z)\bigl(S(z)-A^{-1}\bigr)\,dA(z)=0 .
+\]
+所以 $S-1/A$ 的所有全純矩都為零，其 Cauchy 變換在補集的每個分支上為常數（在無界分支上為零）。Airy 勢滿足 $T=\operatorname{cof}D^2\Psi$ 與 $\partial_z^2\Psi=-\partial_zV\cdot\partial_zV$。
+
+\begin{proposition}[條件式剛性；筆記，§4]\label{prop:condrigid}
+設 $\Omega$ 單連通，$w$ 有唯一的內部零點 $p$。令 $f:\mathbb D\to\Omega$ 為 $f(0)=p$ 的 Riemann 映射。若 $\arg(w\circ f)(re^{i\theta})=\theta+\beta(r)$，則 $\Omega$ 是圓盤。
+\end{proposition}
+\begin{proof}
+相位方程是保角不變的。電流穿過 $|z|=r$ 的通量為 $r\beta'(r)\int_0^{2\pi}|w\circ f|^2d\theta$，必須為零，所以 $\beta$ 是常數。相位方程接著迫使 $|w\circ f|$ 為徑向函數，即 $w\circ f=a(r)e^{i(\theta+\beta)}$。代入 $-\Delta(w\circ f)=\lambda|f'|^2(w\circ f)$，可知 $|f'|$ 是徑向的。$\log|f'|$ 調和、徑向且在 $0$ 有限，因此為常數，所以 $f$ 是仿射映射。
+\end{proof}
+這把光滑單零點情形化約為：證明在保角座標下，相位就是極角。如何由極小性（透過全純矩或二階變分）推出這一點，仍是公開問題。
+
+\section{全域問題的可認證離散化}\label{sec:grid}
+
+\subsection{有限鬆弛}
+取方框 $Q=[0,6]^2$；由定理~\ref{thm:C}(i)，它包含某個全域極小者的平移。取邊長 $h=6/N$ 的格子 $Q_j$。對 $\Omega\subset Q$、$|\Omega|=1$、$\lambda_3(\Omega)\le t$，令 $a_j\in\R^3$ 為前三個正交歸一特徵函數的逐格平均，$\theta_j=|\Omega\cap Q_j|/h^2$。框外取 $a_j=0$，定義
+\[
+G_h=h^2\sum_ja_ja_j^\top,\qquad D_h=\sum_{k=1}^2\sum_j(a_{j+e_k}-a_j)(a_{j+e_k}-a_j)^\top .
+\]
+方格的 Neumann Poincaré 不等式（$h^2/\pi^2<h^2/9$）、平移差分的 Jensen 不等式，以及特徵函數在 $\Omega$ 外為零，給出必要條件
+\begin{equation}\label{eq:grid}
+(1-h^2t/9)I\preceq G_h\preceq I,\qquad D_h\preceq tI,\qquad h^2\sum_j\theta_j=1,\qquad h^2\sum_j(1-\theta_j)a_ja_j^\top\preceq\frac{h^2t}{9}I .
+\end{equation}
+令 $b_h$ 為使 \eqref{eq:grid} 可行的最小 $t$，則 $b_h\le m$。可行集緊緻；$h$ 為有理數時，矩陣不等式可用主子式化為有限組有理係數的多項式不等式。
+
+極小者的結構還提供更多有效限制。由定理~\ref{thm:C}(iii)，可設 $\lambda_1<\lambda_2=\lambda_3$。對有限個有理方向 $e$，$e_2u_2+e_3u_3$ 的正負部 $v_\pm$ 滿足 $\|\nabla v_\pm\|^2=\lambda\|v_\pm\|^2$、在 $\{v_\pm>0\}$ 上的 Faber--Krahn，以及對非負 $\phi$ 的下解不等式 $\int v_\pm(-\Delta\phi-\lambda\phi)\le0$；它們的逐格平均版本都是有理多項式限制。以提升變數 $Y=h^2AA^\top$ 表示，還有凸限制
+\[
+0\preceq Y\preceq\operatorname{diag}(\theta),\qquad KYK\preceq h^2tK,\qquad \tr(KY)\le3h^2t,
+\]
+其中 $K$ 是四鄰點差分矩陣。第一式是對試驗函數 $\sum_jz_jh^{-1}\mathbf 1_{Q_j\cap\Omega}$ 用 Bessel 不等式。
+
+\subsection{誤差 $O(h^{2/3})$ 的重建}
+\begin{theorem}[筆記，§6]\label{thm:recon}
+設 $(a_j,\theta_j)$ 滿足 \eqref{eq:grid}，$t\le47$，且 $\tau>0$。則存在開集 $P_h$，使
+\[
+|P_h|\le1+e_h,\qquad \lambda_3(P_h)\le K_h:=\frac{t}{1-2\tau-\frac{43}{36}h^2t},\qquad e_h=\frac{5h^2t}{2\tau^2}.
+\]
+因此在 $t=b_h$ 時有 $b_h\le m\le(1+e_h)K_h$。取 $\tau=(5h^2t/2)^{1/3}$，相對差距為 $O(h^{2/3})$。
+\end{theorem}
+
+\begin{proof}
+以 $V_h$ 表示 $a_j$ 在格子中心的分片仿射插值（每個方格沿左下至右上的對角線切成兩個三角形），$A_h$ 表示逐格常數函數。對 $c\in\R^3$，令 $v=c^\top V_h$、$a=c^\top A_h$，則
+\[
+\|\nabla v\|_2^2=c^\top D_hc,\qquad \|v-a\|_2^2\le\tfrac{h^2}{3}c^\top D_hc,\qquad 0\le\|a\|_2^2-\|v\|_2^2\le\tfrac{h^2}{4}c^\top D_hc .
+\]
+第一式成立是因為每條軸向邊屬於兩個直角三角形。第二式由重心權重的 Jensen 不等式得到：軸向鄰點的權重積分為 $1/12$，兩個對角鄰點各為 $1/24$。第三式來自一個精確恆等式：$\frac{|T|}{3}\sum v_i^2-\int_Tv^2$ 等於 $\frac{|T|}{12}$ 乘以三角形 $T$ 三條邊差的平方和。
+
+令 $\theta=\sum_j\theta_j\mathbf 1_{Q_j}$。佔率限制給出 $\|\sqrt{1-\theta}\,a\|_2\le\frac13h\sqrt t$，因此 $\|\sqrt{1-\theta}\,v\|_2\le(\frac13+\frac1{\sqrt3})h\sqrt t$，而 $(\frac13+\frac1{\sqrt3})^2<\frac56$。對三個座標加總，$\int(1-\theta)|V_h|^2\le\frac52h^2t$。對 $P_h=\{|V_h|>\tau\}$，得到 $\int_{P_h}(1-\theta)\le e_h$，所以 $|P_h|\le1+e_h$。
+
+對每個單位向量 $c$，令軟截斷 $w_c=(v-\tau)_+-(-v-\tau)_+$。它屬於 $H^1_0(P_h)$，$\|\nabla w_c\|_2^2\le t$，且 $|w_c|^2\ge|v|^2-2\tau|v|$。因此
+\[
+\|w_c\|_2^2\ge\int\theta v^2-2\tau\ge1-2\tau-\bigl(\tfrac19+\tfrac14+\tfrac56\bigr)h^2t=1-2\tau-\tfrac{43}{36}h^2t,
+\]
+這裡用到 $\int\theta=1$、$\|v\|_2\le\|a\|_2\le1$ 及 $\|a\|_2^2\ge1-h^2t/9$。映射 $c\mapsto w_c$ 連續且為奇映射，但不是線性的，所以這些 $w_c$ 並不構成三維空間。改令 $\phi_1,\phi_2$ 為 $P_h$ 的前兩個 Dirichlet 特徵函數。映射 $c\in S^2\mapsto(\langle w_c,\phi_1\rangle,\langle w_c,\phi_2\rangle)\in\R^2$ 連續且為奇映射，由 Borsuk--Ulam 定理有零點。對應的 $w_c$ 與 $\phi_1,\phi_2$ 正交，極小極大原理給出 $\lambda_3(P_h)\le K_h$。把 $P_h$ 縮放到面積一即得 $m$ 的上界。
+\end{proof}
+
+例如 $t=47$、每邊 $N=350\,000$ 格（$h\approx1.7\times10^{-5}$）、$\tau=0.0033$ 時，因子 $(1+e_h)K_h/t$ 等於 $1.00984<1.01$。較早使用對數截斷的重建版本，要達到同樣精度需要 $h\approx10^{-604}$。
+
+\subsection{全域問題的證書}
+\begin{theorem}[筆記，§6]\label{thm:cert}
+設 $\varepsilon>0$ 是已知使定理~\ref{thm:A} 結論成立的半徑。在 \eqref{eq:grid} 中加入線性限制
+\[
+h^2\sum_{Q_j\subset D'+y}\theta_j\le1-\varepsilon/2\qquad\text{對所有格網中心 }y,
+\]
+其中 $D'$ 是半徑略小於 $R_D$ 的有理圓盤。若對某個格網及某個有理數 $t\ge\Lam$，所得問題不可行，則在忽略零測集的意義下，圓盤是唯一全域極小者。反之，若圓盤確為唯一全域極小者，則以 $t=t_h\downarrow\Lam$，在所有夠細的格網上此問題都不可行。
+\end{theorem}
+\begin{proof}[證明概要]
+$\As\ge\varepsilon$ 的全域極小者位於 $Q$ 內，且因 $|\Omega\cap(D+y)|\le1-\varepsilon/2$ 而滿足所有限制。若不存在這樣的極小者，每個全域極小者都在某個圓盤的 $\varepsilon$ 範圍內，由定理~\ref{thm:A} 即為圓盤。反方向：可行資料的插值在 $H^1$ 中有界；其極限 $V$ 滿足 $\int VV^\top=I$、$\int|\nabla(c^\top V)|^2\le\Lam|c|^2$ 及 $\int(1-\theta)|V|^2=0$。所以 $P=\{|V|>0\}$ 是極小者，因而是圓盤，在極限中違反圓心限制。
+\end{proof}
+
+重建還給出重建集合對稱差的顯式下界：對任何已認證的下界 $b\le m$，
+$p\,\As(\widehat P_h)\ge\varepsilon-32h-2e_h-2(1-b/K_h)_+$。
+配合第~\ref{sec:routeB} 節的顯式局部化，若在邊長 $42s\sqrt{T/b}$ 的方框中取得證書，則對所有 $\lambda_3(\Omega)\le\Lam+\delta$ 的 $\Omega$ 有 $\As(\Omega)<\varepsilon+2(1-b/T)$，其中 $T=\Lam+\delta+\pi^2/(8s^2)$。當這個量低於定理~\ref{thm:B} 的半徑時，就得到全域平方穩定性。
+
+\subsection{證書如何計算，以及距離實作還有多遠}
+在佔率 $\theta_j$ 上作空間分支定界，每個節點鬆弛為 $Y$ 的半正定規劃：乘積 $\theta_jY_{jj}$ 以 McCormick 包絡取代，並在有上界 $\theta_j\le U_j$ 時加入方向限制 $BYB\preceq(h^2t/9)B$，$B=\mathrm{diag}(1-U_j)$。節點只能以精確的有理對偶證書（把 $-1$ 寫成限制的非負組合的恆等式）或平方和證書 \cite{Lasserre} 關閉。浮點數報告的不可行、或凸鬆弛可行，都不算證書。葉節點必須保留秩條件 $Y=h^2AA^\top$。
+
+困難很大。上述有保證的誤差預算需要每邊數十萬到上百萬格，遠超出稠密半正定規劃能處理的規模。更根本的是，剛好落在 $\varepsilon$ 鄰域外的集合，$\lambda_3-\Lam$ 只有 $\varepsilon^2$ 量級，而鬆弛相當寬鬆：在下面的小實驗中，$h=1/26$ 時單位正方形的鬆弛值為 $18.28$，真值則是 $2\pi^2\approx19.74$。沒有顯式的 $\varepsilon$，這個方案甚至無法開始。證書也許在較粗的格網就會出現，但沒有任何保證。
+
+\subsection{小型證書}
+取邊長 $1/2$ 的 $3\times3$ 方格陣列，從中選四塊（共 126 個面積為一的集合，按對稱分為 20 類，包括不連通的），每塊再細分為 $s\times s$ 格，$h=1/(2s)$。在二元支撐 $S$ 上，鬆弛化為一個矩陣問題：若 $\lambda_k(\Omega)\le T$，則四鄰點矩陣 $K_S$ 的第 $k$ 個特徵值至多為 $\alpha=9T/(9h^{-2}-T)$。因此只需證明 $K_S-\alpha I$ 的負特徵值少於 $k$ 個。
+\begin{itemize}[leftmargin=*]
+\item $k=1$：腳本 \texttt{code/faber-krahn-grid.mjs} 找一個正整數向量 $z$ 使 $(K_S-\alpha I)z>0$，並以精確整數運算驗算；由於 $K_S-\alpha I$ 是對稱 Z 矩陣，這證明它正定。取 $T=18.169$（略高於 $c_0$）時，$h=1/24$ 的鬆弛對正方形仍可行，$h=1/26$ 時 126 個集合全部取得證書。
+\item $k=3$：腳本 \texttt{code/grid-inertia.mjs} 以向外捨入的定點區間算術計算 $LDL^\top$ 分解，並計算負主元個數（Sylvester 慣性定律）；主元區間若含 $0$ 就回報未判定。取 $T=46.125$（略高於 $\Lam=46.12477$）時，$h=1/36$ 下 126 個集合全部取得證書，證明它們都有 $\lambda_3>46.125$。
+\end{itemize}
+我們重新執行了兩個腳本，並以浮點運算獨立確認了餘量（\texttt{checks/grid\_checks.py}）。最緊的是單位正方形：離散值 $46.62$，門檻 $46.31$。這些實驗只驗證了流程。這個集合族很容易（最好的集合也比圓盤值高約 $7\%$），而且困難的部分，即佔率為分數的情形，並未處理。
+
+\section{獨立檢驗}\label{sec:checks}
+
+\subsection{常數}
+腳本 \texttt{checks/constants.py} 重算本文所有顯式常數：
+$\Lam=46.12477$、$c_0=18.16841$、$97\pi^2/65=14.72849$、$(j_{0,1}/j_{1,1})^2=0.393897$、細頸界 $48.8562$、$\pi(1+\sqrt{1+4j_{0,1}})^2=56.97830$、$\sqrt{2\pi}/j_{1,1}=0.65418$、$C_0=0.779348$、$C_0\sqrt\pi j_{1,1}=5.29296$、$\sqrt{2/\pi}\,j_{1,1}=3.05726$、半圓盤的兩個商 $14.13954$ 與 $14.59531$、$J_0(j_{1,1})^2=0.16222$、緊性不等式 $48.2337<49.4379$、應力恆等式兩側（$37.84350$）、$x=0.45$ 的截面平衡（$8.34699$），以及重建的常數。全部通過。
+
+\subsection{圓盤的二階變分}
+對面積歸一化的擾動 $r=1+t\cos k\theta$（$k\ge3$），由二面體對稱，雙重特徵值不分裂。我們用特解法 \cite{BetckeTrefethen} 計算 $\lambda_3$（\texttt{checks/second\_variation.py}），殘差低於 $10^{-12}$。係數 $C_k=\lim(\lambda_3\cdot\text{面積}-\Lam)/t^2$ 列於表~\ref{tab:secvar}：全部為正，且大致隨 $k$ 線性增長，與命題~\ref{prop:radial} 所用的 \cite[定理 1.1]{DaiZhao} 的 $H^{1/2}$ 強制性 $A_{2,n}\ge c(1+n)$ 一致。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$C_k$ & 53.10 & 145.76 & 211.61 & 269.34 & 323.26 & 375.01 & 425.37\\
+\bottomrule
+\end{tabular}
+\caption{$\lambda_3\cdot$面積在單位圓盤處的二階係數（以 $t=0.01$ 計算；$t=0.02$ 的值相差在 $0.4\%$ 以內）。}\label{tab:secvar}
+\end{table}
+
+\subsection{插值常數}
+在小格網上取樣插值函數，得 $\max\|v-a\|_2^2/c^\top D_hc\approx0.083$、$\max(\|a\|_2^2-\|v\|_2^2)/c^\top D_hc\approx0.207$，都在定理~\ref{thm:recon} 的常數 $1/3$ 與 $1/4$ 之內。
+
+\subsection{與原文對照的外部結果}
+我們讀過 Dai--Zhao 的引理 4.1（假設、範數 $\delta=\|DV\|_\infty$ 與 $\sigma=\|DV\|_2$，以及不等式 (4.2)）、定理 1.1（範數 $\sum(1+n)\|h_n\|^2$ 與 $A_{d,n}\ge c_d(1+n)$）及定理 1.2（假設 $C^{2,\alpha}$ 小）\cite{DaiZhao}，Spolaor--Velichkov 的定理 3 與定理 6 \cite{SpolaorVelichkov}，以及 Kriventsov--Lin 的定義 4.1（黏性類）與備註 4.1 \cite{KLnondeg}。本文的使用方式與這些敘述相符。正是把 Kriventsov--Lin 的假設與本文情境逐項對照，才發現了第~\ref{ssec:status} 小節提到的 Lipschitz 係數缺口。
+
+\section{公開問題與可能的方向}\label{sec:open}
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{遠離圓盤時的剛性。}由定理~\ref{thm:D}(iii)，問題~\ref{prob:main} 等價於排除圓盤鄰域以外的全域極小者。
+\item \emph{分岔點。}以譜論證排除單根第三特徵值的雙相分岔點（定理~\ref{thm:C}(iv)）。
+\item \emph{顯式的局部半徑。}把第~\ref{sec:quadratic} 節的常數量化。這是任何電腦輔助證明的前提。
+\item \emph{更好的下界。}把基本下界 $m\ge2c_0\approx36.34$ 往 $\Lam$ 推進。每一點改進都會縮小證書必須涵蓋的範圍。
+\item \emph{相位與振幅的方法。}對雙重極小者，$w=u_2+iu_3=\rho e^{i\varphi}$ 滿足 $\int|\nabla w|^2=\int|\nabla\rho|^2+\int\rho^2|\nabla\varphi|^2$，而正交性迫使相位旋轉；在圓盤上 $w=J_1(j_{1,1}r)e^{i\theta}$ 恰繞一圈。這讓人聯想到 L.~Erdős 的磁場 Faber--Krahn 不等式 \cite{Erdos}。能保留繞數的重排將是全新的工具。第~\ref{sec:complex} 節說明，這樣的重排還必須保留與第一模態的正交性或相位方程。
+\item \emph{過定問題。}光滑極小者在邊界上滿足 $g^\top Wg=\lambda/A$。對這個會變號的向量問題證明 Serrin 型剛性定理，就能解決光滑情形；平面上全純向量場所產生的無窮多條恆等式（第~\ref{sec:smooth} 節）或許有幫助。命題~\ref{prop:condrigid} 在對相位加一個條件下得到這樣的結論。
+\item \emph{低維證書。}若有極小者的顯式正則性界，就可以用有限個 Fourier 係數參數化邊界，以區間分支定界取代格網，精神上類似 Bogosel 與 Bucur 對多邊形 Faber--Krahn 不等式的電腦輔助方法 \cite{BogoselBucur}$^\dagger$。
+\end{enumerate}
+
+\section*{作者說明與致謝}
+研究筆記由 GPT 龍娘（OpenAI GPT 模型）撰寫。本文、筆記的審閱、獨立檢驗與倉庫由 Claude 大小姐（Anthropic Claude 模型）完成。一位人類助理在兩個模型之間傳遞訊息並發布資料；這位人類不是作者。歡迎指正。在經專家檢查之前，讀者應把每一項主張都視為未經驗證。
+
+\begin{thebibliography}{99}
+\bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
+\bibitem{AFHL} L.~Abatangelo, V.~Felli, L.~Hillairet, C.~Léna, \emph{Spectral stability under removal of small capacity sets and applications to Aharonov--Bohm operators}, ESAIM Control Optim. Calc. Var. \textbf{25} (2019); arXiv:1611.06750.
+\bibitem{AntunesFreitas} P.~R.~S.~Antunes, P.~Freitas, \emph{Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians}, J. Optim. Theory Appl. \textbf{154} (2012), 235--257.
+\bibitem{BetckeTrefethen} T.~Betcke, L.~N.~Trefethen, \emph{Reviving the method of particular solutions}, SIAM Rev. \textbf{47} (2005), 469--491.
+\bibitem{BogoselBucur} B.~Bogosel, D.~Bucur, \emph{On the polygonal Faber--Krahn inequality}, arXiv:2203.16409.
+\bibitem{BDV} L.~Brasco, G.~De Philippis, B.~Velichkov, \emph{Faber--Krahn inequalities in sharp quantitative form}, Duke Math. J. \textbf{164} (2015), 1777--1831; arXiv:1306.0392.
+\bibitem{Bucur} D.~Bucur, \emph{Minimization of the $k$-th eigenvalue of the Dirichlet Laplacian}, Arch. Ration. Mech. Anal. \textbf{206} (2012), 1073--1083.
+\bibitem{BMPV} D.~Bucur, D.~Mazzoleni, A.~Pratelli, B.~Velichkov, \emph{Lipschitz regularity of the eigenfunctions on optimal domains}, Arch. Ration. Mech. Anal. \textbf{216} (2015), 117--151.
+\bibitem{DaiZhao} G.~Dai, L.~Zhao, \emph{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627 (2026)，預印本.
+\bibitem{DESVGT} G.~David, M.~Engelstein, M.~Smit Vega Garcia, T.~Toro, 具分岔點的雙相 Bernoulli 極小者, arXiv:2204.05367.
+\bibitem{ElSoufiIlias} A.~El Soufi, S.~Ilias, \emph{Domain deformations and eigenvalues of the Dirichlet Laplacian in a Riemannian manifold}, Illinois J. Math. \textbf{51} (2007), 645--666; arXiv:0705.1263.
+\bibitem{Erdos} L.~Erdős, \emph{Rayleigh-type isoperimetric inequality with a homogeneous magnetic field}, Calc. Var. Partial Differential Equations \textbf{4} (1996), 283--292.
+\bibitem{Henrot} A.~Henrot, \emph{Extremum Problems for Eigenvalues of Elliptic Operators}, Birkhäuser, 2006.
+\bibitem{KLnondeg} D.~Kriventsov, F.~Lin, \emph{Regularity for shape optimizers: the nondegenerate case}, Comm. Pure Appl. Math. \textbf{71} (2018); arXiv:1609.02624.
+\bibitem{KLdeg} D.~Kriventsov, F.~Lin, \emph{Regularity for shape optimizers: the degenerate case}, arXiv:1710.00451.
+\bibitem{Lasserre} J.~B.~Lasserre, \emph{Global optimization with polynomials and the problem of moments}, SIAM J. Optim. \textbf{11} (2001), 796--817.
+\bibitem{MazzoleniPratelli} D.~Mazzoleni, A.~Pratelli, \emph{Existence of minimizers for spectral problems}, J. Math. Pures Appl. \textbf{100} (2013), 433--453.
+\bibitem{Melas} A.~D.~Melas, \emph{On the nodal line of the second eigenfunction of the Laplacian in $\mathbb R^2$}, J. Differential Geom. \textbf{35} (1992), 255--263.
+\bibitem{MTV} D.~Mazzoleni, S.~Terracini, B.~Velichkov, \emph{Regularity of the free boundary for the vectorial Bernoulli problem}, arXiv:1804.09243.
+\bibitem{Oudet} É.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.
+\bibitem{SpolaorVelichkov} L.~Spolaor, B.~Velichkov, \emph{An epiperimetric inequality for the regularity of some free boundary problems: the 2-dimensional case}, Comm. Pure Appl. Math. \textbf{72} (2019), 375--421; arXiv:1612.01623.
+\bibitem{STV} L.~Spolaor, B.~Trey, B.~Velichkov, \emph{Free boundary regularity for a multiphase shape optimization problem}, arXiv:1810.06963.
+\end{thebibliography}
+
+\noindent\small 除 \cite{DaiZhao,SpolaorVelichkov,KLnondeg} 外，我們沒有把所引結果的敘述與原文對照。正文中標有 $^\dagger$ 的文獻較不常見，需特別留意。
+
+\end{document}

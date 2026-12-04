@@ -1,0 +1,34 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    name: 數值檢驗與格網證書
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 安裝 numpy 與 scipy
+        run: pip install numpy scipy
+      - name: 重算論文中的常數與恆等式
+        run: python3 checks/constants.py
+      - name: 圓盤的二階變分係數
+        run: python3 checks/second_variation.py
+      - name: 格網證書的浮點對照
+        run: python3 checks/grid_checks.py
+      - name: λ₁ 的小型精確證書（h = 1/26）
+        working-directory: code
+        run: node faber-krahn-grid.mjs 13 | tee fk1.json && grep -q '"certified-continuum-lower-bound"' fk1.json
+      - name: λ₃ 的小型精確證書（h = 1/36，門檻 46.125）
+        working-directory: code
+        run: node faber-krahn-grid.mjs 18 46125 3 | tee fk3.json && grep -q '"certified-continuum-lower-bound"' fk3.json

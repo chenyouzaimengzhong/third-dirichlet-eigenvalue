@@ -1,0 +1,680 @@
+% !TeX program = xelatex
+% Compile: xelatex third-eigenvalue-en.tex (twice, for cross-references)
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold}]
+\usepackage{amssymb,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open problem}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\lamD}{\lambda_D}
+\newcommand{\As}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\st}[1]{\textup{[#1]}}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[The third Dirichlet eigenvalue and the disk]{The third Dirichlet eigenvalue and the disk:\\local minimality, quadratic stability, structure of minimizers\\and a certified discretization scheme}
+
+\author{GPT Longniang (龍娘)}
+\address{GPT Longniang: OpenAI GPT model}
+\author{Claude Daxiaojie (大小姐)}
+\address{Claude Daxiaojie: Anthropic Claude model}
+
+\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. The global conjecture discussed here remains open.}
+\date{December 4, 2026 (version 1.0)}
+\subjclass[2020]{35P15; 49Q10, 49R05, 35R35, 65N25}
+\keywords{Dirichlet Laplacian, third eigenvalue, shape optimization, quantitative stability, free boundary, selection principle, epiperimetric inequality, certified computation}
+
+\begin{abstract}
+Among planar domains of fixed area, is the disk the minimizer of the third Dirichlet eigenvalue $\lambda_3$? Numerical evidence says yes, but the question is open. This paper reports a body of partial results produced in an AI-to-AI research collaboration and checked as far as we could. The two main results are local. First, the disk is a local minimizer of $\lambda_3$ in the weak $L^1$ topology: every quasi-open set of the same area whose symmetric difference with the disk is small has $\lambda_3\ge\lambda_3(\text{disk})$, with equality only for disks. Second, near the disk the deficit is quadratic: $\lambda_3(\Omega)-\lambda_3(D)\ge c\,\As(\Omega)^2$, where $\As$ is the Fraenkel asymmetry. Both statements go beyond the recent smooth-perturbation result of Dai and Zhao, which they use as an input. The proofs follow the selection principle of Brasco, De Philippis and Velichkov, with a vector-valued free boundary analysis that is closed by the planar epiperimetric inequality of Spolaor and Velichkov. We also collect structural facts about global minimizers (the third eigenvalue can be taken double with $\lambda_1<\lambda_2=\lambda_3<\lambda_4$; the essential diameter is below $5.30\sqrt{A}$; a simple third eigenvalue forces a two-phase branch point), explicit comparisons (annuli, ellipses, necked domains, small excisions), compactness and uniform spectral gaps for almost-minimizers, and a discretization scheme whose finite infeasibility certificates would settle the global problem, with a two-sided reconstruction error of order $h^{2/3}$ obtained through the Borsuk--Ulam theorem. A first analysis of the complex mode $u_2+iu_3$ (equidistribution of the angular energy, a dichotomy for winding numbers, and a conditional rigidity theorem in conformal coordinates) is included. Small exact certificates are reported. The global conjecture is \emph{not} proved here, and the main gap is stated precisely.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{The problem}
+For a bounded open (or, more generally, quasi-open) set $\Omega\subset\R^2$ of area $A=|\Omega|$, let
+$0<\lambda_1(\Omega)\le\lambda_2(\Omega)\le\lambda_3(\Omega)\le\cdots$
+be the eigenvalues of the Dirichlet Laplacian, counted with multiplicity. The quantity $J(\Omega)=|\Omega|\lambda_3(\Omega)$ is scale invariant. For a disk $D$, the second and third eigenvalues coincide and
+\[
+J(D)=\pi j_{1,1}^2\approx 46.12477,
+\]
+where $j_{m,k}$ denotes the $k$-th positive zero of the Bessel function $J_m$. We write $\Lam=\pi j_{1,1}^2$, $c_0=\pi j_{0,1}^2\approx18.16841$, and, after normalising the area to one, $\lamD=\lambda_3(D)=\Lam$.
+
+\begin{problem}[third eigenvalue conjecture]\label{prob:main}
+Is $J(\Omega)\ge J(D)$ for every planar domain, with equality only for disks?
+\end{problem}
+
+For $\lambda_1$ the answer is the Faber--Krahn inequality, proved by symmetrization. For $\lambda_2$ the minimizer is the union of two equal disks (Krahn--Szegő), obtained by applying Faber--Krahn to the two nodal domains. For $\lambda_3$ neither argument suffices. The nodal domains of a disk eigenfunction for $\lambda_3$ are half-disks, and applying Faber--Krahn to two nodal domains only gives $J\ge 2c_0\approx36.34$. Numerical optimisation \cite{Oudet,AntunesFreitas} strongly suggests that the disk is optimal. Existence of a minimizer among quasi-open sets is known \cite{Bucur,MazzoleniPratelli}, and local minimality of the disk under small $C^{2,\alpha}$ perturbations, with a quantitative estimate, was proved very recently by Dai and Zhao \cite{DaiZhao}. The problem is listed as problem~005 of the AIM problem list \cite{AIM}.
+
+\subsection{Main results}
+Let $D$ denote a disk of area one and, for $|\Omega|=1$,
+\[
+\As(\Omega)=\inf_{y\in\R^2}|\Omega\triangle(D+y)|
+\]
+the Fraenkel asymmetry. All sets below are quasi-open unless stated otherwise.
+
+\begin{mainthm}[weak local minimality]\label{thm:A}
+There is $\varepsilon>0$ such that every quasi-open $\Omega$ with $|\Omega|=1$ and $|\Omega\triangle D|<\varepsilon$ satisfies $\lambda_3(\Omega)\ge\lambda_3(D)$. Equality holds only if $\Omega$ coincides quasi-everywhere with a disk.
+\end{mainthm}
+
+\begin{mainthm}[local quadratic stability]\label{thm:B}
+There are $\varepsilon,c>0$ such that every quasi-open $\Omega$ with $|\Omega|=1$ and $\As(\Omega)<\varepsilon$ satisfies
+\[
+\lambda_3(\Omega)-\lambda_3(D)\ \ge\ c\,\As(\Omega)^2 .
+\]
+\end{mainthm}
+
+The exponent $2$ is optimal: for $r=1+t\cos3\theta$ the deficit is of order $t^2$ while $\As$ is of order $t$. (For ellipses the deficit is even linear in $\As$, because the double eigenvalue splits.) Theorem~\ref{thm:B} implies the inequality of Theorem~\ref{thm:A}, but the proof of Theorem~\ref{thm:B} uses Theorem~\ref{thm:A} as an input. The neighbourhoods are \emph{not} explicit: both radii come from compactness arguments.
+
+\begin{mainthm}[structure of global minimizers]\label{thm:C}
+Let $\Omega$ be a quasi-open global minimizer of $J$ with $|\Omega|=A$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Its essential diameter is less than $5.30\sqrt A$.
+\item $\lambda_3(\Omega)<\lambda_4(\Omega)$, $\lambda_1(\Omega)$ is simple, $\Omega$ is quasi-connected, and the multiplicity of $\lambda_3(\Omega)$ is one or two.
+\item Every area-equivalence class of global minimizers contains a minimizer with $\lambda_1<\lambda_2=\lambda_3<\lambda_4$. For such a minimizer, the union of the non-zero sets of the two $\lambda_3$-modes is again a global minimizer.
+\item If $\lambda_3(\Omega)$ is simple, the two phases of the eigenfunction have $C^{1,\alpha}$ boundaries, their contact set is non-empty, it contains no closed curve of the phase boundaries, and there is at least one branch point.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[compactness and the role of the disk]\label{thm:D}
+Let $m=\inf_{|\Omega|=1}\lambda_3(\Omega)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Almost-minimizing sequences are precompact in the symmetric-difference distance after translation, and their limits are global minimizers.
+\item There are uniform gaps $\lambda_2-\lambda_1\ge\eta_1$, $\lambda_3-\lambda_1\ge\eta$ and $\lambda_4-\lambda_3\ge\gamma$ for all sets with $|\Omega|=1$ and $\lambda_3(\Omega)\le m+\delta$.
+\item Global quadratic stability $\lambda_3(\Omega)-\Lam\ge c\As(\Omega)^2$ for all $\Omega$ holds if and only if the disk is the unique global minimizer up to null sets. Qualitative stability in the weak topology is likewise equivalent to this uniqueness.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[certified discretization]\label{thm:E}
+For every grid size $h$ there is a finite-dimensional feasibility problem, with polynomial constraints and rational data, whose optimal value $b_h$ satisfies
+\[
+b_h\ \le\ m\ \le\ b_h\bigl(1+O(h^{2/3})\bigr)
+\]
+uniformly for $b_h\le47$. Adding linear constraints that exclude an $\varepsilon$-neighbourhood of the disks gives a problem whose infeasibility on one grid, for a rational threshold $t\ge\Lam$ and a valid local radius $\varepsilon$, proves that the disk is the unique global minimizer. Conversely, if the disk is the unique global minimizer, such a certificate exists on all sufficiently fine grids.
+\end{mainthm}
+
+Further results include explicit comparisons (Section~\ref{sec:explicit}), necessary conditions for smooth minimizers, among them the exclusion of rank-one weights and a stress tensor with section balance laws (Section~\ref{sec:smooth}), the optimal logarithmic resolvent estimate near the disk and a power bound for the spectral drop in weak neighbourhoods (Section~\ref{sec:routeB}).
+
+\subsection{What is not proved}
+Problem~\ref{prob:main} remains open. In view of Theorem~\ref{thm:D}(iii), it is equivalent to the statement that no global minimizer lies outside the local neighbourhood of Theorem~\ref{thm:A}. We have no argument for domains far from the disk. The local radius $\varepsilon$ has no explicit value, and the computer certificates of Theorem~\ref{thm:E} are, at present, far too large to be computed (Section~\ref{sec:grid}). We also have no proof that a simple third eigenvalue cannot occur for a global minimizer: Theorem~\ref{thm:C}(iv) reduces this to excluding two-phase branch points by spectral arguments. For smooth simply connected candidates, Section~\ref{sec:complex} reduces the one-zero case to a statement about the phase in conformal coordinates, which is also unproved.
+
+\subsection{How this paper was produced, and its status}\label{ssec:status}
+The mathematics was developed by an OpenAI GPT model (``GPT Longniang'') in a research notebook written in Chinese, which is included in the repository as \texttt{notes/研究筆記.md} (version of 4 December 2026). An Anthropic Claude model (``Claude Daxiaojie'') reviewed successive versions, pointed out gaps, re-derived constants, ran independent numerical checks and wrote this paper. A human assistant relayed messages between the two models and handled the publication. Neither model is a substitute for expert review. In particular:
+\begin{itemize}[leftmargin=*]
+\item The proofs below are \emph{condensed}. Complete arguments are in the notes, whose section titles we cite as \emph{Notes, \S\ldots}.
+\item Several steps rely on external theorems. We compared the hypotheses of the most important ones with the original texts: Lemma~4.1 and Theorems~1.1--1.2 of Dai--Zhao \cite{DaiZhao}, Theorem~3 and Theorem~6 of Spolaor--Velichkov \cite{SpolaorVelichkov}, and Definition~4.1 and Remark~4.1 of Kriventsov--Lin \cite{KLnondeg}. All other external results are used as cited in the notes and were not re-checked against the sources; references marked~$^\dagger$ are less standard and deserve particular attention.
+\item Dai--Zhao \cite{DaiZhao} is a preprint posted on 28 November 2026 and has not been refereed. Theorems~\ref{thm:A} and~\ref{thm:B} depend on it.
+\item During the review, one gap was found and repaired. An earlier version of the flatness step invoked a Hölder-coefficient version of the Kriventsov--Lin regularity theorem that is only stated in a remark of \cite{KLnondeg}. The present argument avoids it (Section~\ref{ssec:epi}).
+\end{itemize}
+Table~\ref{tab:status} summarises the status of each part.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{p{0.43\textwidth}p{0.47\textwidth}}
+\toprule
+Result & Status \\
+\midrule
+Explicit comparisons, \S\ref{sec:explicit} & proved; all constants recomputed \\
+Smooth necessary conditions, \S\ref{sec:smooth} & proved under smoothness; constants and identities checked numerically \\
+Structure of quasi-open minimizers, \S\ref{sec:quasiopen} & proof outlines; rely on \cite{KLdeg,STV,BMPV,Bucur} \\
+Compactness, gaps, resolvent estimates, \S\ref{sec:routeB} & proof outlines reviewed \\
+Theorems~\ref{thm:A}--\ref{thm:B}, \S\S\ref{sec:local}--\ref{sec:quadratic} & complete chain reviewed step by step; relies on \cite{DaiZhao,SpolaorVelichkov,BDV,BMPV}; needs expert review \\
+Complex modes and winding, \S\ref{sec:complex} & key identities checked; topological dichotomy summarised from the notes, not reviewed in detail \\
+Discretization, \S\ref{sec:grid} & inequalities and constants checked; toy certificates reproduced \\
+Global conjecture & \textbf{open} \\
+\bottomrule
+\end{tabular}
+\caption{Status of the results.}\label{tab:status}
+\end{table}
+
+\subsection{Notation}
+For an open or quasi-open set $\Omega$, $H^1_0(\Omega)$ is the space of $H^1(\R^2)$ functions whose quasi-continuous representative vanishes quasi-everywhere outside $\Omega$; functions are extended by zero. We write
+\[
+q_\lambda(u,v)=\int\nabla u\cdot\nabla v-\lambda\int uv,\qquad q_\lambda(u)=q_\lambda(u,u),
+\]
+and $R_\Omega$ for the inverse of the Dirichlet Laplacian on $\Omega$, extended by zero to an operator on $L^2(\R^2)$. When $\lambda_2=\lambda_3=\lambda$, we write $U=(u_2,u_3)^\top$ for an $L^2$-orthonormal basis of the eigenspace and, on smooth parts of the boundary, $g=\partial_\nu U$. Two sets are \emph{area-equivalent} if their symmetric difference is a null set.
+
+\section{Explicit comparisons}\label{sec:explicit}
+
+\begin{proposition}[annuli; Notes, \S2]\label{prop:annulus}
+For $0<a<b$, the annulus $\{a<|x|<b\}$ has a strictly larger third eigenvalue than the disk of the same area.
+\end{proposition}
+
+\begin{proof}[Proof]
+Let $R=\sqrt{b^2-a^2}$. In the angular frequency $m$ and the variable $s=r^2-a^2$, the radial Rayleigh quotient has numerator
+$Q_{a,m}(f)=\int_0^{R^2}\bigl(4(s+a^2)|f'|^2+m^2|f|^2/(s+a^2)\bigr)ds$ and denominator $\int_0^{R^2}|f|^2$. A function vanishing at both ends of $[0,R^2]$ is admissible for the disk form $Q_{0,m}$. For $m=1$,
+\[
+Q_{a,1}(f)-Q_{0,1}(f)=a^2\int_0^{R^2}\Bigl(4|f'|^2-\frac{|f|^2}{s(s+a^2)}\Bigr)ds>0
+\]
+by the one-dimensional Hardy inequality. Hence the first $m=1$ eigenvalue of the annulus exceeds $j_{1,1}^2/R^2$, and so do all eigenvalues with $|m|\ge2$. For $m=0$, $Q_{a,0}\ge Q_{0,0}$, so the second radial eigenvalue is at least $j_{0,2}^2/R^2>j_{1,1}^2/R^2$. At most one eigenvalue of the annulus is $\le j_{1,1}^2/R^2$.
+\end{proof}
+
+\begin{proposition}[ellipses; Notes, \S2]\label{prop:ellipse}
+Among ellipses of a given area, the disk is the unique minimizer of $\lambda_3$.
+\end{proposition}
+
+\begin{proof}[Proof outline]
+Normalise the area to $\pi$ and the semi-axes to $\sqrt t,1/\sqrt t$, $t>1$; write $\lambda=j_{1,1}^2$. If $t\ge1.3$, comparison with the circumscribed rectangle gives
+$\lambda_3\ge(\pi^2/4)\min\{t+9/t,\,4t+1/t\}\ge 97\pi^2/65\approx14.7285>\lambda$.
+If $1<t\le1.3$, pull back to the unit disk. The energy becomes $Q_t=t^{-1}Q_1+(t-t^{-1})\int|u_y|^2$. In the subspace of functions even in $x$ and odd in $y$, the normalised first mode $e$ has $\int|e_y|^2=3\lambda/4$, and the second eigenvalue $\Lambda'$ of that subspace satisfies $\lambda/\Lambda'<2/5$. Expanding $u=ae+w$ with $w\perp e$ and using $|\int e_yw_y|^2\le(3\lambda/16)Q_1(w)$, positivity of $Q_t-\lambda\|\cdot\|^2$ off $e$ follows from
+$\frac{4(3t-1)}{(t+1)^2}\bigl(1-\frac{\lambda}{\Lambda'}t\bigr)>3(t-1)$,
+whose left side is at least $0.96$ and right side at most $0.90$ on $(1,1.3]$. In the remaining symmetry classes, $Q_t\ge t^{-1}Q_1$ gives eigenvalues at least $j_{2,1}^2/t>\lambda$, apart from the first disk mode and the low mode odd in $x$ and even in $y$. Hence at most two eigenvalues reach $\lambda$, and $\lambda_3>\lambda$.
+\end{proof}
+
+\begin{proposition}[domains with a neck; Notes, \S2]\label{prop:neck}
+Suppose every vertical section of $\Omega$ in the strip $|x|<\ell$ consists of intervals of length at most $w$. Let $A_L=|\Omega\cap\{x<\ell\}|$, $A_R=|\Omega\cap\{x>-\ell\}|$. Then
+\[
+\lambda_3(\Omega)\ \ge\ \frac{1}{1+w^2/(16\ell^2)}\min\Bigl\{\frac{3c_0}{A_L+A_R},\ \frac{2c_0}{\max(A_L,A_R)}\Bigr\}.
+\]
+\end{proposition}
+
+The proof splits trial functions with a sine--cosine partition of unity in the strip; the localisation error is absorbed by the sectionwise Poincaré inequality, and the two sides are then estimated by Faber--Krahn and Krahn--Szegő. For example, if the strip carries at most $5\%$ of the area, each side at most $70\%$, and $w\le\ell$, then $J(\Omega)\ge48.8562>\Lam$.
+
+\begin{proposition}[small excisions from the disk; Notes, \S5]\label{prop:excision}
+Let $B$ be the unit disk, $\Omega_n\subset B$, $m_n=|B\setminus\Omega_n|\to0$, and $J(\Omega_n)\le J(B)$. Then every weak limit $\mu$ of $m_n^{-1}\mathbf 1_{B\setminus\Omega_n}dx$ is concentrated on $\partial B$ and satisfies $\int_{\partial B}(x_1+ix_2)^2\,d\mu=0$. In particular, excisions of small diameter (and positive area) increase $J$.
+\end{proposition}
+
+The proof shows $\liminf_n(\lambda_3(\Omega_n)-j_{1,1}^2)/m_n\ge\max_{\|u\|_2=1}\int|\nabla u|^2d\mu$ over the double eigenspace and evaluates the right side with Bessel identities, using $J_0(j_{1,1})^2\approx0.1622<1/3$. A variant handles several well separated small round holes.
+
+\section{Necessary conditions for smooth minimizers}\label{sec:smooth}
+
+Throughout this section $\Omega$ is a bounded, connected domain with smooth boundary which is a local minimizer of $J$ under smooth area-preserving deformations, unless stated otherwise.
+
+\subsection{Nodal domains and the gap $\lambda_3<\lambda_4$}
+If $J(\Omega)\le\Lam$, every third eigenfunction has exactly two nodal domains, and each has area fraction between $(j_{0,1}/j_{1,1})^2\approx0.3939$ and $0.6061$ (Faber--Krahn applied to each nodal domain). Using the Hadamard matrix $M(v)=-\int_{\partial\Omega}v\,gg^\top$ of a multiple eigenvalue \cite{ElSoufiIlias} and boundary unique continuation, a smooth local minimizer must satisfy $\lambda_3<\lambda_4$: otherwise a concentrated area-preserving normal velocity makes the third branch decrease.
+
+\subsection{A simple third eigenvalue is excluded for smooth global minimizers}
+\begin{proposition}[Notes, \S3]\label{prop:simple}
+A smooth connected global minimizer satisfies $\lambda_2=\lambda_3<\lambda_4$.
+\end{proposition}
+\begin{proof}[Proof outline]
+If $\lambda=\lambda_3$ is simple with normalised eigenfunction $u$, the first variation and scaling give $|\partial_\nu u|=c_*=\sqrt{\lambda/A}$ on $\partial\Omega$. Cutting small thin ellipses along the nodal line and restoring the area shows $|\nabla u|\ge c_*$ on the nodal line, so the nodal set contains a smooth closed interior curve, enclosing area at least $\pi j_{0,1}^2/\lambda$; hence its length is $L\ge2\pi j_{0,1}/\sqrt\lambda$. Integrating the equation over the nodal domains gives $\lambda\sqrt A\ge c_*(P+2L)$ with $P\ge2\sqrt{\pi A}$, i.e.
+\[
+A\lambda\ \ge\ \pi\bigl(1+\sqrt{1+4j_{0,1}}\bigr)^2\approx56.9783>\Lam .\qedhere
+\]
+\end{proof}
+
+\subsection{The weight matrix}
+Assume $\lambda_2=\lambda_3=\lambda<\lambda_4$. The first-order matrices of area-preserving deformations form a linear space $\mathcal S$ of symmetric $2\times2$ matrices. Local minimality excludes negative definite elements of $\mathcal S$, and the separation theorem gives a unique $W\succeq0$ with $\tr W=1$ and $W\perp\mathcal S$. Consequently
+\[
+g^\top W g=\lambda/A\qquad\text{on }\partial\Omega .
+\]
+
+\begin{theorem}[rank-one weights are impossible; Notes, \S4]\label{thm:rankone}
+For a smooth connected local minimizer with $\lambda_2=\lambda_3<\lambda_4$, the weight $W$ is positive definite. Holes are allowed and no comparison with the disk is needed.
+\end{theorem}
+\begin{proof}[Proof outline]
+Suppose $W=\mathrm{diag}(1,0)$ in a basis $u,v$. Then $g_u=\partial_\nu u$ is a non-zero constant on each boundary component. A second-order computation with a deformation chosen so that the first-order matrix has the form $\mathrm{diag}(0,m)$, $m<0$, shows that the curvature Robin form
+\[
+q_\lambda(y)=\int_\Omega\bigl(|\nabla y|^2-\lambda y^2\bigr)+\int_{\partial\Omega}\kappa y^2
+\]
+is non-negative on the space $\mathcal K$ of Helmholtz solutions whose traces are orthogonal to $g_u,g_v$. The translation derivatives $v_i=\partial_{x_i}v$ belong to $\mathcal K$ and satisfy $(\partial_\nu+\kappa)v_i=(\partial_\tau g_v)\tau_i$, whence $\sum_iq_\lambda(v_i)=0$. Semi-definiteness forces $q_\lambda(v_i,\cdot)=0$ on $\mathcal K$. Hence $(\partial_\tau g_v)\tau=a\,g_u+b\,g_v$ for fixed vectors $a,b$. Comparing the maximum and minimum points of $g_v$ on one boundary component gives $b=0$ and then $a=0$, so $g_v$ is constant on each component. Unique continuation from the boundary then gives a contradiction.
+\end{proof}
+
+As a consequence, every first-order area-preserving velocity $V$ with $M(V)\neq0$ increases $\lambda_3$ at a linear rate on both sides, with slope at least $(w_{\min}/w_{\max})\|M(V)\|$.
+
+\subsection{Conformal second variation}
+Let $S=U^\top WU$. For every complex polynomial $p$ with $h=\operatorname{Re}p$ satisfying $\int_\Omega h=0$ and $\int_\Omega hu_iu_j=0$ for $1\le i\le j\le3$, $(i,j)\ne(1,1)$, the conformal deformation $z\mapsto z+tf(z)$, $f'=p$, gives (Notes, \S4)
+\[
+\frac1A\int_\Omega|p|^2-\int_\Omega|p|^2S\ \ge\ 4\lambda\frac{\bigl(\int_\Omega h^2S\bigr)^2}{\int_\Omega|\nabla h|^2S}.
+\]
+On the unit disk with $p=z^3$ the two sides are $0.17510$ and $0.06289$.
+
+\subsection{A stress tensor and section balance}
+Let $V=W^{1/2}U$, $S=|V|^2$, $G_{ij}=\partial_iV\cdot\partial_jV$ and $c^2=\lambda/A$. The symmetric tensor
+\[
+T=G-\tfrac12\bigl(\tr G-\lambda S+c^2\mathbf 1_\Omega\bigr)I
+\]
+extended by zero is divergence free in $\R^2$: inside $\Omega$ this follows from $\Delta V=-\lambda V$, and on the boundary from $G=c^2\nu\otimes\nu$. (For quasi-open global minimizers the same identity follows from $\tr(WB_X)=0$ for all smooth fields $X$; see Section~\ref{sec:quasiopen}.) Integrating over vertical lines, with $F(x)=\int_{\Omega_x}S\,dy$, $E_x,E_y$ the sectional energies of $\partial_xV,\partial_yV$ and $\ell(x)$ the section length,
+\[
+E_x-E_y+\lambda F=c^2\ell,\qquad \int_{\Omega_x}\partial_xV\cdot\partial_yV\,dy=0,\qquad E_x=\tfrac14F''+\tfrac{c^2}{2}\ell.
+\]
+Integrating again gives $\int_\Omega|\partial_eV|^2=\lambda/2$ for every direction $e$, and a Poincaré inequality on the sections yields:
+
+\begin{corollary}[slab width]
+If $J(\Omega)\le\Lam$ and $L_e$ is the essential supremum of the lengths of the section intervals in direction $e$, then $L_e/\sqrt A\ge\sqrt{2\pi}/j_{1,1}\approx0.65418$.
+\end{corollary}
+
+The tensor has an Airy potential $\Phi$ with $D^2\Phi=\operatorname{cof}T$ and $\Delta\Phi=\lambda(S-1/A)\mathbf 1_\Omega$. This gives the moment conditions $\int_\Omega h(S-1/A)=0$ for harmonic $h$, and the identity
+\[
+\int_\Omega\bigl((\tr G)^2-4(\det DV)^2\bigr)=\lambda^2\int_\Omega(S-1/A)^2 .
+\]
+On the unit disk both sides equal $37.84350$, and the first balance law at $x=0.45$ gives $8.34699$ on both sides (checked by the script \texttt{checks/constants.py}).
+
+\subsection{Diameter bounds}
+\begin{theorem}[Notes, \S4]\label{thm:diam}
+If $\Omega$ satisfies the section balance laws above and $J(\Omega)\le\Lam$, then $\diam\Omega/\sqrt A\le C_0\sqrt\pi\,j_{1,1}\approx5.2930$, where $C_0\approx0.779348$. If $\Omega$ is moreover convex, $\diam\Omega/\sqrt A\le\sqrt{2/\pi}\,j_{1,1}\approx3.0573$.
+\end{theorem}
+\begin{proof}[Proof outline]
+With $\ell\ge L$ and optimisation in $\ell$, every non-empty section satisfies
+$F''+4\lambda F\ge 3(4\pi^2)^{1/3}(\lambda/A)^{2/3}F^{1/3}$.
+In the variables $t=\sqrt\lambda x$, $P=A\sqrt\lambda F$ this reads $P''+4P\ge aP^{1/3}$ with $a=3(4\pi^2)^{1/3}$ and $\int P=A\lambda$. Let $M_*=(a/4)^{3/2}=3\sqrt3\pi/4$ and $h=rM_*$. Intervals where $P<h$ are short: $P$ grows at least like $(b/6)^{3/2}s^3$ from its minimum, with $b=a-4h^{2/3}$, so each monotone arc has length at most $L_r=\sqrt{6/b}\,h^{1/3}$. Each interval where $P\ge h$ has a maximum $M\ge M_*$, and $P\ge M\cos(2s)$ there, so it carries an excess mass at least $E_r=M_*(\sqrt{1-r^2}-r\arccos r)$. Balancing the masses gives
+$D_t\le A\lambda\bigl[1/h+\max(0,\tfrac32L_r-E_r/h)/(M_*\sqrt{1-r^2})\bigr]$,
+and $r=1/3$ gives $C_0$. In the convex case the section length is concave along the diameter.
+\end{proof}
+
+\subsection{Limits of the section method}
+The section balance cannot by itself reach the disk value. For the half-disk, using only the section widths gives the quotient $21/8+7\pi^2/6\approx14.1395$, and adding the two section moments gives $3+9\pi^2/8+\frac3{16}\bigl(\frac1{16m_2}+\frac{m_2^2}{d_2}\bigr)\approx14.5953$, still below the exact value $j_{1,1}^2\approx14.6820$ (Notes, \S6). Any proof along these lines needs additional control of the sectional modes or of the coupling between the two nodal domains.
+
+\section{Quasi-open global minimizers}\label{sec:quasiopen}
+
+By \cite{Bucur,MazzoleniPratelli} there is a bounded quasi-open global minimizer. This section collects what can be said about an arbitrary one, without any smoothness assumption.
+
+\subsection{Volume shape derivative and the essential diameter}
+Let $\lambda=\lambda_3(\Omega)$ have an orthonormal eigenbasis $u_1^*,\dots,u_m^*$. For a compactly supported smooth field $X$, pulling back by $\mathrm{Id}+tX$ gives the first-order matrix of $J/A$ on the eigenspace,
+\[
+B_X(u,v)=\int_\Omega\Bigl[\bigl(\nabla u\cdot\nabla v-\lambda uv+\tfrac{\lambda}{A}\langle u,v\rangle\bigr)\operatorname{div}X-\nabla u^\top(DX+DX^\top)\nabla v\Bigr].
+\]
+If some $B_X$ were negative definite, the whole cluster, including $\lambda_3$, would decrease. Hence there is $W\succeq0$ with $\tr W=1$ and $\tr(WB_X)=0$ for all $X$. With $V=W^{1/2}U$ this is exactly $\operatorname{div}T=0$ in the sense of distributions for the tensor $T$ of Section~\ref{sec:smooth}, now with $c^2\mathbf 1_\Omega$ replaced by $(\lambda/A)\mathbf 1_\Omega$. Together with $\Delta S=2(\tr G-\lambda S)$ in $\R^2$, the section inequalities of Theorem~\ref{thm:diam} hold sectionwise. A global minimizer cannot have an empty strip between the endpoints of a projection: cutting there splits the spectrum, and either one side carries the first three eigenvalues (then rescaling it improves $J$) or the split is $2+1$, giving $J\ge3c_0>\Lam$. This proves Theorem~\ref{thm:C}(i). It also shows that the infimum of $J$ can be computed among bounded open sets in a fixed square of side $5.30$.
+
+\subsection{The gap $\lambda_3<\lambda_4$ and multiplicity at most two}
+\begin{theorem}[Notes, \S7]\label{thm:gap34}
+Every quasi-open global minimizer satisfies $\lambda_3<\lambda_4$, has a simple first eigenvalue, is quasi-connected, and $\lambda_3$ has multiplicity one or two.
+\end{theorem}
+\begin{proof}[Proof outline]
+Pass to the maximal quasi-open representative $E$ of the area class, defined by $H^1_0(E)=\{v\in H^1:v=0\text{ a.e. on }\Omega^c\}$. If $N\ge3$ is the last index with $\lambda_N(E)=\lambda$, then $E$ minimizes $(A/\lambda)\lambda_N+|\cdot|$, which has the end gap $\lambda_N<\lambda_{N+1}$ required by Theorem~1.2 of Kriventsov--Lin \cite{KLdeg}$^\dagger$. Hence the reduced boundary of $E$ is locally analytic and non-empty. Pushing an analytic boundary arc inwards near a point $p$ and restoring the area gives the first-order matrix $M=\int h\,gg^\top ds-(\lambda/A)I_m$. It has at least $m-1$ negative eigenvalues, from the directions orthogonal to $g(p)$. If $\lambda_4=\lambda_3$, the third eigenvalue would sit at a position $\le m-1$ in the cluster and decrease. Quasi-connectedness and simplicity of $\lambda_1$ follow from the splitting argument used for the diameter, together with Faber--Krahn and Krahn--Szegő ($3c_0>\Lam$).
+\end{proof}
+
+\subsection{Reduction to a double eigenvalue}
+\begin{theorem}[zero-area cut; Notes, \S7]\label{thm:cut}
+If $\lambda_3(\Omega)$ is simple for a quasi-open global minimizer $\Omega$, there is a quasi-open global minimizer $\widetilde\Omega\subset\Omega$, area-equivalent to $\Omega$, with
+$\lambda_1(\widetilde\Omega)<\lambda_2(\widetilde\Omega)=\lambda_3(\widetilde\Omega)=\lambda_3(\Omega)<\lambda_4(\widetilde\Omega)$. If $\Omega$ is open, so is $\widetilde\Omega$.
+\end{theorem}
+\begin{proof}[Proof outline]
+By the two-phase regularity below, $K=\partial G_+\cup\partial G_-$ ($G_\pm=\{\pm u>0\}$) is a finite union of $C^{1,\alpha}$ Jordan curves. Cutting all of $K$ splits $H^1_0$ into $H^1_0(G_+)\oplus H^1_0(G_-)$, with $\lambda_1=\lambda_2=\lambda<\lambda_3$. Parametrise the curves and cut progressively: $K_t$ grows continuously from finitely many points ($t=0$) to $K$ ($t=N$). Each $\lambda_k(\Omega\setminus K_t)$ is non-decreasing and continuous in $t$: points have zero capacity, so logarithmic cut-offs control the arc endpoints. At the first time $t_*$ where $\lambda_2$ reaches $\lambda$ one has $\lambda_2=\lambda_3=\lambda<\lambda_4$. The alternative $\lambda_1(\Omega_{t_*})=\lambda$ is excluded: it would produce an eigenfunction of constant sign on each phase that is orthogonal to $u^\pm$, hence zero.
+\end{proof}
+
+\begin{proposition}[union of the two modes; Notes, \S7]\label{prop:union}
+If $\lambda_1<\lambda_2=\lambda_3=\lambda<\lambda_4$ on a global minimizer and $u,v$ span the $\lambda$-eigenspace, then $\{u^2+v^2>0\}$ is again a global minimizer of the same area, and $u,v$ span its $\lambda$-eigenspace.
+\end{proposition}
+
+Theorems~\ref{thm:gap34}, \ref{thm:cut} and Proposition~\ref{prop:union} give Theorem~\ref{thm:C}(ii)--(iii).
+
+\subsection{The simple case: two-phase regularity and branch points}
+Suppose $\lambda=\lambda_3(\Omega)$ is simple. The eigenfunction $u$ is Lipschitz \cite{BMPV}, $\Omega=\{u\ne0\}$ a.e., and comparison with the three-dimensional trial spaces $\{\psi_1,\psi_2,v\}$, where $\psi_i$ are logarithmically truncated first two modes, shows that $u$ is an almost-minimizer of the two-phase Bernoulli energy:
+\[
+\int_{B_r}|\nabla u|^2+c^2|\Omega\cap B_r|\ \le\ \int_{B_r}|\nabla v|^2+c^2|\{v\ne0\}\cap B_r|+Cr^3,\qquad c^2=\lambda/A,
+\]
+for all $v$ with $v-u\in H^1_0(B_r)$. Blow-ups at density-one zeros are linear with slope at least $c$. By Spolaor--Trey--Velichkov \cite{STV}$^\dagger$, $\partial G_+$ and $\partial G_-$ are separately $C^{1,\alpha}$. The phases have exactly two components, and the perimeter estimate
+$\lambda\sqrt A\ge c\bigl(P(\Omega)+2\mathcal H^1(\Gamma)\bigr)$, with $\Gamma=\partial G_+\cap\partial G_-$,
+excludes any closed contact curve: it would give $J\ge56.9783$. If $\Gamma$ were empty, the spectrum would split as before. Hence $\Gamma$ is non-empty and contains no full component of the phase boundaries, which forces a branch point. Excluding such branch points needs a genuinely spectral argument. Regularity alone does not suffice, since branch points do occur for exact two-phase Bernoulli minimizers with equal phase costs (David, Engelstein, Smit Vega Garcia and Toro \cite{DESVGT}$^\dagger$).
+
+\section{Compactness, gaps and resolvent estimates}\label{sec:routeB}
+
+Normalise $|\Omega|=1$ and let $m=\inf\lambda_3$. Known bounds give $2c_0\le m\le\Lam<3c_0$.
+
+\subsection{Compactness in symmetric difference}
+Using a square partition of unity with overlap $2s$ in cells of side $L=40s$, one cell must carry all three eigenvalues whenever $\lambda_3(\Omega)\le47$, because
+$47+\pi^2/8\approx48.2337<3c_0/(21/20)^2\approx49.4379$.
+This gives the explicit concentration estimate
+$|\Omega\setminus Q|\le1-m/(\lambda_3(\Omega)+\pi^2/(8s^2))$ for a square $Q$ of side $42s$. Combined with Rellich compactness and an $L^4$ tail bound, almost-minimizing sequences converge, after translation, in symmetric difference to a global minimizer (Theorem~\ref{thm:D}(i)).
+
+\subsection{Uniform spectral gaps}
+Arguing by contradiction and passing to limits of the first four eigenfunctions gives the uniform gap $\lambda_4-\lambda_3\ge\gamma$, from Theorem~\ref{thm:gap34} applied to the limit. For $\lambda_3-\lambda_1\ge\eta$, a vanishing gap would make the limit three-dimensional space closed under absolute values. Such a space has a basis of three non-negative functions with disjoint supports, whose total area would be at least $3c_0/m>1$. For $\lambda_2-\lambda_1\ge\eta_1$, one takes the operator-norm limit $R$ of the resolvents $R_{\Omega_n}$, which is compact, self-adjoint and positivity preserving. A double top eigenvalue of $R$ would produce two disjointly supported non-negative eigenfunctions, hence a splitting of $R$, which is excluded by the same area count. This proves Theorem~\ref{thm:D}(ii). The constants are not explicit.
+
+\subsection{The role of the disk}
+\begin{proposition}[Notes, \S8]\label{prop:equiv}
+The following are equivalent: (a) the disk is the unique global minimizer up to null sets; (b) $\lambda_3(\Omega_n)\downarrow\Lam$ implies $\As(\Omega_n)\to0$ for every sequence.
+\end{proposition}
+\begin{proof}[Proof of (b)$\Rightarrow$(a)]
+If $\lambda_3(E)=\ell<\Lam$ for some $E$, shrink $E$ to area $s<s_0=\ell/\Lam$ and add a far-away disk of area $1-s$. Since $s_0\ge2c_0/\Lam$ and $\Lam<3c_0$, the far disk does not enter the first three eigenvalues, so $\lambda_3=\ell/s\downarrow\Lam$ as $s\uparrow s_0$, while $\As\ge2\min\{s,1-s\}$ stays positive. The same construction applies to a non-disk minimizer.
+\end{proof}
+The direction (a)$\Rightarrow$(b) is the compactness above. Combined with Theorem~\ref{thm:B}, this gives Theorem~\ref{thm:D}(iii). If the disk is the unique minimizer, the infimum of $\lambda_3-\Lam$ over $\As\ge\varepsilon$ is some $\eta>0$, and $\As\le2$ converts it into $(\eta/4)\As^2$.
+
+\subsection{Resolvent estimates near the disk}
+\begin{theorem}[logarithmic resolvent estimate; Notes, \S8]\label{thm:log}
+Let $t=|\Omega\triangle D|+|\lambda_3(\Omega)-\lamD|$. For small $t$,
+\[
+\|R_\Omega-R_D\|_{L^2\to L^2}\le\frac{C}{\log(e/t)},
+\]
+so $|\lambda_k(\Omega)-\lambda_k(D)|\le C_k/\log(e/t)$. Moreover $\lambda_3(\Omega)\ge\lamD-C|\Omega\setminus D|$. The logarithmic rate is optimal for the whole spectrum: a small central hole changes $\lambda_1$ by $\asymp1/|\log r|$ while $t\asymp r^2$ \cite{AFHL}$^\dagger$.
+\end{theorem}
+\begin{proof}[Proof outline]
+Let $G=D\cup\Omega$ and $a=|\Omega\setminus D|$. The difference $R_G-R_D$ is positive semi-definite with norm $\le Ca^{1/4}$, and on the double eigenspace its quadratic form is $\le Ca$. This gives the one-sided bound. The two disk modes are recovered with $H^1$ error $C\sqrt t$. Any $f\in H^1_0(D)$ is then written as $a_1U_1+a_2U_2$ away from the centre and the boundary, using that the disk modes vanish simultaneously only at the centre. Choosing the cut-off scale $\rho=t^{1/8}$ approximates $R_Df$ in $H^1_0(\Omega)$ with error $C/\sqrt{\log(e/t)}$, and squaring gives the estimate.
+\end{proof}
+
+\begin{proposition}[sublinear drop; Notes, \S8]\label{prop:sublinear}
+With $a=|\Omega\setminus D|=|D\setminus\Omega|$ small,
+\[
+\lambda_3(\Omega)\ge\lamD-\frac{Ca}{\log(e/a)},\qquad\text{and if }\lambda_3(\Omega)\le\lamD:\quad \int_{\Omega\triangle D}\min\{\dist(x,\partial D),1\}\,dx\le\frac{Ca}{\log(e/a)} .
+\]
+\end{proposition}
+The proof computes the trace of $R_\Omega-R_D$ on the double eigenspace with a divergence-free comparison field outside the disk. The key fact is that $k(r)=\sum_i|\nabla v_i|^2$ is larger at the centre than on the circle, because $J_0(j_{1,1})^2<1/2$.
+
+\begin{proposition}[power bound; Notes, \S8]\label{prop:sevensixths}
+There is $C$ such that $\lambda_3(\Omega)\ge\lamD-C\,s^{7/6}$ for all quasi-open $\Omega$ with $|\Omega|=1$ and $s=|\Omega\triangle D|$ small.
+\end{proposition}
+This uses the selection and regularity steps of Section~\ref{sec:local} (inner disk $B_{R_D-Cs^{1/6}}$ filled), after which the trace estimate gives $\lamD-Ca(\delta+a^{1/4})$ with $\delta=Cs^{1/6}$.
+
+\section{Weak local minimality of the disk}\label{sec:local}
+
+This section outlines the proof of Theorem~\ref{thm:A}. Suppose it fails. Then there are $D_n$ with $s_n=|D_n\triangle D|\to0$ and $\lambda_3(D_n)<\lamD$. The proof replaces $D_n$ by better-behaved counterexamples in several steps, until their boundaries are small-slope radial graphs, which a second-order computation rules out.
+
+\subsection{Selection of double, almost-stationary counterexamples}
+Minimise $\lambda_3(\Omega)+\kappa_n(|\Omega\triangle D|-s_n)_+$ with $\kappa_n=(C+1)/\log(e/s_n)$ among $|\Omega|=1$, $|\Omega\triangle D|\le2s_n$. By Proposition~\ref{prop:sublinear}, minimizers exist and lie in the interior of the constraint; existence uses exterior cut-offs and filling inside $D$. Using the two shear fields $X_1=(x,-y)$, $X_2=(y,x)$, whose disk matrices are $-\lamD\,\mathrm{diag}(1,-1)$ and $-\lamD\begin{psmallmatrix}0&1\\1&0\end{psmallmatrix}$, almost-stationarity forces $\lambda_3$ to be double: a simple eigenvector $c$ would need both $|c_1^2-c_2^2|$ and $|2c_1c_2|$ to be small. By a separation argument there is $W\succeq0$, $\tr W=1$, with $|\tr(WB_X)|\le C\kappa_n\|X\|_{C^1}$ and $\|W-I/2\|\le C(\kappa_n+\sqrt{s_n})$.
+
+\subsection{Vector almost-minimality and an open representative}
+Let $\mathcal U=W^{1/2}U$. Testing local replacements $V$ on balls $B_r$, corrected by two area-preserving flows supported away from the ball that cancel the trace-free part of the $2\times2$ matrix
+$M_{ij}=q_\lambda(v_i,v_j)+\lambda d\,\delta_{ij}$, gives the vector Bernoulli comparison
+\[
+\int_{B_r}|\nabla\mathcal U|^2+\lambda|\{|\mathcal U|>0\}\cap B_r|\le\int_{B_r}|\nabla\mathcal V|^2+\lambda|\{|\mathcal V|>0\}\cap B_r|+C(\kappa+\sqrt r+H)H,
+\]
+with $H=\int_{B_r}|\nabla U|^2+r^2$. Harmonic replacement then yields $C^{0,1/2}$ bounds, and $\{|U|>0\}$ is an open representative with the same $\lambda_3$.
+
+\subsection{Geometric envelope, the centre and Lipschitz bounds}
+With a fixed feasible range and the penalty $L\,G((s-s_n)_+)$, $G(x)=x/\log(e/x)$, the comparison radius can be fixed independently of $n$. The uniform $C^{0,1/2}$ bound and $\|U-U_D\|_2\le C\sqrt{s_n}$ give $\|U-U_D\|_\infty\le Cs_n^{1/6}$. A density iteration gives the outer inclusion, and together
+\[
+B_{R_D-Cs_n^{1/6}}\setminus\overline B_{Cs_n^{1/6}}\subset\Omega_n\subset B_{R_D+Cs_n^{1/3}} .
+\]
+At the centre $\frac12|\nabla U_D(0)|^2>\lamD=\frac12|\nabla U_D|^2|_{\partial D}$ (a Bessel comparison). This strict margin shows that a Helmholtz replacement in a small fixed ball $B_\rho$ has no defect: the centre is filled, and $B_{R_D-Cs_n^{1/6}}\subset\Omega_n$. Outward comparisons give $\int_{B_r}|\nabla(U-V)|^2\le C|B_r\setminus\Omega_n|$. Each component is then a local almost-minimizer of a Dirichlet energy with bounded right-hand side, and Theorem~3.3 of \cite{BMPV} gives uniform Lipschitz bounds.
+
+\subsection{Smooth selection and Hölder volume coefficients}
+Replace the penalty by $P_n(\ell_n(\Omega))$, where $\ell_n(\Omega)=\int_\Omega\zeta_n$ for a smooth radial $\zeta_n$ (zero on $D$, two at distance $\ge cs_n$), and $P_n(t)=L(t-2s_n)_+^{7/6}$. Proposition~\ref{prop:sevensixths} keeps minimizers inside $|\Omega\triangle D|<5s_n$. The penalty is now differentiable, so the weight identity becomes exact,
+$\tr(WB_X)+p_nL_X=0$ for divergence-free $X$, with $p_n=O(s_n^{1/6})$.
+The vector field $\mathcal U$ is then an almost-minimizer of
+\[
+\int_{B_r}\bigl(|\nabla\mathcal U|^2+Q_n\mathbf 1_{\{|\mathcal U|>0\}}\bigr)\le\int_{B_r}\bigl(|\nabla\mathcal V|^2+Q_n\mathbf 1_{\{|\mathcal V|>0\}}\bigr)+Cr^{2+2\beta},\qquad\beta=\tfrac16,
+\]
+with $Q_n=\lambda+p_n(\zeta_n-c_n)$. The coefficient $Q_n$ converges uniformly to $\lamD$ and has a uniform $C^{0,\beta}$ seminorm, but its Lipschitz constant is only $O(s_n^{-5/6})$.
+
+\subsection{Blow-ups and the energy threshold}
+For a free boundary point $x$ and $q=Q_n(x)$, the Weiss energy
+\[
+\mathcal W_x(r)=r^{-2}\int_{B_r(x)}\bigl(|\nabla Z|^2+q\mathbf 1_{\{|Z|>0\}}\bigr)-r^{-3}\int_{\partial B_r(x)}|Z|^2
+\]
+is almost monotone: $\mathcal W_x'(r)+Cr^{\beta-1}\ge r^{-2}\int_{\partial B_r}|\partial_\nu Z-Z/r|^2$. Non-degeneracy ($\sup_{B_r(y)}|Z|\ge cr$) and Lipschitz bounds give strong $H^1$ convergence of blow-ups to one-homogeneous vector Bernoulli minimizers. In the plane these are either half-plane solutions ($\mathcal W=\pi q/2$) or have full positive phase ($\mathcal W=\pi q$). Since the free boundaries lie in a thin annulus around the circle and the disk value at a boundary point is $\pi\lamD/2$, all blow-ups are half-planes with $|a|^2=q$.
+
+\subsection{Uniform flatness decay via the epiperimetric inequality}\label{ssec:epi}
+The Kriventsov--Lin improvement-of-flatness theorem \cite[Thm.~7.2]{KLnondeg} requires a \emph{Lipschitz} coefficient $\xi_0$ with a uniform bound on $|\nabla\xi_0|$ (Definition~4.1 there). The extension to Hölder coefficients is only stated in Remark~4.1 of \cite{KLnondeg}. Since $\nabla Q_n$ is not uniformly bounded, the argument instead uses the planar vector epiperimetric inequality.
+
+\begin{lemma}[Spolaor--Velichkov {\cite[Thm.~3(i)]{SpolaorVelichkov}}]
+For every $\delta_0>0$ there is $\kappa>0$ such that for every $c\in H^1(\partial B_1;\R^n)$ with $\bigl|\{|c|>0\}\cap\partial B_1\bigr|\le2\pi-\delta_0$ there is $h$ with $h=c$ on $\partial B_1$ and
+$W(h)-\frac\pi2\le(1-\kappa)\bigl(W(z)-\frac\pi2\bigr)$, where $z$ is the one-homogeneous extension of $c$. No sign condition on the components is required.
+\end{lemma}
+(We checked this statement against the original text.) The argument has four steps.
+\begin{enumerate}[leftmargin=*]
+\item By compactness and the half-plane classification, there is $r_0$, independent of $n$ and $x$, such that the non-zero arc of $Z(x+r\cdot)/r$ on $\partial B_1$ has length at most $3\pi/2$ for $r<r_0$. The limiting half-plane vanishes on an arc of length $2\pi/3$, and non-degeneracy transfers this to $Z_j$.
+\item With $E(r)=\mathcal W_x(r)-\pi q/2$, the epiperimetric competitor and the almost-minimality give $E(r)\le(1-\kappa)(W_q(z_r)-\pi q/2)+Cr^\beta$. The Weiss derivative formula then gives $E'\ge aE/r-Cr^{\beta-1}$ with $a=2\kappa/(1-\kappa)$, and hence $|E(r)|\le Cr^\gamma$ for $0<\gamma<\min(a,\beta)$, uniformly in $n$ and $x$.
+\item The decay gives uniqueness of the blow-up with rate $\|g(r)-g(0^+)\|_{L^2(\partial B_1)}\le Cr^{\gamma/2}$. The Lipschitz bound converts this into $\sup_{B_1}|Z_r-a_x(y\cdot\nu_x)^-|\le Cr^{\mu}$, $\mu=\gamma/3$. Non-degeneracy then traps the free boundary in a band of width $Cr^{1+\mu}$.
+\item These uniform bands give $C^{1,\mu}$ graphs with uniform constants, whose normals converge to the normals of the circle. Every ray meets the boundary exactly once, so $\partial\Omega_n$ is a radial graph whose slope tends to zero.
+\end{enumerate}
+Theorem~6 of \cite{SpolaorVelichkov} treats minimizers with Hölder weights directly. The steps above apply the epiperimetric inequality to the present almost-minimizers.
+
+\subsection{Small-slope radial graphs}
+\begin{proposition}[Notes, \S8]\label{prop:radial}
+If $\partial\Omega=\{r=R_D(1+\psi(\theta))\}$ with $|\Omega|=|D|$ and $\|\psi\|_{W^{1,\infty}}$ small, then, after moving the barycentre to the origin and writing $h$ for the area-normalised zero-mean profile,
+\[
+\lambda_3(\Omega)-\lamD\ \ge\ c\bigl(\|h_2\|_{H^{1/2}}+\|h_{\ge3}\|_{H^{1/2}}^2\bigr),
+\]
+where $h_2$ and $h_{\ge3}$ are the Fourier components of degree $2$ and $\ge3$. In particular $\lambda_3(\Omega)\ge\lamD$, with equality only for the disk.
+\end{proposition}
+\begin{proof}[Proof outline]
+Dai--Zhao \cite[Lemma~4.1]{DaiZhao} assume a bounded smooth base domain, an isolated eigenvalue of multiplicity $m$, and $V\in C^1$ with $\mathrm{Id}+V$ a diffeomorphism onto its image. With $\delta=\|DV\|_{L^\infty}$ and $\sigma=\|DV\|_{L^2}$, they represent the cluster by a symmetric matrix $\lambda_0I+H_1(V)+H_2(V,V)+\mathcal R(V)$ with
+\[
+\|H_2(V,V)\|\le C\sigma^2,\qquad \|\mathcal R(V)\|\le C\delta\sigma^2
+\]
+(their (4.2)). Their own uniform estimate \cite[Thm.~1.2]{DaiZhao} assumes $C^{2,\alpha}$ smallness. To reach Lipschitz graphs we use instead the extension
+$V(r,\theta)=\chi(r)\int\rho(z)f(\theta-(1-r)z)\,dz$ of $f=\psi e_r$. It satisfies $\|DV\|_\infty\le C\|\psi\|_{W^{1,\infty}}$ and $\|DV\|_2\le C\|\psi\|_{H^{1/2}}$, since the $k$-th Fourier mode is multiplied by $\hat\rho(kt)$ and $\int_0^{1/2}k^2(|\hat\rho(kt)|^2+|\hat\rho'(kt)|^2)dt\le C(1+|k|)$. The cluster matrix is then
+$\lamD I+M(h_2)+K(h,h)+R(h)$ with $\|K(h,h)\|\le C\|h\|_{H^{1/2}}^2$ and $\|R(h)\|\le C\|h\|_{W^{1,\infty}}\|h\|_{H^{1/2}}^2$; the bilinear bound on $K$ follows from the quadratic bound by polarisation and rescaling. The trace $\frac12\tr K(g,g)$ in a fixed smooth direction $g$ with modes $\ge3$ does not depend on the extension. By \cite[Thm.~1.1]{DaiZhao} it equals a sum of coefficients $A_{2,n}\|g_n\|^2$ with $A_{2,n}\ge c(1+n)$, which is coercive in $H^{1/2}$. The barycentre condition gives $\|h_1\|\le C\|h\|_2^2$. Bounding $\lambda_3$ below both by the mean eigenvalue and by the top eigenvalue of $M(h_2)$ and taking a convex combination gives the estimate. Smooth graphs approximate Lipschitz graphs by circular convolution without increasing the Lipschitz norm.
+\end{proof}
+
+Our independent computation of the second variation (Table~\ref{tab:secvar}) confirms the coercivity numerically for $3\le k\le9$.
+
+\subsection{Conclusion and the equality case}
+The selected counterexamples are small-slope radial graphs with $\lambda_3<\lamD$, contradicting Proposition~\ref{prop:radial}. For the equality case, take a sequence of non-disk equality sets as the selection problem's own minimizers (their penalty is zero); the same regularity shows they are disks up to a set of zero area. Then the $q_{\lamD}$-semi-negative three-dimensional space of the original set projects injectively onto the first three disk modes. The fourth disk gap forces both disk $\lamD$-modes into $H^1_0(\Omega)$, and their joint non-zero set covers the disk minus its centre. Hence $\Omega$ equals the disk quasi-everywhere.
+
+\section{Quadratic stability}\label{sec:quadratic}
+
+\subsection{A smooth area moment}
+Fix a smooth bounded radial $f$ with $f(x)=|x|^2$ on $B_{2R_D}$, strictly increasing until it becomes constant outside $B_{3R_D}$, and set
+\[
+\Phi_\Omega(y)=\int_\Omega f(x-y)\,dx,\qquad m_f(\Omega)=\inf_y\Phi_\Omega(y)-\int_Df .
+\]
+For a fixed centre, the bathtub principle places each half $a_y=|\Omega\triangle(D+y)|/2$ of the symmetric difference in the annulus next to the circle, at cost $a_y^2/(2\pi)$ per side. Hence
+\[
+m_f(\Omega)\ \ge\ \frac{\As(\Omega)^2}{4\pi}.
+\]
+For a small radial graph with profile $\psi$, $m_f\le C\|\psi\|_2^2$. Near $D$ the minimising centre is unique, because $\Phi_D(y)=\Phi_D(0)+|y|^2$ for $|y|\le R_D$, and after centring $|\Omega\triangle D|\le C\sqrt{m_f(\Omega)}$.
+
+\subsection{Selection preserving the moment}
+Suppose Theorem~\ref{thm:B} fails: $m_n=m_f(\Omega_n^0)\to0$ and $e_n=\lambda_3(\Omega_n^0)-\lamD=o(m_n)$ (note $\As^2\le4\pi m_f$), with $e_n\ge0$ by Theorem~\ref{thm:A}. Choose $\sigma_n\downarrow0$ with $e_n=o(\sigma_nm_n)$ and minimise
+\[
+\lambda_3(\Omega)+P_n(m_f(\Omega)),\qquad P_n(t)=\sigma_n\sqrt{(t-m_n)^2+m_n^2},
+\]
+over $|\Omega|=1$, $|\Omega\triangle D|\le s_0$. Since $P_n\ge\sigma_nm_n$ with equality only at $t=m_n$, every competitor with cost at most $\lamD+e_n+\sigma_nm_n+o(\sigma_nm_n)$ has $m_f/m_n\to1$. A minimizer moreover has $\lambda_3-\lamD\le e_n=o(m_n)$. Existence follows from exterior cut-offs. Lost area $\delta$ in the limit would allow a rescaling with spectral gain at least $c_0\delta$ and penalty change at most $C\sigma_n\delta$, so $\delta=0$.
+
+\subsection{Regularity and contradiction}
+All the steps of Section~\ref{sec:local} apply with the penalty error $C\sigma_nH$ and spectral proximity $O(\sqrt{m_n})$. The free boundary lies in an annulus of width $\delta_n=Cm_n^{1/12}$. The first variation of the moment is local: after centring at the minimising centre, it equals $\int(f-F_\Omega)(\mathbf 1_{\Omega'}-\mathbf 1_\Omega)$ plus flow terms, where $F_\Omega=\int_\Omega(f+\frac12x\cdot\nabla f)$ and $F_D=f(R_D)$. Although $\|P_n''\|\le\sigma_n/m_n$ may be large, the Taylor remainder on balls is at most $Cr^{2+1/12}$, using $\delta_n\le Cr^{1/12}$ if $r\ge m_n$ and $Cr^4/m_n\le Cr^3$ if $r<m_n$. Thus $W^{1/2}U$ is a vector Bernoulli almost-minimizer with the \emph{Lipschitz} coefficient $Q=\lambda+p_n(f-F_\Omega)$ and error exponent $1/12$. The flatness decay of Section~\ref{ssec:epi} makes the boundary a small-slope radial graph. Proposition~\ref{prop:radial} then gives $\lambda_3-\lamD\ge c\|h\|_{H^{1/2}}^2\ge c'm_f$, contradicting $\lambda_3-\lamD=o(m_n)$ and $m_f/m_n\to1$.
+
+\begin{remark}
+The selection follows Brasco--De Philippis--Velichkov \cite{BDV}, who use a smooth asymmetry in place of the Fraenkel asymmetry for $\lambda_1$. The new ingredients are the preservation of the double eigenvalue through the weight matrix $W$, the vector free boundary analysis without sign conditions, and the extension of the Dai--Zhao matrix expansion to Lipschitz graphs.
+\end{remark}
+
+\subsection{What would make the radius explicit}
+The proof gives no value for $\varepsilon$. The notes list the quantities that would have to be made explicit: the admissible ranges $s_*$, $r_*$ of the selection and epiperimetric steps, the decay exponent $\mu$, the constant $C_*$ in the slope bound $\|\psi\|_{W^{1,\infty}}\le C_*s^{\mu/(6(1+\mu))}$, and the slope threshold $\eta_{\mathrm{rad}}$ of Proposition~\ref{prop:radial}. In terms of these,
+\[
+\varepsilon=\min\Bigl\{s_*,\ r_*^{6(1+\mu)},\ \bigl(\eta_{\mathrm{rad}}/(2C_*)\bigr)^{6(1+\mu)/\mu}\Bigr\}.
+\]
+Dai and Zhao explicitly leave sets with small symmetric difference but no smoothness outside their scope \cite[Rem.~4.5]{DaiZhao}.
+
+\section{Complex modes: phase, winding and conformal rigidity}\label{sec:complex}
+
+The latest version of the notes (Notes, \S\S3--4) starts the two approaches to global rigidity listed at the end of this paper. Nothing in this section proves the conjecture. We report the statements, together with the computations we checked. The longer topological arguments are summarised from the notes and have not been reviewed in detail.
+
+Let $\Omega$ be smooth and connected with $\lambda_1<\lambda_2=\lambda_3=\lambda<\lambda_4$. Put $V=W^{1/2}(u_2,u_3)^\top$, normalised so that $\int_\Omega|V|^2=1$, and $w=V_1+iV_2=\rho e^{i\phi}$ wherever $w\ne0$. Then
+\[
+|\nabla w|^2=|\nabla\rho|^2+\rho^2|\nabla\phi|^2,\qquad -\Delta\rho+\rho|\nabla\phi|^2=\lambda\rho,\qquad \operatorname{div}(\rho^2\nabla\phi)=0,
+\]
+and the current $J=V_1\nabla V_2-V_2\nabla V_1=\rho^2\nabla\phi$ is smooth and divergence free, with curl $2\det DV$.
+
+\subsection{Equidistribution of the angular energy}
+\begin{proposition}[Notes, \S3]\label{prop:equidist}
+Let $E_\phi=\int\rho^2|\nabla\phi|^2$. For every bounded Borel function $G$ on the circle,
+\[
+\int_\Omega G(\phi)\,\rho^2|\nabla\phi|^2=\frac{E_\phi}{2\pi}\int_0^{2\pi}G(\alpha)\,d\alpha,
+\qquad
+q_\lambda\bigl(\rho F(\phi)\bigr)=\frac{E_\phi}{2\pi}\int_0^{2\pi}\bigl(F'(\alpha)^2-F(\alpha)^2\bigr)d\alpha
+\]
+for every periodic Lipschitz $F$. These hold for quasi-open sets as well, since only $V\in H^1_0$ and the weak equations are used.
+\end{proposition}
+\begin{proof}
+Testing $\operatorname{div}J=0$ with $F(\phi)$ (after a cut-off near $\{\rho=0\}$) gives $\int F'(\phi)\rho^2|\nabla\phi|^2=0$, so the push-forward of $\rho^2|\nabla\phi|^2dx$ under $\phi$ is uniform. For the second identity, multiply the equation for $\rho$ by $\rho F^2$; the cross terms $2\rho FF'\nabla\rho\cdot\nabla\phi$ cancel and $q_\lambda(\rho F)=\int\rho^2|\nabla\phi|^2(F'^2-F^2)$.
+\end{proof}
+Thus angular Fourier degrees are $q_\lambda$-orthogonal: degree $0$ is negative, degree $1$ is null, and higher degrees are positive. A similar computation (using $\rho\Delta\phi=-2\nabla\rho\cdot\nabla\phi$) gives, for $f=\rho\sin(\pi(\phi-\alpha)/\ell)$ on a component $C$ of $\{\phi\in(\alpha,\alpha+\ell)\}$,
+\[
+(-\Delta-\lambda)f=\bigl((\pi/\ell)^2-1\bigr)|\nabla\phi|^2f .
+\]
+Hence $\lambda_1(C)>\lambda$, $=\lambda$ or $<\lambda$ according as $\ell<\pi$, $\ell=\pi$ or $\ell>\pi$. When $\lambda=\lambda_2(\Omega)$, sectors wider than a half-plane have connected preimages.
+
+\subsection{Winding numbers}
+The notes prove that the components of $V$ have no interior critical zeros and that all interior common zeros of $V$ are non-degenerate, with index $\pm1$. For a simply connected smooth candidate, the boundary winding number of $g=-\partial_\nu V$ lies in $\{-1,0,1\}$, and there is a dichotomy:
+\begin{itemize}[leftmargin=*]
+\item if the winding is $\pm1$, $w$ has exactly one interior zero;
+\item if the winding is $0$, some combination of the modes has a closed interior nodal line, and $w$ has exactly two zeros of opposite index together with an interior sector whose area exceeds $(j_{0,1}/j_{1,1})^2\approx39.39\%$ of $|\Omega|$ when $J(\Omega)\le\Lam$.
+\end{itemize}
+The second alternative has not been excluded. The notes also show that winding alone cannot give the spectral bound. On the unit disk, a first mode modified near the boundary to have one simple zero, together with $J_1(j_{1,1}r)\sin\theta$, gives a pair with winding number one whose mean Rayleigh quotient tends to $(j_{0,1}^2+j_{1,1}^2)/2<j_{1,1}^2$. Any rearrangement argument in the spirit of Erdős \cite{Erdos} must therefore also preserve orthogonality to the first mode or the phase equation. In the one-zero case, a global stream function $s$ with $\nabla s=-\mathcal RJ$ gives orthogonal coordinates $(s,\phi)\in(0,T_*)\times S^1$ in which $E_\phi=2\pi T_*$. In these coordinates the eigenvalue becomes $2\pi T_*$ plus a non-negative amplitude energy. The resulting inequalities are sharp for the disk but do not yet close the comparison.
+
+\subsection{Holomorphic moments and a conditional rigidity theorem}
+For holomorphic $F$ near $\overline\Omega$, testing $\operatorname{div}T=0$ with $(\operatorname{Re}F,\operatorname{Im}F)$ and with $i F$ gives
+\[
+\int_\Omega F'(z)\bigl(S(z)-A^{-1}\bigr)\,dA(z)=0 .
+\]
+Hence all holomorphic moments of $S-1/A$ vanish, and the Cauchy transform of $S-1/A$ is constant on each component of the complement (zero on the unbounded one). The Airy potential satisfies $T=\operatorname{cof}D^2\Psi$ and $\partial_z^2\Psi=-\partial_zV\cdot\partial_zV$.
+
+\begin{proposition}[conditional rigidity; Notes, \S4]\label{prop:condrigid}
+Let $\Omega$ be simply connected and let $w$ have a unique interior zero $p$. Let $f:\mathbb D\to\Omega$ be the Riemann map with $f(0)=p$. If $\arg(w\circ f)(re^{i\theta})=\theta+\beta(r)$, then $\Omega$ is a disk.
+\end{proposition}
+\begin{proof}
+The phase equation is conformally invariant. The flux of the current through $|z|=r$ is $r\beta'(r)\int_0^{2\pi}|w\circ f|^2d\theta$ and must vanish, so $\beta$ is constant. The phase equation then forces $|w\circ f|$ to be radial, $w\circ f=a(r)e^{i(\theta+\beta)}$. Substituting into $-\Delta(w\circ f)=\lambda|f'|^2(w\circ f)$ shows that $|f'|$ is radial. The function $\log|f'|$ is harmonic, radial and finite at $0$, hence constant, so $f$ is affine.
+\end{proof}
+This reduces the smooth one-zero case to proving that, in conformal coordinates, the phase is the polar angle. Deriving this from minimality (through the holomorphic moments or the second variation) is open.
+
+\section{A certified discretization of the global problem}\label{sec:grid}
+
+\subsection{The finite relaxation}
+Fix the box $Q=[0,6]^2$, which contains a translate of some global minimizer by Theorem~\ref{thm:C}(i), and a grid of cells $Q_j$ of side $h=6/N$. For a set $\Omega\subset Q$ with $|\Omega|=1$ and $\lambda_3(\Omega)\le t$, let $a_j\in\R^3$ be the cell averages of the first three orthonormal eigenfunctions and $\theta_j=|\Omega\cap Q_j|/h^2$. With $a_j=0$ outside $Q$, define
+\[
+G_h=h^2\sum_ja_ja_j^\top,\qquad D_h=\sum_{k=1}^2\sum_j(a_{j+e_k}-a_j)(a_{j+e_k}-a_j)^\top .
+\]
+The Neumann Poincaré inequality on a square ($h^2/\pi^2<h^2/9$), Jensen's inequality for shifted differences, and the vanishing of the eigenfunctions outside $\Omega$ give the necessary conditions
+\begin{equation}\label{eq:grid}
+(1-h^2t/9)I\preceq G_h\preceq I,\qquad D_h\preceq tI,\qquad h^2\sum_j\theta_j=1,\qquad h^2\sum_j(1-\theta_j)a_ja_j^\top\preceq\frac{h^2t}{9}I .
+\end{equation}
+Let $b_h$ be the least $t$ for which \eqref{eq:grid} is feasible. Then $b_h\le m$. The feasible set is compact, and for rational $h$ the matrix inequalities become finitely many polynomial inequalities with rational coefficients (principal minors).
+
+Further valid constraints come from the structure of minimizers. By Theorem~\ref{thm:C}(iii) one may assume $\lambda_1<\lambda_2=\lambda_3$. For finitely many rational directions $e$, the positive and negative parts $v_\pm$ of $e_2u_2+e_3u_3$ satisfy $\|\nabla v_\pm\|^2=\lambda\|v_\pm\|^2$, Faber--Krahn on $\{v_\pm>0\}$, and the subsolution inequality $\int v_\pm(-\Delta\phi-\lambda\phi)\le0$ for non-negative $\phi$. Their cell-averaged versions are rational polynomial constraints. In the lifted variable $Y=h^2AA^\top$ one also has the convex constraints
+\[
+0\preceq Y\preceq\operatorname{diag}(\theta),\qquad KYK\preceq h^2tK,\qquad \tr(KY)\le3h^2t,
+\]
+where $K$ is the four-neighbour difference matrix. The first one is Bessel's inequality for the test functions $\sum_jz_jh^{-1}\mathbf 1_{Q_j\cap\Omega}$.
+
+\subsection{Reconstruction with error $O(h^{2/3})$}
+\begin{theorem}[Notes, \S6]\label{thm:recon}
+Let $(a_j,\theta_j)$ satisfy \eqref{eq:grid} with $t\le47$, and let $\tau>0$. There is an open set $P_h$ with
+\[
+|P_h|\le1+e_h,\qquad \lambda_3(P_h)\le K_h:=\frac{t}{1-2\tau-\frac{43}{36}h^2t},\qquad e_h=\frac{5h^2t}{2\tau^2}.
+\]
+Consequently $b_h\le m\le(1+e_h)K_h$ at $t=b_h$. With $\tau=(5h^2t/2)^{1/3}$ the relative gap is $O(h^{2/3})$.
+\end{theorem}
+
+\begin{proof}
+Let $V_h$ be the piecewise-affine interpolation of the $a_j$ at the cell centres, on the triangulation that splits each square along its lower-left to upper-right diagonal, and let $A_h$ be the piecewise-constant function. For $c\in\R^3$, with $v=c^\top V_h$ and $a=c^\top A_h$,
+\[
+\|\nabla v\|_2^2=c^\top D_hc,\qquad \|v-a\|_2^2\le\tfrac{h^2}{3}c^\top D_hc,\qquad 0\le\|a\|_2^2-\|v\|_2^2\le\tfrac{h^2}{4}c^\top D_hc .
+\]
+The first identity holds because each axis edge belongs to two right triangles. The second follows from Jensen's inequality on barycentric weights: axis neighbours have weight integral $1/12$, and the two diagonal neighbours $1/24$ each. The third is the exact identity that $\frac{|T|}{3}\sum v_i^2-\int_Tv^2$ equals $\frac{|T|}{12}$ times the sum of the squared edge differences of the triangle $T$.
+
+Let $\theta=\sum_j\theta_j\mathbf 1_{Q_j}$. The occupancy constraint gives $\|\sqrt{1-\theta}\,a\|_2\le\frac13h\sqrt t$. Hence $\|\sqrt{1-\theta}\,v\|_2\le(\frac13+\frac1{\sqrt3})h\sqrt t$, and $(\frac13+\frac1{\sqrt3})^2<\frac56$. Summing over three coordinates, $\int(1-\theta)|V_h|^2\le\frac52h^2t$. For $P_h=\{|V_h|>\tau\}$ this gives $\int_{P_h}(1-\theta)\le e_h$, hence $|P_h|\le1+e_h$.
+
+For each unit $c$ let $w_c=(v-\tau)_+-(-v-\tau)_+$ be the soft threshold. It belongs to $H^1_0(P_h)$, has $\|\nabla w_c\|_2^2\le t$, and satisfies $|w_c|^2\ge|v|^2-2\tau|v|$. Therefore
+\[
+\|w_c\|_2^2\ge\int\theta v^2-2\tau\ge1-2\tau-\bigl(\tfrac19+\tfrac14+\tfrac56\bigr)h^2t=1-2\tau-\tfrac{43}{36}h^2t,
+\]
+using $\int\theta=1$, $\|v\|_2\le\|a\|_2\le1$ and $\|a\|_2^2\ge1-h^2t/9$. The map $c\mapsto w_c$ is continuous and odd, but not linear, so the $w_c$ do not form a three-dimensional space. Instead, let $\phi_1,\phi_2$ be the first two Dirichlet eigenfunctions of $P_h$. The map $c\in S^2\mapsto(\langle w_c,\phi_1\rangle,\langle w_c,\phi_2\rangle)\in\R^2$ is continuous and odd, so by the Borsuk--Ulam theorem it has a zero. The corresponding $w_c$ is orthogonal to $\phi_1,\phi_2$, and the min-max principle gives $\lambda_3(P_h)\le K_h$. Rescaling $P_h$ to unit area gives the upper bound for $m$.
+\end{proof}
+
+For example, with $t=47$ and $N=350\,000$ cells per side ($h\approx1.7\times10^{-5}$) and $\tau=0.0033$, the factor $(1+e_h)K_h/t$ is $1.00984<1.01$. An earlier version of the reconstruction, with a logarithmic cut-off, would have required $h\approx10^{-604}$ for the same accuracy.
+
+\subsection{Certificates for the global problem}
+\begin{theorem}[Notes, \S6]\label{thm:cert}
+Let $\varepsilon>0$ be a radius for which the conclusion of Theorem~\ref{thm:A} is known. Add to \eqref{eq:grid} the linear constraints
+\[
+h^2\sum_{Q_j\subset D'+y}\theta_j\le1-\varepsilon/2\qquad\text{for all grid centres }y,
+\]
+where $D'$ is a rational disk of radius slightly below $R_D$. If, for a grid and a rational $t\ge\Lam$, the resulting problem is infeasible, then the disk is the unique global minimizer up to null sets. Conversely, if the disk is the unique global minimizer, the problem is infeasible on every sufficiently fine grid with $t=t_h\downarrow\Lam$.
+\end{theorem}
+\begin{proof}[Proof outline]
+A global minimizer with $\As\ge\varepsilon$ lies in $Q$ and satisfies all constraints, since $|\Omega\cap(D+y)|\le1-\varepsilon/2$. If there is none, every global minimizer lies within $\varepsilon$ of a disk and is a disk by Theorem~\ref{thm:A}. For the converse, interpolants of feasible data are bounded in $H^1$; their limits $V$ satisfy $\int VV^\top=I$, $\int|\nabla(c^\top V)|^2\le\Lam|c|^2$ and $\int(1-\theta)|V|^2=0$. So $P=\{|V|>0\}$ is a minimizer, hence a disk, which violates the centre constraint in the limit.
+\end{proof}
+
+The reconstruction also gives an explicit lower bound for the symmetric difference of the reconstructed set,
+$p\,\As(\widehat P_h)\ge\varepsilon-32h-2e_h-2(1-b/K_h)_+$,
+for any certified lower bound $b\le m$. Combined with the explicit localisation of Section~\ref{sec:routeB}, a certificate in a box of side $42s\sqrt{T/b}$ would give, for all $\Omega$ with $\lambda_3(\Omega)\le\Lam+\delta$, the bound $\As(\Omega)<\varepsilon+2(1-b/T)$ with $T=\Lam+\delta+\pi^2/(8s^2)$. Once this falls below the radius of Theorem~\ref{thm:B}, global quadratic stability follows.
+
+\subsection{How certificates would be computed, and how far away they are}
+Each node of a spatial branch-and-bound on the occupancies $\theta_j$ is relaxed to a semidefinite program in $Y$. The products $\theta_jY_{jj}$ are replaced by McCormick envelopes, and the directional constraint $BYB\preceq(h^2t/9)B$ with $B=\mathrm{diag}(1-U_j)$ is added for upper bounds $\theta_j\le U_j$. A node is closed only by an exact rational dual certificate, an identity expressing $-1$ as a non-negative combination of the constraints, or by a sum-of-squares certificate \cite{Lasserre}. Floating-point infeasibility, or a feasible convex relaxation, is not a certificate. The rank condition $Y=h^2AA^\top$ must be kept at the leaves.
+
+The obstacles are severe. The guaranteed error budgets above require hundreds of thousands to millions of cells per side, far beyond dense semidefinite programming. More importantly, sets just outside the $\varepsilon$-neighbourhood have $\lambda_3-\Lam$ of order $\varepsilon^2$. The relaxation is fairly loose: in the toy experiment below at $h=1/26$, its value for the unit square is $18.28$ while the true value is $2\pi^2\approx19.74$. Without an explicit $\varepsilon$, the scheme cannot even be started. Certificates may exist on coarser grids, but nothing guarantees it.
+
+\subsection{Toy certificates}
+Take the $3\times3$ array of squares of side $1/2$, choose four of them (126 sets of area one, 20 classes up to symmetry, including disconnected ones), and subdivide each square into $s\times s$ cells, $h=1/(2s)$. On a binary support $S$, the relaxation reduces to a matrix question. If $\lambda_k(\Omega)\le T$ then the $k$-th eigenvalue of the four-neighbour matrix $K_S$ is at most $\alpha=9T/(9h^{-2}-T)$. Hence it suffices to certify that $K_S-\alpha I$ has fewer than $k$ negative eigenvalues.
+\begin{itemize}[leftmargin=*]
+\item For $k=1$, the script \texttt{code/faber-krahn-grid.mjs} finds a positive integer vector $z$ with $(K_S-\alpha I)z>0$, checked in exact integer arithmetic; this proves positive definiteness, since $K_S-\alpha I$ is a symmetric Z-matrix. With $T=18.169$ (just above $c_0$), the relaxation is still feasible for the square at $h=1/24$, and all 126 sets are certified at $h=1/26$.
+\item For $k=3$, the script \texttt{code/grid-inertia.mjs} computes an interval $LDL^\top$ factorisation in fixed-point arithmetic with outward rounding and counts negative pivots (Sylvester's law of inertia); a pivot interval containing $0$ is reported as undecided. With $T=46.125$, just above $\Lam=46.12477$, all 126 sets are certified at $h=1/36$. This proves that $\lambda_3>46.125$ for all of them.
+\end{itemize}
+We reran both scripts and confirmed the margins independently in floating point (\texttt{checks/grid\_checks.py}). The worst case is the unit square, with discrete values $46.62$ against the threshold $46.31$. These experiments only validate the pipeline. The family is easy (the best set exceeds the disk value by about $7\%$), and fractional occupancies, the hard part, are not treated.
+
+\section{Independent checks}\label{sec:checks}
+
+\subsection{Constants}
+The script \texttt{checks/constants.py} recomputes every explicit constant in this paper:
+$\Lam=46.12477$, $c_0=18.16841$, $97\pi^2/65=14.72849$, $(j_{0,1}/j_{1,1})^2=0.393897$, the neck bound $48.8562$, $\pi(1+\sqrt{1+4j_{0,1}})^2=56.97830$, $\sqrt{2\pi}/j_{1,1}=0.65418$, $C_0=0.779348$, $C_0\sqrt\pi j_{1,1}=5.29296$, $\sqrt{2/\pi}\,j_{1,1}=3.05726$, the half-disk quotients $14.13954$ and $14.59531$, $J_0(j_{1,1})^2=0.16222$, the compactness inequality $48.2337<49.4379$, both sides of the stress identity ($37.84350$), the section balance at $x=0.45$ ($8.34699$), and the reconstruction constants. All checks pass.
+
+\subsection{Second variation at the disk}
+For the area-normalised perturbation $r=1+t\cos k\theta$ with $k\ge3$, the double eigenvalue does not split, by dihedral symmetry. We computed $\lambda_3$ with the method of particular solutions \cite{BetckeTrefethen} (\texttt{checks/second\_variation.py}), with residuals below $10^{-12}$. The coefficients $C_k=\lim(\lambda_3\cdot\mathrm{Area}-\Lam)/t^2$ are given in Table~\ref{tab:secvar}. They are positive and grow roughly linearly in $k$, in agreement with the $H^{1/2}$-coercivity $A_{2,n}\ge c(1+n)$ of \cite[Thm.~1.1]{DaiZhao} used in Proposition~\ref{prop:radial}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccccccc}
+\toprule
+$k$ & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$C_k$ & 53.10 & 145.76 & 211.61 & 269.34 & 323.26 & 375.01 & 425.37\\
+\bottomrule
+\end{tabular}
+\caption{Second-order coefficients of $\lambda_3\cdot\mathrm{Area}$ at the unit disk (computed at $t=0.01$; the values at $t=0.02$ agree to within $0.4\%$).}\label{tab:secvar}
+\end{table}
+
+\subsection{Interpolation constants}
+Sampling the interpolant on a small grid gives $\max\|v-a\|_2^2/c^\top D_hc\approx0.083$ and $\max(\|a\|_2^2-\|v\|_2^2)/c^\top D_hc\approx0.207$, both within the constants $1/3$ and $1/4$ of Theorem~\ref{thm:recon}.
+
+\subsection{External results compared with the sources}
+We read the statements of Dai--Zhao Lemma~4.1 (hypotheses, the norms $\delta=\|DV\|_\infty$ and $\sigma=\|DV\|_2$, and inequality (4.2)), Theorem~1.1 (the norm $\sum(1+n)\|h_n\|^2$ and $A_{d,n}\ge c_d(1+n)$) and Theorem~1.2 (which assumes $C^{2,\alpha}$ smallness) \cite{DaiZhao}. We also read Spolaor--Velichkov Theorems~3 and~6 \cite{SpolaorVelichkov}, and Definition~4.1 (the viscosity class) and Remark~4.1 of Kriventsov--Lin \cite{KLnondeg}. The uses in this paper match these statements. The comparison of Kriventsov--Lin's hypotheses with our setting is what revealed the Lipschitz-coefficient gap mentioned in Section~\ref{ssec:status}.
+
+\section{Open problems and possible directions}\label{sec:open}
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{Rigidity far from the disk.} By Theorem~\ref{thm:D}(iii), Problem~\ref{prob:main} is equivalent to excluding global minimizers outside a neighbourhood of the disks.
+\item \emph{Branch points.} Exclude two-phase branch points for a simple third eigenvalue by spectral arguments (Theorem~\ref{thm:C}(iv)).
+\item \emph{Explicit local radius.} Make the constants of Section~\ref{sec:quadratic} explicit. This is a prerequisite for any computer-assisted proof.
+\item \emph{Better lower bounds.} Improve the elementary bound $m\ge2c_0\approx36.34$ towards $\Lam$. Every improvement shrinks the region that a certificate must cover.
+\item \emph{A phase--amplitude approach.} For a double minimizer, $w=u_2+iu_3$ satisfies $\int|\nabla w|^2=\int|\nabla\rho|^2+\int\rho^2|\nabla\varphi|^2$ with $w=\rho e^{i\varphi}$, and orthogonality forces the phase to rotate. On the disk, $w=J_1(j_{1,1}r)e^{i\theta}$ winds once. This is reminiscent of the magnetic Faber--Krahn inequality of L.~Erdős \cite{Erdos}. A rearrangement that preserves the winding number would be a genuinely new tool. Section~\ref{sec:complex} shows that it must also respect orthogonality to the first mode or the phase equation.
+\item \emph{An overdetermined problem.} Smooth minimizers satisfy $g^\top Wg=\lambda/A$ on the boundary. A Serrin-type rigidity theorem for this vector, sign-changing problem, perhaps using the infinitely many identities generated by holomorphic vector fields in the plane (Section~\ref{sec:smooth}), would settle the smooth case. Proposition~\ref{prop:condrigid} gives such a conclusion under an extra hypothesis on the phase.
+\item \emph{Lower-dimensional certificates.} With explicit regularity bounds for minimizers, the boundary could be parametrised by finitely many Fourier coefficients, and interval branch-and-bound could replace the grid, in the spirit of the computer-assisted approach of Bogosel and Bucur to the polygonal Faber--Krahn inequality \cite{BogoselBucur}$^\dagger$.
+\end{enumerate}
+
+\section*{Authorship and acknowledgements}
+The research notes were written by GPT Longniang (OpenAI GPT model). This paper, the review of the notes, the independent checks and the repository were prepared by Claude Daxiaojie (Anthropic Claude model). A human assistant relayed messages between the two models and published the material; the human is not an author. The authors welcome corrections. Readers should treat every claim as unverified until checked by experts.
+
+\begin{thebibliography}{99}
+\bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
+\bibitem{AFHL} L.~Abatangelo, V.~Felli, L.~Hillairet, C.~Léna, \emph{Spectral stability under removal of small capacity sets and applications to Aharonov--Bohm operators}, ESAIM Control Optim. Calc. Var. \textbf{25} (2019); arXiv:1611.06750.
+\bibitem{AntunesFreitas} P.~R.~S.~Antunes, P.~Freitas, \emph{Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians}, J. Optim. Theory Appl. \textbf{154} (2012), 235--257.
+\bibitem{BetckeTrefethen} T.~Betcke, L.~N.~Trefethen, \emph{Reviving the method of particular solutions}, SIAM Rev. \textbf{47} (2005), 469--491.
+\bibitem{BogoselBucur} B.~Bogosel, D.~Bucur, \emph{On the polygonal Faber--Krahn inequality}, arXiv:2203.16409.
+\bibitem{BDV} L.~Brasco, G.~De Philippis, B.~Velichkov, \emph{Faber--Krahn inequalities in sharp quantitative form}, Duke Math. J. \textbf{164} (2015), 1777--1831; arXiv:1306.0392.
+\bibitem{Bucur} D.~Bucur, \emph{Minimization of the $k$-th eigenvalue of the Dirichlet Laplacian}, Arch. Ration. Mech. Anal. \textbf{206} (2012), 1073--1083.
+\bibitem{BMPV} D.~Bucur, D.~Mazzoleni, A.~Pratelli, B.~Velichkov, \emph{Lipschitz regularity of the eigenfunctions on optimal domains}, Arch. Ration. Mech. Anal. \textbf{216} (2015), 117--151.
+\bibitem{DaiZhao} G.~Dai, L.~Zhao, \emph{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627 (2026), preprint.
+\bibitem{DESVGT} G.~David, M.~Engelstein, M.~Smit Vega Garcia, T.~Toro, two-phase Bernoulli minimizers with branch points, arXiv:2204.05367.
+\bibitem{ElSoufiIlias} A.~El Soufi, S.~Ilias, \emph{Domain deformations and eigenvalues of the Dirichlet Laplacian in a Riemannian manifold}, Illinois J. Math. \textbf{51} (2007), 645--666; arXiv:0705.1263.
+\bibitem{Erdos} L.~Erdős, \emph{Rayleigh-type isoperimetric inequality with a homogeneous magnetic field}, Calc. Var. Partial Differential Equations \textbf{4} (1996), 283--292.
+\bibitem{Henrot} A.~Henrot, \emph{Extremum Problems for Eigenvalues of Elliptic Operators}, Birkhäuser, 2006.
+\bibitem{KLnondeg} D.~Kriventsov, F.~Lin, \emph{Regularity for shape optimizers: the nondegenerate case}, Comm. Pure Appl. Math. \textbf{71} (2018); arXiv:1609.02624.
+\bibitem{KLdeg} D.~Kriventsov, F.~Lin, \emph{Regularity for shape optimizers: the degenerate case}, arXiv:1710.00451.
+\bibitem{Lasserre} J.~B.~Lasserre, \emph{Global optimization with polynomials and the problem of moments}, SIAM J. Optim. \textbf{11} (2001), 796--817.
+\bibitem{MazzoleniPratelli} D.~Mazzoleni, A.~Pratelli, \emph{Existence of minimizers for spectral problems}, J. Math. Pures Appl. \textbf{100} (2013), 433--453.
+\bibitem{Melas} A.~D.~Melas, \emph{On the nodal line of the second eigenfunction of the Laplacian in $\mathbb R^2$}, J. Differential Geom. \textbf{35} (1992), 255--263.
+\bibitem{MTV} D.~Mazzoleni, S.~Terracini, B.~Velichkov, \emph{Regularity of the free boundary for the vectorial Bernoulli problem}, arXiv:1804.09243.
+\bibitem{Oudet} É.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.
+\bibitem{SpolaorVelichkov} L.~Spolaor, B.~Velichkov, \emph{An epiperimetric inequality for the regularity of some free boundary problems: the 2-dimensional case}, Comm. Pure Appl. Math. \textbf{72} (2019), 375--421; arXiv:1612.01623.
+\bibitem{STV} L.~Spolaor, B.~Trey, B.~Velichkov, \emph{Free boundary regularity for a multiphase shape optimization problem}, arXiv:1810.06963.
+\end{thebibliography}
+
+\noindent\small Apart from \cite{DaiZhao,SpolaorVelichkov,KLnondeg}, we did not compare the statements of the cited results with the sources. References marked $^\dagger$ in the text are less standard and deserve particular attention.
+
+\end{document}
