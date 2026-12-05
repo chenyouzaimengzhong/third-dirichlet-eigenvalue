@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  checks:
-    name: 數值檢驗與格網證書
+  v1:
+    name: 第 1.0 版：數值檢驗與格網證書
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -32,3 +32,44 @@ jobs:
       - name: λ₃ 的小型精確證書（h = 1/36，門檻 46.125）
         working-directory: code
         run: node faber-krahn-grid.mjs 18 46125 3 | tee fk3.json && grep -q '"certified-continuum-lower-bound"' fk3.json
+
+  v2-checks:
+    name: 第 2.0 版：獨立檢驗
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安裝 numpy、scipy 與 sympy
+        run: pip install numpy scipy sympy
+      - name: 四重情形（二階矩、因式分解、整數梯形和）
+        run: python3 checks/check_k4.py | tee k4.log && grep -q '754644? True' k4.log
+      - name: 角向不等式、線段比較、中央孔洞證書
+        run: python3 checks/verify_gpt.py
+      - name: 巢狀節點域的一維問題
+        run: python3 checks/nested_check.py
+      - name: 射線化約的一維不等式
+        run: python3 checks/starshaped_check.py
+      - name: 較弱的 Fourier 形式
+        run: python3 checks/fourier_check.py
+
+  v2-certificates:
+    name: 第 2.0 版：三重對稱證書
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 窄花瓣條件（整數）
+        working-directory: code
+        run: node k3-arc-certificate.mjs
+      - name: 中間花瓣的整數格點證書
+        working-directory: code
+        run: node k3-s-strip-certificate.mjs
+      - name: 定理 D(ii)(iii) 的有理數證書（約 6 分鐘）
+        working-directory: code
+        run: node k3-s-outer-cap-certificate.mjs

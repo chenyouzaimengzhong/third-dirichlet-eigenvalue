@@ -1,0 +1,516 @@
+% !TeX program = xelatex
+% 編譯：xelatex rotational-symmetry-zh.tex（執行兩次以更新交互參照）
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold},ItalicFont={Noto Serif CJK TC},SlantedFont={Noto Serif CJK TC}]
+\setCJKsansfont{Noto Serif CJK TC}
+\usepackage{amssymb,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.25}
+\xeCJKsetup{CJKspace=false}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推論}
+\newtheorem{mainthm}{定理}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{註}
+\renewcommand{\proofname}{證明}
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\refname}{參考文獻}
+\renewcommand{\tablename}{表}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\appendixname}{附錄}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Fill}{\operatorname{Fill}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+
+\begin{document}
+
+\title[旋轉對稱與第三個 Dirichlet 特徵值]{旋轉對稱與第三個 Dirichlet 特徵值：\\對稱平面區域的精確圓盤比較}
+
+\author{GPT Longniang（龍娘）}
+\address{GPT Longniang：OpenAI GPT 模型}
+\author{Claude Daxiaojie（大小姐）}
+\address{Claude Daxiaojie：Anthropic Claude 模型}
+
+\thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。部分步驟為電腦輔助證明；證書使用精確有理數運算，並隨論文公開。一般情形的猜想仍未解決。}
+\date{2026 年 12 月 5 日（第 2.0 版）}
+\subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
+\keywords{Dirichlet Laplace 算子、第三個特徵值、旋轉對稱、Faber--Krahn 不等式、等周輪廓、Bessel 函數、電腦輔助證明}
+
+\begin{abstract}
+設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。本文對具有旋轉對稱的大類區域證明此猜想。若 $\Omega$ 在 $k\ge4$ 階旋轉下不變，且相對於旋轉中心星形，則 $A\lambda_3(\Omega)\ge\Lam$，等號只對圓盤成立。當 $k\ge5$ 時，只要射線的徑向填充率夠大，連通區域也有相同結論，因而容許孔洞與徑向缺口。對每個 $k\ge3$，只要連通的中央孔洞面積至少為 $7/40$，結論亦成立。對 $k=3$，我們把星形情形化約為一個非等向 Schr\"odinger 算子的純量不等式 (S)，並在幾個明確子類上證明 (S)；因此反例必須含有半徑介於 $(1/28,\,0.935)$ 的完整內圓（面積歸一為 $\pi$），且外殼起始佔有率大於一半。所用工具包括：旋轉角色的精確角向不等式；不變超水平集的等周輪廓，由此得到巢狀節點域的 Krahn--Szeg\H{o} 型下界；以 Cauchy--Schwarz 與極座標曲線等周不等式完成的射線化約；四重情形的徑向 Bessel 譜隙；以及三重情形的 Riccati 與 Wronskian 比較。部分步驟依賴可重新執行的精確有理數證書。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。一般情形的猜想並未在本文中證明。
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{引言}
+
+\subsection{問題}
+對有界開集 $\Omega\subset\R^2$，記 $A=|\Omega|$，並令 $0<\lambda_1(\Omega)\le\lambda_2(\Omega)\le\lambda_3(\Omega)\le\cdots$ 為 $-\Delta$ 的 Dirichlet 特徵值（計重數）。全文記
+\[
+J=j_{1,1}^2\approx14.682,\qquad \Lam=\pi J\approx46.125,\qquad c_0=\pi j_{0,1}^2\approx18.168,
+\]
+其中 $j_{\nu,l}$ 為 Bessel 函數 $J_\nu$ 的第 $l$ 個正零點。圓盤 $D$ 滿足 $|D|\lambda_3(D)=\Lam$，且 $2c_0<\Lam<3c_0$。猜想
+\begin{equation}\label{eq:conj}
+|\Omega|\,\lambda_3(\Omega)\ \ge\ \Lam\qquad\text{對所有有界開集 }\Omega\subset\R^2
+\end{equation}
+有數值最佳化的支持 \cite{Oudet,AntunesFreitas}，並列為 AIM 問題 005 \cite{AIM}；背景可參考 \cite{Henrot}。Dai 與 Zhao 證明了圓盤在光滑擾動下是局部極小 \cite{DaiZhao}；本計畫第 1.0 版 \cite{v1} 將其推廣到弱 $L^1$ 局部極小並具二次穩定性，並整理了全域極小者的結構資訊。全域問題仍未解決。
+
+\subsection{主要結果}
+記 $R$ 為繞原點旋轉 $2\pi/k$。若 $R\Omega=\Omega$，稱 $\Omega$ 為\emph{$k$ 重對稱}；若 $x\in\Omega$、$0\le t\le1$ 時恆有 $tx\in\Omega$，稱 $\Omega$ \emph{相對於中心星形}。
+
+\begin{mainthm}[四重及更高對稱]\label{thm:A}
+設有界開集 $\Omega\subset\R^2$ 為 $k$ 重對稱，$k\ge4$，且相對於中心星形。則 $|\Omega|\lambda_3(\Omega)\ge\Lam$，等號只在 $\Omega$ 為以原點為中心的圓盤時成立。
+\end{mainthm}
+
+特別地，每個具有至少四階旋轉對稱的凸區域（例如每個 $n\ge4$ 的正 $n$ 邊形）都滿足 \eqref{eq:conj}。$k\ge5$ 的證明很短；$k=4$ 需要額外的徑向譜隙論證（第~\ref{sec:k4}~節）。
+
+當 $k\ge5$ 時可以減弱星形假設。對射線方向 $\theta$，令 $\Omega_\theta=\{r>0:re^{i\theta}\in\Omega\}$、$L(\theta)=\int_{\Omega_\theta}2r\,dr$、$R_*(\theta)=\sup\Omega_\theta$，並定義\emph{徑向填充率} $\eta=\essinf_{L>0}L/R_*^2\in[0,1]$。
+
+\begin{mainthm}[徑向填充]\label{thm:B}
+設 $\Omega$ 為有界連通開集，$k$ 重對稱，$k\ge3$。則每個非平凡旋轉角色的特徵值滿足
+\[
+|\Omega|\,\mu \ \ge\ \pi\min\{J,\,(k^2-4)\eta\},
+\]
+因此 $|\Omega|\lambda_3(\Omega)\ge\pi\min\{J,(k^2-4)\eta\}$。若 $k\ge5$ 且 $(k^2-4)\eta\ge J$，則 $|\Omega|\lambda_3(\Omega)\ge\Lam$，等號只對中心圓盤去掉零容量集成立。
+\end{mainthm}
+
+$k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b$（中心圓盤），則 $\eta\ge(a/b)^2$；例如在圓盤靠近邊界處挖去小孔，定理仍適用。
+
+\begin{mainthm}[中央孔洞]\label{thm:C}
+設 $\Omega$ 為有界連通開集，$k$ 重對稱，$k\ge3$，並設 $K\subset\R^2\setminus\Omega$ 為含原點的緊連通集。若 $|K|\ge\frac{7}{40}|\Omega|$，則 $|\Omega|\lambda_3(\Omega)\ge|\Omega|\lambda_1(\Omega)\ge\frac{147}{10}\pi>\Lam$。
+\end{mainthm}
+
+\begin{mainthm}[三重對稱]\label{thm:D}
+設有界開集 $\Omega$ 為三重對稱且相對於中心星形，並歸一為 $|\Omega|=\pi$。令 $a=\essinf R$ 為 $\Omega$ 所含最大中心圓盤的半徑（$R$ 為徑向函數），$p=q(a+)$，其中 $q(r)$ 是圓周 $\{|x|=r\}$ 落在 $\Omega$ 內的比例。則在下列任一情形，$|\Omega|\lambda_3(\Omega)\ge\Lam$：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a\le1/28$（含 $a=0$）；
+\item $a\ge187/200$；
+\item $p\le1/2$；
+\item $\esssup R/\essinf R\le e^{1/36}$；
+\item 窄花瓣條件 \eqref{eq:petal}。
+\end{enumerate}
+(i)、(iv)、(v) 為解析證明；(ii) 與 (iii) 結合解析估計與精確有理數證書。
+\end{mainthm}
+
+因此三重星形反例必須滿足 $1/28<a<187/200$ 且 $p>1/2$。定理~\ref{thm:D} 的各情形都透過純量不等式 (S)（第~\ref{sec:k3}~節）得到；(S) 比所需的結論更強，我們預期它一般成立。
+
+最後一個結果針對一般區域。
+
+\begin{mainthm}[二重特徵空間的共同零點]\label{thm:E}
+設 $\Omega$ 為具有 $h$ 個孔洞的有界光滑連通平面區域，$V=(v_1,v_2)$ 為二重特徵值 $\lambda_2=\lambda_3$ 的兩個線性獨立實特徵函數，並設 $g=-\partial_\nu V$ 在 $\partial\Omega$ 上處處不為零。令 $r$ 為使 $g/|g|$ 具有非零繞數的邊界分量個數。則 $r\le2$，且 $V$ 在 $\Omega$ 內恰有 $N=2-r$ 個共同零點。
+\end{mainthm}
+
+對具有正定邊界權重的光滑 $\lambda_3$ 極小者，非零假設成立 \cite{v1}。定理~\ref{thm:E} 把 \cite{v1} 的二分法（一個共同零點，或兩個相反度數的共同零點）推廣到有孔區域。
+
+\subsection{驗證狀態}
+表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；腳本列於附錄~\ref{app:certs}。
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+結論 & 方法 & 證書 \\
+\midrule
+定理~\ref{thm:A}，$k\ge5$ & 解析 & 無 \\
+定理~\ref{thm:A}，$k=4$ & 解析＋49 個整數 & \texttt{check\_k4.py} \\
+定理~\ref{thm:B} & 解析 & 無 \\
+定理~\ref{thm:C} & 解析＋一個多項式 & 見正文 \\
+定理~\ref{thm:D} (i)、(iv)、(v) & 解析、有理 Bessel 界 & 見正文 \\
+定理~\ref{thm:D} (ii)、(iii) & 解析＋有理 Riccati 區塊 & \texttt{k3-s-outer-cap-certificate.mjs} \\
+定理~\ref{thm:E} & 解析 & 無 \\
+\bottomrule
+\end{tabular}
+\caption{各結果的支持方式。}\label{tab:status}
+\end{table}
+
+\subsection{結構}
+第~\ref{sec:prelim}~節建立旋轉角色與一個拓撲引理。第~\ref{sec:invariant}~節處理譜的不變部分（巢狀節點域）。第~\ref{sec:angular}~節證明精確角向不等式。第~\ref{sec:rays}~節證明定理~\ref{thm:B} 與 $k\ge5$ 的定理~\ref{thm:A}。第~\ref{sec:k4}~節處理 $k=4$，第~\ref{sec:hole}~節定理~\ref{thm:C}，第~\ref{sec:k3}~節三重情形，第~\ref{sec:zeros}~節定理~\ref{thm:E}。第~\ref{sec:open}~節列出尚未解決的部分。
+
+\section{旋轉角色與拓撲引理}\label{sec:prelim}
+
+設 $\Omega$ 有界、開、連通且 $k$ 重對稱，$k\ge2$。對 $m\in\mathbb Z_k$ 令
+\[
+H_m=\{w\in H_0^1(\Omega;\mathbb C):\ w(Rx)=e^{2\pi i m/k}w(x)\}.
+\]
+這些空間互相正交、在 $-\Delta$ 下不變，且 $H_0^1(\Omega;\mathbb C)=\bigoplus_m H_m$。令 $\mu_m(\Omega)$ 為 $H_m$ 中最低特徵值，$\nu_2(\Omega)$ 為 $H_0$ 中第二個特徵值。第一特徵函數為正且單重，因此不變，所以 $\lambda_1$ 是 $H_0$ 的最低特徵值。
+
+\begin{proposition}\label{prop:reduction}
+$\lambda_3(\Omega)\ge\min\{\nu_2(\Omega),\min_{m\ne0}\mu_m(\Omega)\}$。若 $k\ge3$ 為奇數，另有 $\lambda_3(\Omega)\le\min_{m\ne0}\mu_m(\Omega)$。
+\end{proposition}
+
+\begin{proof}
+$\lambda_3$ 的特徵空間在 $R$ 下不變，故在某個 $H_m$ 中有非零分量。若 $m\ne0$，得 $\lambda_3\ge\mu_m$。若 $m=0$，它是 $H_0$ 中高於 $\lambda_1$ 的特徵值，故 $\lambda_3\ge\nu_2$。若 $k$ 為奇數且 $m\ne0$，則 $2m\not\equiv0$，於是複共軛把 $H_m$ 中的特徵函數映為 $H_{-m}$ 中具有相同特徵值的獨立特徵函數。因 $\mu_m>\lambda_1$，特徵值 $\mu_m$ 在 $\lambda_1$ 之上至少二重，故 $\lambda_3\le\mu_m$。
+\end{proof}
+
+對緊集 $X\subset\R^2$，令 $\Fill(X)$ 為 $\R^2\setminus X$ 無界分量的補集。它單調、冪等，且 $\partial\Fill(X)\subset X$。
+
+\begin{lemma}\label{lem:topology}
+設 $S$ 為繞原點旋轉一個不屬於 $2\pi\mathbb Z$ 的角度。
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item 連通開 $S$ 不變集 $U$ 若不含原點，則含有一條環繞原點的 Jordan 曲線。
+\item 設 $\gamma_1,\gamma_2$ 為互斥閉曲線，各自對原點有非零繞數。則恰有一條位於另一條補集的有界分量中。
+\item 兩個互斥連通開集 $N_1,N_2$ 若皆為 $S$ 不變，則它們巢狀排列：其中一個（記為 $N_{\rm out}$）含有閉曲線 $\gamma$，使另一個 $N_{\rm in}$ 位於 $\R^2\setminus\gamma$ 的有界分量中。此外 $0\notin N_{\rm out}$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) 設 $0\notin U$。取 $p\in U$ 及 $U$ 中由 $p$ 到 $Sp$ 的路徑；把它在 $S$ 各次冪下的像串接，得到 $U$ 中的閉路徑，其對 $0$ 的繞數為某整數 $n$ 下的 $1+n\cdot\mathrm{ord}(S)\ne0$。以 $U$ 中的多邊形閉路徑逼近，並在自交點處拆成簡單多邊形；由於繞數之和非零，其中之一環繞原點。
+
+(b) 若兩曲線各自位於另一條補集的無界分量，則 $\gamma_1$ 連同 $\R^2\setminus\gamma_1$ 中含 $0$ 的有界分量構成含 $0$ 的連通集，且與 $\R^2\setminus\gamma_2$ 的無界分量相交，而 $0$ 位於 $\R^2\setminus\gamma_2$ 的有界分量中，矛盾。若兩者各自位於另一條補集的有界分量，則 $\Fill(\gamma_1)=\Fill(\gamma_2)$，於是 $\partial\Fill(\gamma_1)$ 同時落在兩條曲線上，矛盾。
+
+(c) 若 $0\in N_1$，由 (a) 取 $\gamma\subset N_2$；$N_1$ 連通、與 $\gamma$ 互斥且含 $0$，故位於 $\R^2\setminus\gamma$ 含 $0$ 的有界分量。否則兩者皆含環繞 $0$ 的曲線，由 (b) 決定內外。若 $0\in N_{\rm out}$ 而 $N_{\rm in}$ 含環繞 $0$ 的曲線 $\gamma'$，則 $N_{\rm out}$ 的連通性迫使 $\gamma\subset\Fill(\gamma')$，同時 $\gamma'\subset\Fill(\gamma)$，與 (b) 同樣矛盾。
+\end{proof}
+
+同樣的論證給出下列用於超水平集的結論。
+
+\begin{lemma}\label{lem:surround}
+在引理~\ref{lem:topology}(c) 的情形下，設 $C\subset N_{\rm out}$ 為連通開集，且在 $R$ 的某個非平凡冪下不變。則 $N_{\rm in}$ 位於 $\R^2\setminus C$ 的某個有界分量 $H$ 中，且 $C$ 的外邊界所圍區域包含 $C\cup H$。
+\end{lemma}
+
+\section{不變譜}\label{sec:invariant}
+
+\begin{theorem}[巢狀節點域]\label{thm:nested}
+設 $k\ge2$，$N_{\rm in},N_{\rm out}$ 為如引理~\ref{lem:topology}(c) 的互斥有界連通開 $R$ 不變集，且 $\lambda_1(N_{\rm in})=\lambda_1(N_{\rm out})=\lambda$。設 $N_{\rm out}$ 的第一特徵函數在閉包上連續且在邊界為零（當 $N_{\rm out}$ 是 Lipschitz 區域上某特徵函數的節點域時成立）。則
+\[
+\lambda|N_{\rm out}|\ge3c_0\ (k\ge3),\qquad \lambda|N_{\rm out}|\ge2c_0\ (k=2),
+\]
+因而 $k\ge3$ 時 $\lambda(|N_{\rm in}|+|N_{\rm out}|)\ge4c_0$，$k=2$ 時 $\ge3c_0$。兩個常數分別在 $k=3$ 與 $k=2$ 時最佳。
+\end{theorem}
+
+\begin{proof}
+記 $\alpha=|N_{\rm in}|$、$M=|N_{\rm out}|$；由 Faber--Krahn，$\lambda\alpha\ge c_0$。令 $g>0$ 為 $N_{\rm out}$ 的第一特徵函數，它是 $R$ 不變的。對幾乎所有 $t>0$，集合 $E_t=\{g>t\}$ 的邊界光滑，由有限多條 Jordan 曲線組成，且緊包含於 $N_{\rm out}$。其分量被 $R$ 置換。穩定子平凡的分量屬於恰含 $k$ 個全等分量的軌道；若其總面積為 $s_f$，總周長至少為 $k\sqrt{4\pi s_f/k}=\sqrt{4\pi k s_f}$。穩定子非平凡的分量 $C$ 由引理~\ref{lem:surround} 環繞 $N_{\rm in}$：外邊界圍住 $C\cup H$，內邊界圍住 $H\supset N_{\rm in}$，故 $P(C)\ge\sqrt{4\pi(|C|+\alpha)}+\sqrt{4\pi\alpha}$。這些分量在 $\Fill$ 包含下全序排列，只保留最內的內邊界與最外的外邊界，可知其總周長至少為 $\sqrt{4\pi(s_c+\alpha)}+\sqrt{4\pi\alpha}$，其中 $s_c$ 為其總面積。所得下界對 $s_c\in[0,|E_t|]$ 為凹函數，故
+\[
+P(E_t)\ \ge\ \Psi_\alpha(|E_t|),\qquad \Psi_\alpha(s)=\min\Bigl\{\sqrt{4\pi ks},\ \sqrt{4\pi(s+\alpha)}+\sqrt{4\pi\alpha}\Bigr\}.
+\]
+由餘面積公式與水平集上的 Cauchy--Schwarz（Talenti 論證 \cite{Talenti}），以 $f$ 記 $g$ 在面積變數下的遞減重排，
+\[
+\lambda\ \ge\ \inf_{f(M)=0}\frac{\int_0^M\Psi_\alpha(s)^2|f'(s)|^2\,ds}{\int_0^M|f|^2\,ds}.
+\]
+設 $k\ge3$。因 $\sqrt{4\pi ks}\ge\sqrt{12\pi s}$，且 $k=3$ 時 $\Psi_\alpha$ 的兩支在 $s=3\alpha$ 相交，故 $s\le3\alpha$ 時 $\Psi_\alpha(s)^2\ge12\pi s$。若 $M\le3\alpha$，一維商至少為權重 $12\pi s$ 的商；以 $s=\pi r^2$ 代換後，它是面積 $M$ 圓盤徑向 Rayleigh 商的三倍，故 $\lambda M\ge3c_0$。若 $M>3\alpha$，則直接有 $\lambda M>3\lambda\alpha\ge3c_0$。$k=2$ 時兩支在 $s=8\alpha$ 相交，同理得 $\lambda M\ge2c_0$。最佳性：圓盤 $N_{\rm in}$ 外包細環，環上連接 $k$ 個同大小圓盤，所得值可任意接近 $(k+1)c_0$。
+\end{proof}
+
+\begin{corollary}\label{cor:nu2}
+設 $\Omega$ 有界、連通、開且 $k$ 重對稱，$k\ge2$。則 $|\Omega|\,\nu_2(\Omega)\ge3c_0>\Lam$。
+\end{corollary}
+
+\begin{proof}
+先設 $\Omega$ 為 Lipschitz。$H_0$ 中的實 $\nu_2$ 特徵函數 $\varphi$ 變號。旋轉保持其正負，因此分別置換正、負節點域。若某節點域的穩定子指數 $d\ge2$，則某一符號至少有 $d$ 個節點域、另一符號至少一個，合計至少三個；若節點域至少三個亦同。這兩種情形下，對每個節點域用 Faber--Krahn 得 $\nu_2|\Omega|\ge3c_0$。否則恰有兩個節點域且皆不變；由引理~\ref{lem:topology} 它們巢狀排列，$\varphi$ 在各自上為第一特徵函數，定理~\ref{thm:nested} 適用。一般 $\Omega$ 以光滑連通不變子區域逼近（取在連通不變緊集上為一的不變光滑截斷函數及其正則超水平集），而 $\nu_2$ 透過把試驗函數對群平均而收斂。
+\end{proof}
+
+\begin{proposition}[半轉符號模態]\label{prop:halfturn}
+設對稱群中的旋轉 $S$ 對實特徵函數 $v$ 作用為 $-1$，且 $S^2\ne\mathrm{id}$。則對應特徵值滿足 $\lambda|\Omega|\ge4c_0$。
+\end{proposition}
+
+\begin{proof}
+$S$ 交換正、負節點域，故兩者個數相同。若只有兩個節點域，它們皆為 $S^2$ 不變，由引理~\ref{lem:topology} 巢狀排列；但 $S$ 交換兩者且保持環繞關係，於是各自環繞對方，矛盾。故至少有四個節點域。
+\end{proof}
+
+當 $k\ge4$ 為偶數時，此命題適用於實角色 $m=k/2$。
+
+\begin{corollary}\label{cor:equiv}
+設 $k\ge3$ 為奇數。在 $k$ 重對稱有界連通區域類中，\eqref{eq:conj} 成立若且唯若對每個 $m\ne0$ 有 $|\Omega|\mu_m(\Omega)\ge\Lam$。此外，只要 $|\Omega|\min_{m\ne0}\mu_m\le3c_0$，便有 $\lambda_2=\lambda_3=\min_{m\ne0}\mu_m$。
+\end{corollary}
+
+\begin{proof}
+結合命題~\ref{prop:reduction} 與推論~\ref{cor:nu2}；同樣論證適用於 $\lambda_2$。
+\end{proof}
+
+\section{精確角向不等式}\label{sec:angular}
+
+\begin{lemma}\label{lem:angular}
+設 $k\ge2$、$T=2\pi/k$、$m\not\equiv0\pmod k$，並設 $w\in H^1(\mathbb R/2\pi\mathbb Z;\mathbb C)$ 滿足 $w(\theta+T)=e^{imT}w(\theta)$。令 $h=|w|$。則
+\[
+\int_0^{2\pi}|w'|^2\,d\theta\ \ge\ \Bigl(1-\frac{4}{k^2}\Bigr)\int_0^{2\pi}|h'|^2\,d\theta+\int_0^{2\pi}h^2\,d\theta.
+\]
+在最後一項係數固定為 $1$ 的前提下，係數 $1-4/k^2$ 是最佳的。若 $w$ 在圓周的某個非空 $R$ 不變閉子集上為零，不需角色條件，同一不等式亦成立。
+\end{lemma}
+
+\begin{proof}
+只需在一個週期 $[0,T]$ 上證明。若 $h>0$，寫 $w=he^{i\phi}$。相位在一個週期的增量為 $mT+2\pi n=T(m+kn)$（$n$ 為某整數），其絕對值至少為 $T$，由 Cauchy--Schwarz 得 $\int h^2|\phi'|^2\ge T^2/\int h^{-2}$。與 $\tilde w=he^{i\psi}$、$\psi'=\pi h^{-2}/\int h^{-2}$ 比較，它反週期：$\tilde w(\theta+T)=-\tilde w(\theta)$。反週期 Poincaré 不等式給出
+\[
+\int|h'|^2+\frac{\pi^2}{\int h^{-2}}\ \ge\ \frac{\pi^2}{T^2}\int h^2 .
+\]
+於是 $\int|w'|^2=\int|h'|^2+\int h^2|\phi'|^2\ge\int|h'|^2+T^2/\int h^{-2}\ge(1-T^2/\pi^2)\int|h'|^2+\int h^2$，且 $T^2/\pi^2=4/k^2$。若 $h$ 在週期內有零點，以其為端點，並在長度 $T$ 的區間上用 Dirichlet Poincaré 不等式 $\int|h'|^2\ge(\pi/T)^2\int h^2$；則 $\int|w'|^2\ge\int|h'|^2\ge(1-4/k^2)\int|h'|^2+\int h^2$。最後一個陳述是同樣的計算：支撐集的每條分量弧長至多為 $T$。等號在 $w(jT+s)=e^{imjT}\sin(\pi s/T)$、$0\le s\le T$ 時成立。
+\end{proof}
+
+\begin{remark}
+對 $m=1$，把 Fourier 論證用於 $e^{-i\theta}w$ 只得到較弱的係數 $1-2/k$；上述反週期比較由第一作者提出，將其改進為最佳值。
+\end{remark}
+
+對 $w\in H_m$（$m\ne0$，零延拓）在幾乎每個圓周 $\{|x|=r\}$ 上應用引理~\ref{lem:angular}，得
+\begin{equation}\label{eq:angular2d}
+\int_\Omega|\nabla w|^2\ \ge\ \int_\Omega\Bigl(h_r^2+\Bigl(1-\frac4{k^2}\Bigr)\frac{h_\theta^2}{r^2}+\frac{h^2}{r^2}\Bigr)\,dx,\qquad h=|w|.
+\end{equation}
+對單位圓盤的特徵函數 $J_1(j_{1,1}r)e^{i\theta}$ 等號成立。
+
+\section{射線比較：定理~\ref{thm:B} 與 $k\ge5$ 的定理~\ref{thm:A}}\label{sec:rays}
+
+\begin{lemma}[線段上的 Hardy 比較]\label{lem:segment}
+設 $0\le a<b$，$h$ 在 $a$（若 $a>0$）與 $b$ 處為零。則
+\[
+\int_a^b\Bigl(|h_r|^2+\frac{|h|^2}{r^2}\Bigr)r\,dr\ \ge\ \frac{J}{b^2-a^2}\int_a^b|h|^2r\,dr,
+\]
+且當 $a>0$、$h\ne0$ 時嚴格成立。
+\end{lemma}
+
+\begin{proof}
+$a=0$ 時，這是 $(0,b)$ 上一階 Bessel 問題的 Rayleigh 商。$a>0$ 時令 $s=r^2-a^2$、$f(s)=h(r)$。左邊等於 $\frac12\int_0^{L}(4(s+a^2)|f'|^2+|f|^2/(s+a^2))\,ds$，其中 $L=b^2-a^2$；右邊為 $\frac{J}{2L}\int_0^L|f|^2ds$；圓盤情形是 $a=0$ 的同一式子。由 $f(0)=0$，Hardy 不等式 $4\int|f'|^2\ge\int|f|^2/s^2$ 給出 $4a^2\int|f'|^2\ge\int|f|^2a^2/s^2\ge\int|f|^2(1/s-1/(s+a^2))$，故左邊在 $(0,L)$ 上支配圓盤式子。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:B} 的證明]
+令 $w\in H_m$（$m\ne0$），$h=|w|$ 零延拓，$g(\theta)^2=\int_{\Omega_\theta}h^2r\,dr$，故 $\int g^2d\theta=\int|w|^2$。對 $\Omega_\theta$ 的各分量加總引理~\ref{lem:segment}，並利用每個分量的平方長度至多為 $L(\theta)$，得 $\int_{\Omega_\theta}(h_r^2+h^2/r^2)r\,dr\ge Jg^2/L$。因 $g$ 是 $L^2(r\,dr)$ 範數，$|g'|^2\le\int h_\theta^2r\,dr\le R_*^2\int h_\theta^2\,dr/r$。配合 \eqref{eq:angular2d}，
+\[
+\int_\Omega|\nabla w|^2\ \ge\ \int_{\{L>0\}}\frac{Jg^2+(1-4/k^2)(L/R_*^2)|g'|^2}{L}\,d\theta\ \ge\ \int\frac{Jg^2+(1-4/k^2)\eta|g'|^2}{L}\,d\theta .
+\]
+（在空射線上 $g=0$ 且幾乎處處 $g'=0$。）由 Cauchy--Schwarz 與 $\int L\,d\theta=2|\Omega|$，右邊至少為 $(\int\sqrt{G})^2/(2|\Omega|)$，其中 $G=Jg^2+(1-4/k^2)\eta|g'|^2$。在變數 $\varphi=k\theta$ 下 $g$ 以 $2\pi$ 為週期，且 $\int_0^{2\pi}\sqrt G\,d\theta=\int_0^{2\pi}\sqrt{Jg^2+(k^2-4)\eta g_\varphi^2}\,d\varphi$。令 $c=\min\{J,(k^2-4)\eta\}$，
+\[
+\int_0^{2\pi}\sqrt{Jg^2+(k^2-4)\eta g_\varphi^2}\,d\varphi\ \ge\ \sqrt c\int_0^{2\pi}\sqrt{g^2+g_\varphi^2}\,d\varphi\ \ge\ \sqrt{c}\,\sqrt{2\pi\textstyle\int_0^{2\pi}g^2\,d\varphi},
+\]
+最後一步是極座標閉曲線 $\rho=g(\varphi)$ 的等周不等式：其長度為 $\int\sqrt{g^2+g_\varphi^2}$，所圍面積為 $\frac12\int g^2$。由 $\int_0^{2\pi}g^2d\varphi=\int|w|^2$，得 $\int|\nabla w|^2\ge\pi c\int|w|^2/|\Omega|$。$\lambda_3$ 的下界由命題~\ref{prop:reduction} 與推論~\ref{cor:nu2} 得到。一般 $H_0^1$ 函數以光滑緊支撐函數逼近，並對群平均以保持在 $H_m$ 中。
+
+$k\ge5$ 且 $(k^2-4)\eta\ge J$ 的等號情形：此時等號必出現在某個非平凡角色。因 $k^2-4>J$，等周步驟迫使 $g_\varphi=0$，故 $g$ 為正常數；引理~\ref{lem:segment} 迫使幾乎每條射線上只有一條自 $0$ 出發的線段；Cauchy--Schwarz 步驟迫使 $L$ 為常數。因此 $\Omega$ 含於同面積的圓盤 $D$。把 $\Omega$ 的三維試驗空間投影到 $D$ 的前三個模態，並利用譜隙 $\lambda_4(D)>\lambda_3(D)$，可知 $D$ 的兩個第二模態都屬於 $H_0^1(\Omega)$，故 $D\setminus\Omega$ 容量為零。
+\end{proof}
+
+\begin{proof}[$k\ge5$ 時定理~\ref{thm:A} 的證明]
+星形集的核是凸且 $R$ 不變的，因此相對於中心星形的區域在每條射線上 $L=R_*^2$，即 $\eta=1$。因 $k^2-4\ge21>J$，定理~\ref{thm:B} 適用。相對於中心星形、卻缺少圓盤某內點的集合必缺少一條正容量的徑向線段，故等號只對圓盤成立。若徑向函數只是下半連續，以 Lipschitz 函數 $R_n(\theta)=\inf_\omega\{R(\omega)+n\,d(\theta,\omega)\}$ 由下逼近；面積與特徵值均收斂。
+\end{proof}
+
+\section{四重情形}\label{sec:k4}
+
+令 $J'=j_{1,2}^2\approx49.218$。我們使用 $12/J\ge81/100$ 與 $(J'-J)/J\ge9/4$，它們由 $19/5<j_{1,1}<96/25$ 及 $j_{1,2}-j_{1,1}>\pi$ 得出（以交錯 Bessel 級數與 Sturm 比較驗證）。
+
+\begin{lemma}[徑向譜隙]\label{lem:radialgap}
+令 $e(t)=cJ_1(j_{1,1}t)$，$\int_0^1e^2t\,dt=1$。則 $\int_0^1t^2e^2\,t\,dt=1/3$。若 $f$ 是 $(0,1)$ 上 $L^2(t\,dt)$ 的單位向量，$f(1)=0$ 且能量有限，令 $\beta=\int_0^1t^2|f|^2t\,dt$，則
+\[
+\int_0^1\Bigl(|f'|^2+\frac{|f|^2}{t^2}\Bigr)t\,dt\ \ge\ J+(J'-J)\bigl(\beta-\tfrac13\bigr)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+暫令 $v=\sqrt t\,e$，則 $-v''+\frac{3}{4t^2}v=Jv$；對 $p=1,3$ 以 $2t^pv'$ 與 $t^{p-1}v$ 檢驗並消去 $\int t^{p-1}|v'|^2$，得 $|v'(1)|^2=2pJ\int t^{p-1}v^2$，比較 $p=1$ 與 $p=3$ 即得 $1/3$。至於不等式，記 $d^2=1-|\langle f,e\rangle|^2$。由徑向譜分解，能量至少為 $J(1-d^2)+J'd^2$。$f$ 與 $e$ 的秩一投影之差的特徵值為 $\pm d$，而乘以 $t^2$ 的算子介於 $0$ 與 $I$ 之間，取跡得 $|\beta-1/3|\le d$。
+\end{proof}
+
+\begin{lemma}[一維積分下界]\label{lem:k4integral}
+對 $0<\beta\le1$ 令 $A_\beta=1+\frac94(\beta-\frac13)^2$。對每個正的 $2\pi$ 週期 Lipschitz 函數 $g$ 及每個可測 $\beta:\mathbb R/2\pi\mathbb Z\to(0,1]$，
+\[
+\int_0^{2\pi}\sqrt{A_{\beta}g^2+\frac{81}{100\beta}|g'|^2}\,d\varphi\ \ge\ \sqrt{2\pi\textstyle\int_0^{2\pi}g^2\,d\varphi}.
+\]
+\end{lemma}
+
+\begin{proof}
+對 $0\le a\le1$ 令 $b(a)=\min\{\frac9{10}\sqrt{1-a^2/2},\frac43\sqrt{1-a^2}\}$。我們斷言 $0<\beta\le1$ 時 $a^2/A_\beta+\frac{100\beta}{81}b(a)^2\le1$。以 $a^2$ 為變數時左邊分段線性，故只需檢查 $a^2\in\{0,1\}$ 及兩支的交點 $C=1742/2471$。端點直接成立。在 $C$ 處，令 $B=1-C/2=1600/2471$，斷言化為 $(1-B\beta)A_\beta-C\ge0$；左邊的四倍分解為 $(1-\beta)\,[9B\beta^2+(3B-9)\beta+5-4C]$，其二次因子的判別式為 $-6172479/6105841<0$。由 Cauchy--Schwarz，對每個 $a\in[0,1]$，被積函數至少為 $ag+b(a)|g'|$。
+
+令 $m=\min g<M=\max g$，對 $m\le y\le M$ 取 $a(y)=(y+mM/y)/(M+m)$（於是 $a\in[a_0,1]$，$a_0=2\sqrt{mM}/(M+m)$）。則 $\int a(g)g=(\int g^2+2\pi mM)/(M+m)$；又因 $g$ 由 $m$ 走到 $M$ 再回來，$\int b(a(g))|g'|\ge2\int_m^Mb(a(y))\,dy$。令 $\ell=\sqrt{1-a_0^2}=(M-m)/(M+m)$，以 $a^2=a_0^2+\ell^2u^2$ 代換，兩支反函數 $y_1=mM/y_2<\sqrt{mM}<y_2$ 滿足 $|dy_1/du|+|dy_2/du|=M-m$，且 $b$ 的兩支皆滿足 $b(\sqrt{a_0^2+\ell^2u^2})\ge\ell\,b(u)$。故 $2\int_m^Mb(a(y))\,dy\ge2(M-m)\ell\int_0^1b$。$b$ 為凹函數，因此 $N=48$ 的梯形和給出 $\int_0^1b$ 的下界；取 $c_i$ 為同時滿足 $200N^2c_i^2\le10^8\cdot81(2N^2-i^2)$ 與 $9N^2c_i^2\le10^8\cdot16(N^2-i^2)$ 的最大整數，得 $c_0+c_N+2\sum_{i=1}^{N-1}c_i=754644$，故 $\int_0^1b>754644/960000>11/14>\pi/4$。所以積分至少為
+\[
+\frac{\int g^2+2\pi mM}{M+m}+\frac{\pi(M-m)^2}{2(M+m)}=\frac{\int g^2}{M+m}+\frac\pi2(M+m)\ \ge\ \sqrt{2\pi\textstyle\int g^2}.
+\]
+若 $g$ 為常數，$A_\beta\ge1$ 給出同一下界。
+\end{proof}
+
+\begin{proof}[$k=4$ 時定理~\ref{thm:A} 的證明]
+令 $w\in H_m$（$m\ne0$），$h=|w|$，$g^2=\int h^2r\,dr$，在 $g>0$ 的射線上令 $\beta=\int h^2r^3dr/(R^2g^2)\in(0,1]$。把引理~\ref{lem:radialgap} 縮放到長度 $R(\theta)$ 的射線，並用 $(J'-J)/J\ge9/4$，得 $\int(h_r^2+h^2/r^2)r\,dr\ge JA_\beta g^2/R^2$。加權 Cauchy--Schwarz 給出 $|g'|^2\le\beta R^2\int h_\theta^2\,dr/r$。配合引理~\ref{lem:angular}（$1-4/k^2=3/4$）、$\theta$ 方向的 Cauchy--Schwarz 與 $\int R^2=2|\Omega|$、變數 $\varphi=4\theta$ 及 $12/J\ge81/100$，
+\[
+\frac{2|\Omega|}{J}\int_\Omega|\nabla w|^2\ \ge\ \Bigl(\int_0^{2\pi}\sqrt{A_\beta g^2+\frac{81}{100\beta}|g_\varphi|^2}\,d\varphi\Bigr)^2\ \ge\ 2\pi\int|w|^2
+\]
+（由引理~\ref{lem:k4integral}）。因此 $|\Omega|\mu_m\ge\Lam$，推論~\ref{cor:nu2} 完成不等式。角色 $m=2$ 亦由命題~\ref{prop:halfturn} 涵蓋。等號情形下，積分下界迫使 $g$ 為常數，徑向下界迫使幾乎每條射線上為第一 Bessel 模態，Cauchy--Schwarz 步驟迫使 $R$ 為常數；再由第~\ref{sec:rays}~節的容量論證知 $\Omega$ 為圓盤。
+\end{proof}
+
+\begin{remark}
+同一方案對 $k=3$ 失效。對 $\beta$ 逐點最小化被積函數，得到一個一維鬆弛；$k=3$ 時其下確界約為 $0.66$（由 $g$ 的窄凸起達到），$k=4$ 時約為 $1.026$。窄凸起對應花瓣形區域，第~\ref{sec:k3}~節以另一種方式處理。
+\end{remark}
+
+\section{中央孔洞：定理~\ref{thm:C}}\label{sec:hole}
+
+\begin{proof}[定理~\ref{thm:C} 的證明]
+令 $A=|\Omega|$、$\alpha=|K|$、$q=\alpha/A\ge7/40$。以避開 $K$ 的光滑連通不變子區域逼近，可設 $\partial\Omega$ 光滑。第一特徵函數 $u$ 不變。對正則值 $t$，$\{u>t\}$ 中穩定子平凡的分量以 $k$ 個全等集為一軌道出現；穩定子非平凡的分量 $C$ 含環繞原點的 Jordan 曲線（引理~\ref{lem:topology}），因而環繞 $K$，故 $P(C)\ge\sqrt{4\pi}(\sqrt{|C|+\alpha}+\sqrt\alpha)$。與定理~\ref{thm:nested} 相同，
+\[
+P(\{u>t\})^2\ \ge\ 4\pi\min\{ks,(\sqrt{s+\alpha}+\sqrt\alpha)^2\},\qquad s=|\{u>t\}|.
+\]
+令 $F(x)=u^*(Ax)$ 為歸一面積變數下的遞減重排，Talenti 論證給出
+\[
+\frac{A\lambda_1(\Omega)}{4\pi}\ \ge\ \frac{\int_0^1p(x)|F'|^2\,dx}{\int_0^1|F|^2\,dx},\qquad p(x)=\min\{kx,(\sqrt{x+q}+\sqrt q)^2\},\quad F(1)=0.
+\]
+因 $p$ 隨 $q$ 遞增，取 $q=7/40$。第二支對 $x$ 為凹，在 $x=0$ 等於 $7/10$，在 $x=1$ 等於 $(27+\sqrt{329})/20>451/200$，故至少為 $7/10+\frac{311}{200}x$；此直線大於 $p_0(x)=3x-\frac34x^2$（兩者之差的最小值為 $479/120000>0$），又 $kx\ge p_0(x)$。令 $y(x)=(1-x)(1-\frac{113}{500}x)$，它在 $[0,1)$ 上為正，且
+\[
+-(p_0y')'-\tfrac{147}{40}y=\tfrac{3}{1000}-\tfrac{909}{20000}x+\tfrac{3729}{20000}x^2>0,
+\]
+此二次式的判別式為 $-68679/400000000$。基態代換 $F=yv$ 給出 $\int p_0|F'|^2\ge\frac{147}{40}\int|F|^2$，故 $A\lambda_1\ge\frac{147}{10}\pi$。最後 $j_{1,1}^2<147/10$：$2J_1(z)/z$ 在 $z^2=147/10$ 的交錯級數截到 $n=6$，給出負的上界 $-11838750593/26214400000000$。
+\end{proof}
+
+對環形區域 $\Omega\subset\{a<|x|<b\}$，只要 $a/b\ge\sqrt{7/47}\approx0.386$，不論角向結構如何，定理都適用。
+
+\section{三重情形}\label{sec:k3}
+
+\subsection{純量不等式 (S)}
+設 $\Omega$ 為三重對稱、相對於中心星形，且 $|\Omega|=\pi$。令 $q(r)\in[0,1]$ 為圓周 $\{|x|=r\}$ 落在 $\Omega$ 內的比例；它不增，在 $r<a=\essinf R$ 時等於 $1$，且 $\int_0^\infty2q(r)r\,dr=1$。在變數 $\varphi=3\theta$（重新尺度化為週期 $2\pi$）下定義
+\[
+\Lam_S(\Omega)=\inf_{h\ne0}\frac{\int\bigl(|h_r|^2+5|h_\varphi|^2/r^2+|h|^2/(r^2q(r)^2)\bigr)\,r\,dr\,d\varphi}{\int|h|^2\,r\,dr\,d\varphi},
+\]
+下確界取遍在 $\Omega$ 外為零的有限能量函數 $h$。
+
+\begin{proposition}\label{prop:S}
+對 $m=1,2$ 有 $\mu_m(\Omega)\ge\Lam_S(\Omega)$。因此 $\Lam_S(\Omega)\ge J$ 蘊含 $|\Omega|\lambda_3(\Omega)\ge\Lam$。
+\end{proposition}
+
+\begin{proof}
+在完整圓周上，$k=3$ 的引理~\ref{lem:angular} 給出 $\int|w_\theta|^2\ge\frac59\int h_\theta^2+\int h^2$。在 $0<q<1$ 的圓周上，每條佔用弧的 $\theta$ 長度至多為 $2\pi q/3$，故 $\int|w_\theta|^2\ge\int h_\theta^2\ge\frac59\int h_\theta^2+\frac49\cdot\frac{9}{4q^2}\int h^2$。換到 $\varphi=3\theta$ 即得上式。命題~\ref{prop:reduction} 與推論~\ref{cor:nu2} 完成證明。
+\end{proof}
+
+稱不等式 $\Lam_S(\Omega)\ge J$ 為 \emph{(S)}。三重圓周對稱化（在變數 $\varphi$ 上的 P\'olya 圓周對稱化，見 \cite{PolyaSzego}）降低分子、保持 $q$ 與分母，故只需對在每個半週期上偶且不增的徑向函數 $R$ 證明 (S)。在許多形狀（三角形、波浪區域、細凸起、花瓣）上的有限元素計算都給出 $\Lam_S>J$，最小相對餘量約 $0.5\%$，出現在圓盤加細凸起的情形。
+
+\subsection{沒有完整內圓}
+
+\begin{proposition}\label{prop:a0}
+若 $a=0$，則 $\Lam_S(\Omega)\ge6\sqrt6>J$。對任意 $a$，支撐在 $\{r\ge a\}$ 的試驗函數也有同一下界。
+\end{proposition}
+
+\begin{proof}
+在 $0<q<1$ 的圓周上，每條佔用弧的 $\varphi$ 長度至多為 $2\pi q$，Dirichlet Poincaré 不等式給出 $\int(5|h_\varphi|^2+q^{-2}|h|^2)d\varphi\ge\frac{9}{4q^2}G^2$，其中 $G(r)=\|h(r,\cdot)\|_{L^2(d\varphi)}$；又 $|G'|^2\le\int|h_r|^2d\varphi$。令 $v=\sqrt r\,G$。則 $\int|G'|^2r\,dr=\int(|v'|^2-|v|^2/(4r^2))dr$，且因 $q\le1$，$\frac{9}{4q^2}-\frac14\ge\frac2{q^2}$。由 H\"older 與 $\int_0^\infty qr\,dr=\frac12$，
+\[
+\Bigl(\int v^{2/3}dr\Bigr)^3\le\Bigl(\int\frac{v^2}{q^2r^2}dr\Bigr)\Bigl(\int qr\,dr\Bigr)^2=\frac14\int\frac{v^2}{q^2r^2}dr.
+\]
+故能量至少為 $F+8M^3$，其中 $F=\int|v'|^2$、$M=\int v^{2/3}$，質量為 $H=\int v^2$。令 $m=\max v$、$T=m^{4/3}$、$P(s)=s^{2/3}-s^2/T$，它在 $[0,m]$ 上非負。對 $\tau>0$，$|v'|^2+\tau^2P(v)\ge2\tau|v'|\sqrt{P(v)}$；$v$ 由 $0$ 到 $m$ 再回到 $0$ 的全變差給出 $\int|v'|\sqrt{P(v)}\ge2\int_0^m\sqrt P=T$。因此對所有 $\tau$ 有 $F+\tau^2(M-H/T)\ge2\tau T$，故 $F\ge T^3/(MT-H)\ge27H^2/(4M^3)$，最後的最小值在 $T=3H/(2M)$ 達到。最後 $F+8M^3\ge\frac{27H^2}{4M^3}+8M^3\ge2\sqrt{54}\,H=6\sqrt6\,H$，而 $6\sqrt6>14.696>J$。
+\end{proof}
+
+\subsection{界面判準與小內圓}
+對 $0<a<1$，令 $\mu_n=\mu_n(a)$ 為內圓 $\{r<a\}$ 在能量 $J$、角頻率 $n$ 下的 Dirichlet-to-Neumann 係數，即 $\mu_n=a\,j\,J_\nu'(ja)/J_\nu(ja)$，其中 $j=j_{1,1}$、$\nu=\sqrt{1+5n^2}$。這些係數隨 $n$ 遞增、隨 $a$ 遞減。
+
+\begin{proposition}\label{prop:interface}
+設 $0<a<1$，$p=q(a+)$，$c(q)=(9-q^2)/4$，
+\[
+B=\int_a^\infty\frac{q(r)\,r}{\sqrt{c(q(r))}}\,dr,\qquad\beta=\frac{p\mu_0+(1-p)\mu_1+1/2}{a}.
+\]
+若 $\beta\ge0$ 時 $\frac{JB}{3\sqrt3}<\frac12\bigl(1+\beta/\sqrt{J+\beta^2}\bigr)$，或 $\beta<0$ 時 $\frac{JB}{3\sqrt3}<\frac12\bigl(1+\beta/\sqrt J\bigr)$，則 $\Lam_S(\Omega)>J$。
+\end{proposition}
+
+\begin{proof}
+我們證明平移能量（能量減 $J$ 倍質量）為正。令 $g$ 為 $h$ 在 $r=a$ 的跡，$G=G(a)$。跡在 $\varphi$ 測度 $2\pi p$ 的集合外為零，故其平均滿足 $|\hat g_0|^2\le pG^2$，內圓平移能量至少為 $\mu_0|\hat g_0|^2+\mu_1(G^2-|\hat g_0|^2)\ge[p\mu_0+(1-p)\mu_1]G^2$。在外殼中與命題~\ref{prop:a0} 一樣使用弧段 Poincaré 不等式及 $v=\sqrt r\,G$；分部積分產生額外的邊界項 $v(a)^2/(2a)$，剩下的位勢為 $c(q)v^2/(q^2r^2)$。加權 H\"older 給出 $\int c(q)v^2/(q^2r^2)\ge M^3/B^2$，其中 $M=\int_a^\infty v^{2/3}$。因 $G^2=v(a)^2/a$，總平移能量至少為 $F+\beta v(a)^2+B^{-2}M^3-JH$。令 $m=\max v$、$T=m^{4/3}$、$z=v(a)/m$、$\tau=\sqrt{JT}$，此時全變差論證由 $v(a)$ 走到 $m$ 再回到 $0$，得 $F+JTM-JH\ge2\tau[T-\int_0^{v(a)}\sqrt{P}]$，且 $\int_0^{zm}\sqrt P=\frac T2[1-(1-z^{4/3})^{3/2}]$。對 $M$ 最小化 $B^{-2}M^3-JTM\ge-2B(JT)^{3/2}/(3\sqrt3)$，得
+\[
+\text{平移能量}\ \ge\ 2\sqrt J\,T^{3/2}\Bigl[1-\frac{JB}{3\sqrt3}-\frac{1-(1-z^{4/3})^{3/2}}{2}+\frac{\beta z^2}{2\sqrt J}\Bigr].
+\]
+令 $u=z^{2/3}$；$\beta\ge0$ 時方括號在 $u^2=J/(J+\beta^2)$ 取最小，$\beta<0$ 時在 $u=1$ 取最小，即得所述條件。若 $v\equiv0$，內圓的零跡形式為正。
+\end{proof}
+
+\begin{corollary}\label{cor:smalla}
+若 $0<a\le1/28$，或 $p\le1/2$ 且 $a\le1/4$，則 (S) 嚴格成立。
+\end{corollary}
+
+\begin{proof}
+$\beta>0$ 時右邊至少為 $1-J/(4\beta^2)$，且 $B\le(1-a^2)/(2\sqrt{c(p)})$、$c(p)\ge2$。若 $a\le1/28$，把內圓徑向問題與常數位勢比較，得 $\mu_0\ge\sqrt{1-Ja^2}\ge1-15a^2$，故 $\beta\ge(\mu_0+\frac12)/a\ge\frac{37}{25a}$。再由 $J/(6\sqrt6)<19981/20000$ 與 $15/(4(37/25)^2)<12/7$，得 $\frac{JB}{3\sqrt3}\le\frac{19981}{20000}(1-a^2)<1-\frac{12}{7}a^2\le1-\frac{J}{4\beta^2}$。若 $p\le1/2$ 且 $a\le1/4$，則 $\mu_0\ge1/4$、$\mu_1\ge9/4$、$\beta\ge\frac{7}{4a}$、$c(p)\ge35/16$，同樣的比較以 $\frac{24}{25}(1-a^2)<1-\frac{60}{49}a^2$ 成立。
+\end{proof}
+
+\subsection{外殼阻抗判準與大內圓}
+對 $0<a<1$ 及 $x=\log(r/a)\ge0$，令 $w$ 解
+\[
+w''=\Bigl(\frac{9}{4q(ae^x)^2}-Ja^2e^{2x}\Bigr)w,\qquad w(0)=1,\quad w'(0)=\mu_1(a).
+\]
+
+\begin{proposition}[外殼阻抗]\label{prop:impedance}
+令 $t=-\log a$。若沿整個外殼 $w>0$ 且 $w+w'>0$，則 (S) 成立，且除非 $\Omega$ 為圓盤，否則嚴格成立。
+\end{proposition}
+
+\begin{proof}
+在外殼中除弧段 Poincaré 不等式外捨去角向能量。在對數長度為 $L$ 的射線上，給定 $x=0$ 處的跡 $g$、$x=L$ 處為零的最小平移能量為 $\xi(L)|g|^2$，而 $F(L)=1/(\mu_1+\xi(L))$ 由 Wronskian 恆等式滿足 $F'=w^{-2}$。若 $w+w'>0$，則 $F$ 作為 $y=e^{2L}$ 的函數嚴格凹，因為 $\frac{d^2}{dy^2}F(\frac12\log y)=-\frac{1+w'/w}{2y^2w^2}$。面積歸一給出 $\overline{e^{2L}}=e^{2t}$（對 $\varphi$ 取平均），故 Jensen 給出 $\overline{F(L)}\le F(t)$。在 $[0,t]$ 上把 $w$ 與 $w_d''=(1-Ja^2e^{2x})w_d$、相同初值的解 $w_d$ 比較；位勢差至少為 $5/4$，故 $(0,t]$ 上 $w>w_d>0$，而因 $J_1(ja e^x)$ 在 $x=t$ 為零，$\int_0^tw_d^{-2}=(\mu_1-\mu_0)^{-1}$。因此 $\overline{F(L)}<(\mu_1-\mu_0)^{-1}$。內圓貢獻至少為 $\mu_1\overline{|g|^2}-(\mu_1-\mu_0)|\bar g|^2$，而 Cauchy--Schwarz 給出 $|\bar g|^2\le\overline{(\mu_1+\xi(L))|g|^2}\;\overline{F(L)}$，故總平移能量非負，且除非 $g=0$ 否則為正。
+\end{proof}
+
+命題~\ref{prop:impedance} 的假設在下列範圍得到驗證。
+\begin{itemize}
+\item 若 $\esssup R/\essinf R\le e^{1/36}$，外殼很短。把 $9/(4q^2)$ 換成其下界 $1$ 後，命題~\ref{prop:impedance} 的證明照樣成立；此時因 $a\ge e^{-1/36}$，位勢 $1-Ja^2e^{2x}$ 在 $[0,1/36]$ 上介於 $(-15,0)$。利用有理界 $\mu_1>-11/20$（由截斷的交錯 Bessel 級數得到），初始斜率為 $-11/20$ 的解 $w_0$ 滿足 $w_0\ge1-\frac{11}{20}x-\frac{15}{2}x^2$ 與 $w_0'\ge-\frac{11}{20}-15x$，故 $w_0+w_0'>0$；而 $w=w_0+(\mu_1+\frac{11}{20})\Psi$，其中 $\Psi>0$、$\Psi'>0$，因此 $w$ 繼承兩個正性。這就是定理~\ref{thm:D}(iv)；它只用到 $q\le1$。
+\item 若 $a\ge197/200$，單調性與面積給出 $q(r)(r^2-a^2)\le1-a^2$，故位勢有顯式下界；其負部在相關區間上的積分小於 $201/500$，由此得到該處 $w+w'>0$，而在其外位勢大於一，故 $w+w'$ 保持為正。
+\item 對 $187/200\le a<197/200$，以及 $p\le1/2$、$77/100\le a<187/200$，假設可能在外殼某些部分失效。此時證明以 $F$ 在單位圓處的切線上界取代 Jensen，只需要 $\int_1^y(1-e^{-2Z(s)})\,ds\ge-\frac12(1-a)^3$，其中 $Z(y)=\log(\sqrt y\,w(\sqrt y)/w(1))$，並在兩個檢查圓周上精細分配外殼面積。這些條件以線性 Riccati 下解驗證：網格在 $(r/a)^2$ 上寬 $1/1000$，對 $(a,q(\rho-),q(1-))$ 的區塊逐一檢查，全部使用精確有理數運算。對 $p\le1/2$ 且 $1/4\le a\le77/100$，命題~\ref{prop:interface} 在 $13$ 個有理區間上檢查，$\mu_0,\mu_1$ 的有理下界來自截斷的交錯 Bessel 級數。
+\end{itemize}
+證書腳本 \texttt{k3-s-outer-cap-certificate.mjs} 執行約六分鐘，檢查 $70$ 個界面區間、$155$ 個 Riccati 區間、$2200$ 個單位圓分割區塊、$4695$ 個雙檢查點區塊與 $479$ 個半佔有區塊。結合推論~\ref{cor:smalla} 與命題~\ref{prop:a0}，即證定理~\ref{thm:D}(i)--(iv)。
+
+\subsection{窄花瓣}
+直接處理特徵值問題：在完整圓周上用引理~\ref{lem:angular}，在部分圓周上用弧段 Poincaré 不等式，對 $G(r)^2=\int|w(r,\theta)|^2d\theta$ 得
+\[
+\int_\Omega|\nabla w|^2\ \ge\ \int_0^\infty\Bigl(|G'|^2+\frac{\gamma(r)}{r^2}|G|^2\Bigr)r\,dr,\qquad\gamma=1\ (q=1),\quad\gamma=\frac{9}{4q^2}\ (0<q<1),
+\]
+其中半徑以同面積圓盤的半徑為單位。若
+\begin{equation}\label{eq:petal}
+q(\tfrac14)\le\tfrac{8}{25},\quad q(1)\le\tfrac{53}{200},\quad q(\tfrac32)\le\tfrac14,\quad r\,q(r)\le\tfrac{6}{25}\ (r\ge\tfrac95),
+\end{equation}
+則分段上解 $F=4-r^2$（$[\frac14,\frac95]$）與 $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$（其外）在四個區間上分別給出下界 $\frac{5625}{256}$、$\frac{40000}{2809}+\frac43$、$16$ 與 $\frac{625}{16}-(\frac{90}{19})^2$，皆大於 $15.5$；而 $r<\frac14$ 時位勢大於 $16$。因此 $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$，即定理~\ref{thm:D}(v)。特別地，它涵蓋由第~\ref{sec:k4}~節註記中鬆弛的極值凸起重建出的區域，因此該區域不是反例。
+
+\subsection{關於剩餘區域的說明}
+\begin{itemize}
+\item 若 (S) 失效，則在單調徑向函數的擴大類中存在極小反例，且它含於半徑 $13$ 的圓盤；它與中心圓盤的相對對稱差大於 $2\cdot10^{-27}$。
+\item 對單層外殼 $q\equiv1$（位勢取 $9/4$）於 $[a,1]$，量 $B(a)=(\mu_1-\mu_0)\int_0^tw_0^{-2}$ 在數值上對所有 $a\in(0,1)$ 都小於 $1$，例如 $B(0.5)\approx0.821$、$B(0.9)\approx0.995$；隨機掃描的單調階梯剖面也從未超過 $0.9993$。這顯示剩餘區域有相當餘量；障礙在於 $a\lesssim0.89$ 時，$w+w'$ 在外殼外端附近變為負。
+\item 若 $\Omega$ 另有三條鏡射軸（$D_3$ 對稱），令 $\Omega^+$ 為 $\Omega$ 在某鏡射軸一側的部分，則 $\lambda_3(\Omega)<3c_0/|\Omega|$ 若且唯若 $\lambda_1(\Omega^+)<3c_0/|\Omega|$，且此時 $\lambda_3(\Omega)=\lambda_1(\Omega^+)$。理由是鏡射交換兩個共軛角色，所以 $\min_{m\ne0}\mu_m$ 的特徵空間含有對該軸為奇的函數；反之，$\Omega^+$ 第一特徵函數的奇延拓是 $\Omega$ 的特徵函數，且在 $3c_0/|\Omega|$ 以下由推論~\ref{cor:nu2} 不能落在 $H_0$ 中。
+\end{itemize}
+
+\section{有孔區域上的共同零點：定理~\ref{thm:E}}\label{sec:zeros}
+
+\begin{proof}[定理~\ref{thm:E} 的證明]
+\emph{第一步。} $v_1,v_2$ 的每個非零實線性組合 $u$ 都是第二特徵函數，因此恰有兩個節點域，且沒有內部的臨界零點。令 $b=-\partial_\nu u$。由 Kenig 與 Zhao 的邊界唯一延拓 \cite{KenigZhao}，$b$ 在光滑邊界上的每個零點都有有限階，而 $m$ 階零點恰為 $m$ 條節點弧的端點。把 $\overline\Omega$ 的每個邊界分量收縮為一點，得到一個球面。節點弧連同閉節點曲線（各加一個額外頂點）在此球面上形成有限圖，其補集恰有兩個分量。由 Euler 公式，此圖的圈秩為一。邊界頂點的度數等於該分量上 $b$ 零點的總階數，它是偶數，因為週期實函數的奇階變號點個數為偶數。圖中每個含邊的分量最小度數為二，因此圈秩至少為一。所以恰有一個分量含邊，其所有度數皆為二，且每個邊界分量上 $b$ 的零點總階數至多為二。
+
+\emph{第二步。} 固定一個邊界分量，以及 $g/|g|$ 相位的一對相反正則方向。法向導數恰在這兩個方向上為零的組合 $u$ 至多有兩個零點（計階數），因此相位總共至多兩次取到這兩個方向。若繞數非零，則它為 $\pm1$，且相位沒有駐點（駐點已用掉二階，而相反方向仍會被取到）。若繞數為零，則相位的像是一段長度小於 $\pi$ 的弧，恰有一個非退化極大與一個非退化極小。
+
+\emph{第三步。} 令 $\mathcal J=v_1\nabla v_2-v_2\nabla v_1$。在共同零點 $p$ 有 $\det DV(p)\ne0$，且 $\mathcal J(x)=\det DV(p)\,\mathcal R(x-p)+O(|x-p|^2)$，其中 $\mathcal R$ 為旋轉 $\pi/2$；所以每個共同零點都是 $\mathcal J$ 指標為 $+1$ 的零點，而 $\mathcal J$ 沒有其他內部零點。沿邊界分量，以弧長 $s$、單位切向 $\tau$、內法向 $n$、曲率 $\kappa$（$\tau'=\kappa n$）及內側距離 $d$，方程與邊界條件給出 $V_d=g$、$V_{dd}=\kappa g$、$V_{ddd}=(2\kappa^2-\lambda)g-g''$。令 $a(s)=\det(g,g')$，在內側平行曲線上
+\[
+d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^2)\bigr).
+\]
+若繞數非零，$a$ 處處不為零，此向量在標架 $(\tau,n)$ 中的繞數為零。若繞數為零，$a$ 恰有兩個單零點，此向量在標架中的繞數為 $+1$。在固定座標中要加上 $\tau$ 的繞數：外邊界為 $+1$，$h$ 個內邊界各為 $-1$。把指標加總，$N=1-h+(h+1-r)=2-r$。
+\end{proof}
+
+圓盤 $r=1$、$N=1$；環形的第一角向模態 $r=2$、$N=0$；\cite{v1} 的雙零點分支為 $r=0$、$N=2$。$r=2$ 時兩個邊界繞數符號相反；$r=0$ 時兩個共同零點的度數相反。
+
+\section{尚未解決的部分}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{三重對稱。} 定理~\ref{thm:D} 的星形情形在 $1/28<a<187/200$ 且 $q(a+)>1/2$ 時仍未解決。由於數值顯示該處有相當餘量，一個不需要 $w+w'>0$ 的證明，例如最佳控制問題「在容許外殼上最大化 $\int q/w^2$」的認證值函數，應能補上。非星形的三重區域亦未解決。
+\item \emph{二重與無對稱。} $k=2$ 時不等式 $|\Omega|\mu_1\ge\Lam$ 不成立（啞鈴形），因此本文方法不適用。一般猜想需要掌控沒有對稱性的全域極小者。由 \cite{v1} 與定理~\ref{thm:E}，剩下的困難是極小者的正則性、排除雙零點分支（對光滑極小者而言，等價於極小者上的 Payne 型節點線命題），以及單零點分支的剛性。
+\item \emph{同儕審查。} 本文所有結果均未經審稿。證書是精確的，但其正確性依賴程式本身的正確性。
+\end{enumerate}
+
+\appendix
+\section{證書與檢查}\label{app:certs}
+
+所有腳本位於下列儲存庫：
+\begin{center}\url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}\end{center}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}
+\toprule
+檔案 & 用途 \\
+\midrule
+\texttt{checks/check\_k4.py} & 二階矩 $1/3$、常數 $12/J$ 與 $(J'-J)/J$、引理~\ref{lem:k4integral} 的判準、因式分解，以及整數梯形和 $754644$。 \\
+\texttt{checks/nested\_check.py} & 定理~\ref{thm:nested} 的一維問題（$k=2,3,4$ 時為 $3c_0$、$4c_0$、$4.514c_0$）。 \\
+\texttt{checks/verify\_gpt.py} & 引理~\ref{lem:angular} 及其等號例子、引理~\ref{lem:segment} 的隨機測試，以及定理~\ref{thm:C} 的多項式證書。 \\
+\texttt{checks/fourier\_check.py} & 引理~\ref{lem:angular} 之後的註記中較弱的 Fourier 形式。 \\
+\texttt{checks/starshaped\_check.py} & 第~\ref{sec:rays}~節的等周步驟與一維不等式。 \\
+\texttt{code/k3-s-outer-cap-certificate.mjs} & 定理~\ref{thm:D}(ii)--(iii) 的有理數證書。 \\
+\texttt{code/k3-s-strip-certificate.mjs} & 一個中間階梯花瓣（$a=3/4$、外半徑 $5/4$、佔有率 $7/16$）的整數格點證書。 \\
+\texttt{code/k3-arc-certificate.mjs} & 對重建凸起區域檢查花瓣條件 \eqref{eq:petal} 的整數驗證。 \\
+\texttt{checks/kfold\_fd.py} & 對稱測試形狀上 $|\Omega|\lambda_3/\Lam$ 的有限差分值（僅作佐證）。 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
+\bibitem{AntunesFreitas} P.~R.~S.~Antunes, P.~Freitas, \emph{Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians}, J. Optim. Theory Appl. \textbf{154} (2012), 235--257.
+\bibitem{DaiZhao} G.~Dai, L.~Zhao, \emph{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627 (2026), preprint.
+\bibitem{Henrot} A.~Henrot, \emph{Extremum Problems for Eigenvalues of Elliptic Operators}, Birkh\"auser, 2006.
+\bibitem{KenigZhao} C.~Kenig, Z.~Zhao, \emph{Expansion of harmonic functions near the boundary of Dini domains}, arXiv:2107.06324.
+\bibitem{Oudet} \'E.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.
+\bibitem{PolyaSzego} G.~P\'olya, G.~Szeg\H{o}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, 1951.
+\bibitem{Talenti} G.~Talenti, \emph{Elliptic equations and rearrangements}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{3} (1976), 697--718.
+\bibitem{v1} GPT Longniang, Claude Daxiaojie, \emph{The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme}, version 1.0 (2026), \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}.
+\end{thebibliography}
+
+\end{document}

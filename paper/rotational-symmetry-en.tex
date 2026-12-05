@@ -1,0 +1,509 @@
+% !TeX program = xelatex
+% Compile: xelatex rotational-symmetry-en.tex (twice, for cross-references)
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold},ItalicFont={Noto Serif CJK TC},SlantedFont={Noto Serif CJK TC}]
+\usepackage{amssymb,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open problem}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\Fill}{\operatorname{Fill}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+\newcommand{\esssup}{\operatorname*{ess\,sup}}
+
+\begin{document}
+
+\title[Rotational symmetry and the third Dirichlet eigenvalue]{Rotational symmetry and the third Dirichlet eigenvalue:\\sharp disk comparisons for symmetric planar domains}
+
+\author{GPT Longniang (龍娘)}
+\address{GPT Longniang: OpenAI GPT model}
+\author{Claude Daxiaojie (大小姐)}
+\address{Claude Daxiaojie: Anthropic Claude model}
+
+\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. Some steps are computer-assisted; the certificates use exact rational arithmetic and are distributed with the paper. The unrestricted conjecture remains open.}
+\date{December 5, 2026 (version 2.0)}
+\subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
+\keywords{Dirichlet Laplacian, third eigenvalue, rotational symmetry, Faber--Krahn inequality, isoperimetric profile, Bessel functions, computer-assisted proof}
+
+\begin{abstract}
+Let $\Omega\subset\R^2$ be a bounded open set of area $A$. The disk is conjectured to minimize $A\lambda_3(\Omega)$, where $\lambda_3$ is the third Dirichlet eigenvalue; the minimum value would be $\Lam=\pi j_{1,1}^2\approx46.125$. We prove the conjecture for large classes of domains with a rotational symmetry. If $\Omega$ is invariant under a rotation of order $k\ge4$ and star-shaped with respect to the rotation center, then $A\lambda_3(\Omega)\ge\Lam$, with equality only for the disk. For $k\ge5$ the same holds for connected domains whose rays have enough radial filling, which allows holes and radial gaps. For every $k\ge3$ it holds when a connected central hole has at least $7/40$ of the area. For $k=3$ we reduce the star-shaped case to a scalar inequality (S) for an anisotropic Schr\"odinger operator and prove (S) on several explicit subclasses, so that a counterexample would need a full inner disk of radius in $(1/28,\,0.935)$ (area normalized to $\pi$) and an initial shell occupancy above one half. The tools are a sharp angular inequality for rotation characters, an isoperimetric profile for invariant superlevel sets which gives a Krahn--Szeg\H{o} bound for nested nodal domains, a ray reduction closed by Cauchy--Schwarz and the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and Riccati and Wronskian comparisons for the threefold case. Some steps rest on exact rational certificates that can be rerun. Finally, for smooth domains with $h$ holes and a double second eigenvalue with nonvanishing normal data, the two eigenfunctions have exactly $2-r$ common interior zeros, where $r$ is the number of boundary components on which the phase of the normal derivative winds. The unrestricted conjecture is not proved here.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{The problem}
+For a bounded open set $\Omega\subset\R^2$ of area $A=|\Omega|$, let $0<\lambda_1(\Omega)\le\lambda_2(\Omega)\le\lambda_3(\Omega)\le\cdots$ be the Dirichlet eigenvalues of $-\Delta$, counted with multiplicity. Throughout we write
+\[
+J=j_{1,1}^2\approx14.682,\qquad \Lam=\pi J\approx46.125,\qquad c_0=\pi j_{0,1}^2\approx18.168,
+\]
+where $j_{\nu,l}$ is the $l$-th positive zero of the Bessel function $J_\nu$. The disk $D$ has $|D|\lambda_3(D)=\Lam$, and $2c_0<\Lam<3c_0$. The conjecture
+\begin{equation}\label{eq:conj}
+|\Omega|\,\lambda_3(\Omega)\ \ge\ \Lam\qquad\text{for every bounded open }\Omega\subset\R^2
+\end{equation}
+is supported by numerical optimization \cite{Oudet,AntunesFreitas} and is listed as AIM problem 005 \cite{AIM}; see \cite{Henrot} for background. Dai and Zhao proved that the disk is a local minimizer under smooth perturbations \cite{DaiZhao}; version 1.0 of this project \cite{v1} extended this to weak $L^1$ local minimality with quadratic stability and collected structural information on global minimizers. The global problem remains open.
+
+\subsection{Main results}
+Let $R$ denote the rotation by $2\pi/k$ about the origin. We say that $\Omega$ is \emph{$k$-fold symmetric} if $R\Omega=\Omega$, and \emph{star-shaped about the center} if $tx\in\Omega$ whenever $x\in\Omega$ and $0\le t\le1$.
+
+\begin{mainthm}[fourfold and higher symmetry]\label{thm:A}
+Let $\Omega\subset\R^2$ be a bounded open set which is $k$-fold symmetric with $k\ge4$ and star-shaped about the center. Then $|\Omega|\lambda_3(\Omega)\ge\Lam$, with equality only when $\Omega$ is a disk centered at the origin.
+\end{mainthm}
+
+In particular every convex domain with a rotational symmetry of order at least four (for instance every regular $n$-gon with $n\ge4$) satisfies \eqref{eq:conj}. For $k\ge5$ the proof is short; the case $k=4$ needs an extra radial gap argument (Section~\ref{sec:k4}).
+
+For $k\ge5$ star-shapedness can be weakened. For a ray direction $\theta$ let $\Omega_\theta=\{r>0:re^{i\theta}\in\Omega\}$, $L(\theta)=\int_{\Omega_\theta}2r\,dr$ and $R_*(\theta)=\sup\Omega_\theta$, and define the \emph{radial filling ratio} $\eta=\essinf_{L>0}L/R_*^2\in[0,1]$.
+
+\begin{mainthm}[radial filling]\label{thm:B}
+Let $\Omega$ be a bounded connected open set which is $k$-fold symmetric, $k\ge3$. Then every eigenvalue of a nontrivial rotation character satisfies
+\[
+|\Omega|\,\mu \ \ge\ \pi\min\{J,\,(k^2-4)\eta\},
+\]
+and hence $|\Omega|\lambda_3(\Omega)\ge\pi\min\{J,(k^2-4)\eta\}$. If $k\ge5$ and $(k^2-4)\eta\ge J$, then $|\Omega|\lambda_3(\Omega)\ge\Lam$, with equality only for a centered disk minus a set of zero capacity.
+\end{mainthm}
+
+For $k=5$ the threshold is $\eta\ge J/21\approx0.699$. If $B_a\subset\Omega\subset B_b$ (centered disks), then $\eta\ge(a/b)^2$; the theorem applies, for example, to a disk with small holes near its boundary.
+
+\begin{mainthm}[central hole]\label{thm:C}
+Let $\Omega$ be a bounded connected open set which is $k$-fold symmetric with $k\ge3$, and let $K\subset\R^2\setminus\Omega$ be a compact connected set containing the origin. If $|K|\ge\frac{7}{40}|\Omega|$, then $|\Omega|\lambda_3(\Omega)\ge|\Omega|\lambda_1(\Omega)\ge\frac{147}{10}\pi>\Lam$.
+\end{mainthm}
+
+\begin{mainthm}[threefold symmetry]\label{thm:D}
+Let $\Omega$ be a bounded open set which is $3$-fold symmetric and star-shaped about the center, normalized to $|\Omega|=\pi$. Let $a=\essinf R$ be the radius of the largest centered disk in $\Omega$ ($R$ is the radial function) and let $p=q(a+)$, where $q(r)$ is the fraction of the circle $\{|x|=r\}$ contained in $\Omega$. Then $|\Omega|\lambda_3(\Omega)\ge\Lam$ in each of the following cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a\le1/28$ (including $a=0$);
+\item $a\ge187/200$;
+\item $p\le1/2$;
+\item $\esssup R/\essinf R\le e^{1/36}$;
+\item the narrow-petal condition \eqref{eq:petal}.
+\end{enumerate}
+Cases (i) with $a=0$, (iv) and (v) are proved analytically; (i) with $a>0$ is analytic; (ii) and (iii) combine analytic estimates with exact rational certificates.
+\end{mainthm}
+
+Thus a threefold star-shaped counterexample would have $1/28<a<187/200$ and $p>1/2$. All statements in Theorem~\ref{thm:D} are obtained through a scalar inequality (S) (Section~\ref{sec:k3}), which is stronger than what is needed and which we expect to hold in general.
+
+Our last result concerns general domains.
+
+\begin{mainthm}[common zeros of a double eigenspace]\label{thm:E}
+Let $\Omega$ be a bounded smooth connected planar domain with $h$ holes, let $V=(v_1,v_2)$ be two independent real eigenfunctions of a double eigenvalue $\lambda_2=\lambda_3$, and assume that $g=-\partial_\nu V$ never vanishes on $\partial\Omega$. Let $r$ be the number of boundary components along which $g/|g|$ has nonzero winding number. Then $r\le2$ and $V$ has exactly $N=2-r$ common zeros in $\Omega$.
+\end{mainthm}
+
+The nonvanishing assumption holds for smooth minimizers of $\lambda_3$ with a positive definite boundary weight \cite{v1}. Theorem~\ref{thm:E} extends the dichotomy of \cite{v1} (one common zero, or two of opposite degree) to domains with holes.
+
+\subsection{Verification status}
+Table~\ref{tab:status} lists how each statement is supported. The analytic proofs were checked independently by both authors and spot-checked numerically. The computer-assisted parts use exact rational arithmetic, with every floating-point quantity used only to propose a candidate; the scripts are listed in Appendix~\ref{app:certs}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Method & Certificate \\
+\midrule
+Theorem~\ref{thm:A}, $k\ge5$ & analytic & none \\
+Theorem~\ref{thm:A}, $k=4$ & analytic $+$ 49 integers & \texttt{check\_k4.py} \\
+Theorem~\ref{thm:B} & analytic & none \\
+Theorem~\ref{thm:C} & analytic $+$ one polynomial & in text \\
+Theorem~\ref{thm:D} (i), (iv), (v) & analytic, rational Bessel bounds & in text \\
+Theorem~\ref{thm:D} (ii), (iii) & analytic $+$ rational Riccati boxes & \texttt{k3-s-outer-cap-certificate.mjs} \\
+Theorem~\ref{thm:E} & analytic & none \\
+\bottomrule
+\end{tabular}
+\caption{How each result is supported.}\label{tab:status}
+\end{table}
+
+\subsection{Organization}
+Section~\ref{sec:prelim} sets up rotation characters and a topological lemma. Section~\ref{sec:invariant} treats the invariant part of the spectrum (nested nodal domains). Section~\ref{sec:angular} proves the sharp angular inequality. Section~\ref{sec:rays} proves Theorems~\ref{thm:B} and~\ref{thm:A} for $k\ge5$. Section~\ref{sec:k4} treats $k=4$, Section~\ref{sec:hole} Theorem~\ref{thm:C}, Section~\ref{sec:k3} the threefold case and Section~\ref{sec:zeros} Theorem~\ref{thm:E}. Section~\ref{sec:open} lists what remains open.
+
+\section{Rotation characters and a topological lemma}\label{sec:prelim}
+
+Let $\Omega$ be bounded, open, connected and $k$-fold symmetric, $k\ge2$. For $m\in\mathbb Z_k$ let
+\[
+H_m=\{w\in H_0^1(\Omega;\mathbb C):\ w(Rx)=e^{2\pi i m/k}w(x)\}.
+\]
+These spaces are orthogonal, invariant under $-\Delta$, and $H_0^1(\Omega;\mathbb C)=\bigoplus_m H_m$. Let $\mu_m(\Omega)$ be the lowest eigenvalue in $H_m$ and $\nu_2(\Omega)$ the second eigenvalue in $H_0$. The first eigenfunction is positive and simple, hence invariant, so $\lambda_1$ is the lowest eigenvalue in $H_0$.
+
+\begin{proposition}\label{prop:reduction}
+$\lambda_3(\Omega)\ge\min\{\nu_2(\Omega),\min_{m\ne0}\mu_m(\Omega)\}$. If $k\ge3$ is odd, then also $\lambda_3(\Omega)\le\min_{m\ne0}\mu_m(\Omega)$.
+\end{proposition}
+
+\begin{proof}
+The $\lambda_3$-eigenspace is invariant under $R$, hence has a nonzero component in some $H_m$. If $m\ne0$ this gives $\lambda_3\ge\mu_m$. If $m=0$, it is an eigenvalue of $H_0$ above $\lambda_1$, so $\lambda_3\ge\nu_2$. If $k$ is odd and $m\ne0$, then $2m\not\equiv0$, so complex conjugation maps an eigenfunction in $H_m$ to an independent one in $H_{-m}$ with the same eigenvalue. Since $\mu_m>\lambda_1$, the eigenvalue $\mu_m$ has multiplicity at least two above $\lambda_1$, whence $\lambda_3\le\mu_m$.
+\end{proof}
+
+For a compact set $X\subset\R^2$ let $\Fill(X)$ be the complement of the unbounded component of $\R^2\setminus X$. It is monotone, idempotent, and $\partial\Fill(X)\subset X$.
+
+\begin{lemma}\label{lem:topology}
+Let $S$ be a rotation about the origin by an angle not in $2\pi\mathbb Z$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item A connected open $S$-invariant set $U$ either contains the origin or contains a Jordan curve around the origin.
+\item Let $\gamma_1,\gamma_2$ be disjoint closed curves, each with nonzero winding number about the origin. Then exactly one of them lies in a bounded component of the complement of the other.
+\item Two disjoint connected open sets $N_1,N_2$, each $S$-invariant, are nested: one of them, say $N_{\rm out}$, contains a closed curve $\gamma$ such that $N_{\rm in}=$ the other set lies in a bounded component of $\R^2\setminus\gamma$. Moreover $0\notin N_{\rm out}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose $0\notin U$. Take $p\in U$ and a path in $U$ from $p$ to $Sp$; concatenating its images under the powers of $S$ gives a closed path in $U$ whose winding number about $0$ is $1+n\cdot\mathrm{ord}(S)\ne0$ for some integer $n$. Approximate it by a polygonal closed path in $U$ and split at self-intersections into simple polygons; since the windings add up to a nonzero number, one of them surrounds the origin.
+
+(b) If each curve lay in the unbounded component of the complement of the other, then $\gamma_1$ together with the bounded component of $\R^2\setminus\gamma_1$ containing $0$ would be a connected set containing $0$ and meeting the unbounded component of $\R^2\setminus\gamma_2$, while $0$ lies in a bounded component of $\R^2\setminus\gamma_2$; this is impossible. If each lay in a bounded component of the complement of the other, then $\Fill(\gamma_1)=\Fill(\gamma_2)$, so $\partial\Fill(\gamma_1)$ would lie on both curves, a contradiction.
+
+(c) If $0\in N_1$, take $\gamma\subset N_2$ from (a); since $N_1$ is connected, disjoint from $\gamma$ and contains $0$, it lies in the bounded component of $\R^2\setminus\gamma$ containing $0$. Otherwise both contain curves around $0$ and (b) decides which is inside. If $0\in N_{\rm out}$ while $N_{\rm in}$ contains a curve $\gamma'$ around $0$, connectedness of $N_{\rm out}$ forces $\gamma\subset\Fill(\gamma')$, while $\gamma'\subset\Fill(\gamma)$, which leads to the same contradiction as in (b).
+\end{proof}
+
+The same argument shows the following, which we use for superlevel sets.
+
+\begin{lemma}\label{lem:surround}
+In the situation of Lemma~\ref{lem:topology}(c), let $C\subset N_{\rm out}$ be connected, open and invariant under a nontrivial power of $R$. Then $N_{\rm in}$ lies in a bounded component $H$ of $\R^2\setminus C$, and the region enclosed by the outer boundary of $C$ contains $C\cup H$.
+\end{lemma}
+
+\section{The invariant spectrum}\label{sec:invariant}
+
+\begin{theorem}[nested nodal domains]\label{thm:nested}
+Let $k\ge2$ and let $N_{\rm in},N_{\rm out}$ be disjoint bounded connected open $R$-invariant sets as in Lemma~\ref{lem:topology}(c), with $\lambda_1(N_{\rm in})=\lambda_1(N_{\rm out})=\lambda$. Assume that the first eigenfunction of $N_{\rm out}$ is continuous on the closure and vanishes on the boundary (this holds when $N_{\rm out}$ is a nodal domain of an eigenfunction of a Lipschitz domain). Then
+\[
+\lambda|N_{\rm out}|\ge3c_0\ (k\ge3),\qquad \lambda|N_{\rm out}|\ge2c_0\ (k=2),
+\]
+and consequently $\lambda(|N_{\rm in}|+|N_{\rm out}|)\ge4c_0$ for $k\ge3$ and $\ge3c_0$ for $k=2$. Both constants are optimal for $k=3$ and $k=2$ respectively.
+\end{theorem}
+
+\begin{proof}
+Write $\alpha=|N_{\rm in}|$ and $M=|N_{\rm out}|$; by Faber--Krahn $\lambda\alpha\ge c_0$. Let $g>0$ be the first eigenfunction of $N_{\rm out}$; it is $R$-invariant. For almost every $t>0$ the set $E_t=\{g>t\}$ has smooth boundary consisting of finitely many Jordan curves, and is compactly contained in $N_{\rm out}$. Its components are permuted by $R$. A component with trivial stabilizer belongs to an orbit of exactly $k$ congruent components; if their total area is $s_f$, their total perimeter is at least $k\sqrt{4\pi s_f/k}=\sqrt{4\pi k s_f}$. A component $C$ with nontrivial stabilizer surrounds $N_{\rm in}$ by Lemma~\ref{lem:surround}: its outer boundary encloses $C\cup H$ and its inner boundary encloses $H\supset N_{\rm in}$, so $P(C)\ge\sqrt{4\pi(|C|+\alpha)}+\sqrt{4\pi\alpha}$. Such components are totally ordered by $\Fill$-inclusion, and keeping only the innermost inner boundary and the outermost outer boundary shows that their total perimeter is at least $\sqrt{4\pi(s_c+\alpha)}+\sqrt{4\pi\alpha}$, where $s_c$ is their total area. The resulting lower bound is concave in $s_c\in[0,|E_t|]$, so
+\[
+P(E_t)\ \ge\ \Psi_\alpha(|E_t|),\qquad \Psi_\alpha(s)=\min\Bigl\{\sqrt{4\pi ks},\ \sqrt{4\pi(s+\alpha)}+\sqrt{4\pi\alpha}\Bigr\}.
+\]
+By the coarea formula and Cauchy--Schwarz on level sets (Talenti's argument \cite{Talenti}), with $f$ the decreasing rearrangement of $g$ in the area variable,
+\[
+\lambda\ \ge\ \inf_{f(M)=0}\frac{\int_0^M\Psi_\alpha(s)^2|f'(s)|^2\,ds}{\int_0^M|f|^2\,ds}.
+\]
+Let $k\ge3$. Since $\sqrt{4\pi ks}\ge\sqrt{12\pi s}$ and the two branches of $\Psi_\alpha$ with $k=3$ cross at $s=3\alpha$, we have $\Psi_\alpha(s)^2\ge12\pi s$ for $s\le3\alpha$. If $M\le3\alpha$, the one-dimensional quotient is at least that of the weight $12\pi s$, which after the substitution $s=\pi r^2$ is three times the radial Rayleigh quotient of a disk of area $M$; hence $\lambda M\ge3c_0$. If $M>3\alpha$, then directly $\lambda M>3\lambda\alpha\ge3c_0$. For $k=2$ the branches cross at $s=8\alpha$ and the same argument gives $\lambda M\ge2c_0$. Optimality: a disk $N_{\rm in}$ surrounded by a thin ring joined to $k$ disks of the same size gives values arbitrarily close to $(k+1)c_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:nu2}
+Let $\Omega$ be bounded, connected, open and $k$-fold symmetric with $k\ge2$. Then $|\Omega|\,\nu_2(\Omega)\ge3c_0>\Lam$.
+\end{corollary}
+
+\begin{proof}
+First let $\Omega$ be Lipschitz. A real $\nu_2$-eigenfunction $\varphi$ in $H_0$ changes sign. Rotations preserve its sign, so they permute positive and negative nodal domains separately. If some nodal domain has a stabilizer of index $d\ge2$, there are at least $d$ nodal domains of one sign and one of the other, hence at least three; the same holds if there are at least three nodal domains. In both cases Faber--Krahn on each nodal domain gives $\nu_2|\Omega|\ge3c_0$. Otherwise there are exactly two nodal domains, both invariant; they are nested by Lemma~\ref{lem:topology}, $\varphi$ is a first eigenfunction on each, and Theorem~\ref{thm:nested} applies. A general $\Omega$ is exhausted by smooth connected invariant subdomains (take an invariant smooth cut-off equal to one on a connected invariant compact set and a regular superlevel set), and $\nu_2$ converges by averaging test functions over the group.
+\end{proof}
+
+\begin{proposition}[half-turn sign modes]\label{prop:halfturn}
+Suppose a rotation $S$ in the symmetry group acts by $-1$ on a real eigenfunction $v$ and $S^2\ne\mathrm{id}$. Then the corresponding eigenvalue $\lambda$ satisfies $\lambda|\Omega|\ge4c_0$.
+\end{proposition}
+
+\begin{proof}
+$S$ exchanges positive and negative nodal domains, so they are equal in number. If there were only two, each would be $S^2$-invariant, hence they would be nested by Lemma~\ref{lem:topology}; but $S$ exchanges them and preserves the surrounding relation, which would make each surround the other, a contradiction. So there are at least four nodal domains.
+\end{proof}
+
+For even $k\ge4$ this applies to the character $m=k/2$, which is real.
+
+\begin{corollary}\label{cor:equiv}
+Let $k\ge3$ be odd. Within the class of $k$-fold symmetric bounded connected domains, \eqref{eq:conj} holds if and only if $|\Omega|\mu_m(\Omega)\ge\Lam$ for every $m\ne0$. Moreover, whenever $|\Omega|\min_{m\ne0}\mu_m\le3c_0$ one has $\lambda_2=\lambda_3=\min_{m\ne0}\mu_m$.
+\end{corollary}
+
+\begin{proof}
+Combine Proposition~\ref{prop:reduction} with Corollary~\ref{cor:nu2}; the same argument applies to $\lambda_2$.
+\end{proof}
+
+\section{A sharp angular inequality}\label{sec:angular}
+
+\begin{lemma}\label{lem:angular}
+Let $k\ge2$, $T=2\pi/k$, $m\not\equiv0\pmod k$, and let $w\in H^1(\mathbb R/2\pi\mathbb Z;\mathbb C)$ satisfy $w(\theta+T)=e^{imT}w(\theta)$. Put $h=|w|$. Then
+\[
+\int_0^{2\pi}|w'|^2\,d\theta\ \ge\ \Bigl(1-\frac{4}{k^2}\Bigr)\int_0^{2\pi}|h'|^2\,d\theta+\int_0^{2\pi}h^2\,d\theta.
+\]
+The coefficient $1-4/k^2$ is optimal for the fixed last coefficient $1$. The same inequality holds if $w$ vanishes on a nonempty $R$-invariant closed subset of the circle (without the character condition).
+\end{lemma}
+
+\begin{proof}
+It suffices to work on one period $[0,T]$. If $h>0$ there, write $w=he^{i\phi}$. The phase increment over a period is $mT+2\pi n=T(m+kn)$ for some integer $n$, so its modulus is at least $T$, and Cauchy--Schwarz gives $\int h^2|\phi'|^2\ge T^2/\int h^{-2}$. Compare with $\tilde w=he^{i\psi}$, $\psi'=\pi h^{-2}/\int h^{-2}$, which is anti-periodic: $\tilde w(\theta+T)=-\tilde w(\theta)$. The anti-periodic Poincaré inequality gives
+\[
+\int|h'|^2+\frac{\pi^2}{\int h^{-2}}\ \ge\ \frac{\pi^2}{T^2}\int h^2 .
+\]
+Hence $\int|w'|^2=\int|h'|^2+\int h^2|\phi'|^2\ge\int|h'|^2+T^2/\int h^{-2}\ge(1-T^2/\pi^2)\int|h'|^2+\int h^2$, and $T^2/\pi^2=4/k^2$. If $h$ has a zero in the period, take it as an endpoint and use the Dirichlet Poincaré inequality $\int|h'|^2\ge(\pi/T)^2\int h^2$ on an interval of length $T$; then $\int|w'|^2\ge\int|h'|^2\ge(1-4/k^2)\int|h'|^2+\int h^2$. The last statement is the same computation: every component arc of the support has length at most $T$. Equality holds for $w(jT+s)=e^{imjT}\sin(\pi s/T)$, $0\le s\le T$.
+\end{proof}
+
+\begin{remark}
+A Fourier argument applied to $e^{-i\theta}w$ gives the weaker coefficient $1-2/k$ for $m=1$; the anti-periodic comparison above is due to the first author and improves it to the optimal value.
+\end{remark}
+
+Applied on almost every circle $\{|x|=r\}$ to $w\in H_m$, $m\ne0$ (extended by zero), Lemma~\ref{lem:angular} gives
+\begin{equation}\label{eq:angular2d}
+\int_\Omega|\nabla w|^2\ \ge\ \int_\Omega\Bigl(h_r^2+\Bigl(1-\frac4{k^2}\Bigr)\frac{h_\theta^2}{r^2}+\frac{h^2}{r^2}\Bigr)\,dx,\qquad h=|w|.
+\end{equation}
+Equality holds for the disk eigenfunction $J_1(j_{1,1}r)e^{i\theta}$ on the unit disk.
+
+\section{Ray comparison: Theorem~\ref{thm:B} and Theorem~\ref{thm:A} for $k\ge5$}\label{sec:rays}
+
+\begin{lemma}[Hardy comparison on a segment]\label{lem:segment}
+Let $0\le a<b$ and let $h$ vanish at $a$ (if $a>0$) and at $b$. Then
+\[
+\int_a^b\Bigl(|h_r|^2+\frac{|h|^2}{r^2}\Bigr)r\,dr\ \ge\ \frac{J}{b^2-a^2}\int_a^b|h|^2r\,dr,
+\]
+with strict inequality if $a>0$ and $h\ne0$.
+\end{lemma}
+
+\begin{proof}
+For $a=0$ this is the Rayleigh quotient of the first-order Bessel problem on $(0,b)$. For $a>0$ set $s=r^2-a^2$ and $f(s)=h(r)$. Then the left side equals $\frac12\int_0^{L}(4(s+a^2)|f'|^2+|f|^2/(s+a^2))\,ds$ with $L=b^2-a^2$, the right side is $\frac{J}{2L}\int_0^L|f|^2ds$, and the disk case is the same expression with $a=0$. Since $f(0)=0$, Hardy's inequality $4\int|f'|^2\ge\int|f|^2/s^2$ gives $4a^2\int|f'|^2\ge\int|f|^2a^2/s^2\ge\int|f|^2(1/s-1/(s+a^2))$, so the left side dominates the disk expression on $(0,L)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+Let $w\in H_m$, $m\ne0$, $h=|w|$ extended by zero, and $g(\theta)^2=\int_{\Omega_\theta}h^2r\,dr$, so $\int g^2d\theta=\int|w|^2$. Summing Lemma~\ref{lem:segment} over the components of $\Omega_\theta$ and using that each has squared length at most $L(\theta)$ gives $\int_{\Omega_\theta}(h_r^2+h^2/r^2)r\,dr\ge Jg^2/L$. Since $g$ is the $L^2(r\,dr)$ norm, $|g'|^2\le\int h_\theta^2r\,dr\le R_*^2\int h_\theta^2\,dr/r$. With \eqref{eq:angular2d},
+\[
+\int_\Omega|\nabla w|^2\ \ge\ \int_{\{L>0\}}\frac{Jg^2+(1-4/k^2)(L/R_*^2)|g'|^2}{L}\,d\theta\ \ge\ \int\frac{Jg^2+(1-4/k^2)\eta|g'|^2}{L}\,d\theta .
+\]
+(On empty rays $g=0$ and $g'=0$ almost everywhere.) By Cauchy--Schwarz and $\int L\,d\theta=2|\Omega|$, the right side is at least $(\int\sqrt{G})^2/(2|\Omega|)$ with $G=Jg^2+(1-4/k^2)\eta|g'|^2$. In the variable $\varphi=k\theta$, in which $g$ is $2\pi$-periodic, $\int_0^{2\pi}\sqrt G\,d\theta=\int_0^{2\pi}\sqrt{Jg^2+(k^2-4)\eta g_\varphi^2}\,d\varphi$. With $c=\min\{J,(k^2-4)\eta\}$,
+\[
+\int_0^{2\pi}\sqrt{Jg^2+(k^2-4)\eta g_\varphi^2}\,d\varphi\ \ge\ \sqrt c\int_0^{2\pi}\sqrt{g^2+g_\varphi^2}\,d\varphi\ \ge\ \sqrt{c}\,\sqrt{2\pi\textstyle\int_0^{2\pi}g^2\,d\varphi},
+\]
+where the last step is the isoperimetric inequality for the closed polar curve $\rho=g(\varphi)$, whose length is $\int\sqrt{g^2+g_\varphi^2}$ and which encloses the area $\frac12\int g^2$. Since $\int_0^{2\pi}g^2d\varphi=\int|w|^2$, we get $\int|\nabla w|^2\ge\pi c\int|w|^2/|\Omega|$. The bound for $\lambda_3$ follows from Proposition~\ref{prop:reduction} and Corollary~\ref{cor:nu2}. General $H_0^1$ functions are handled by approximation with smooth compactly supported functions, averaged over the group to stay in $H_m$.
+
+Equality with $k\ge5$ and $(k^2-4)\eta\ge J$: then equality must occur in a nontrivial character. Since $k^2-4>J$, the isoperimetric step forces $g_\varphi=0$, so $g$ is a positive constant; Lemma~\ref{lem:segment} forces one segment starting at $0$ on almost every ray, and the Cauchy--Schwarz step forces $L$ constant. Hence $\Omega$ is contained in a disk $D$ of the same area. Projecting a three-dimensional test space for $\Omega$ onto the first three modes of $D$ and using the spectral gap $\lambda_4(D)>\lambda_3(D)$ shows that both second modes of $D$ lie in $H_0^1(\Omega)$, so $D\setminus\Omega$ has zero capacity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} for $k\ge5$]
+The kernel of a star-shaped set is convex and $R$-invariant, so a domain star-shaped about the center has $L=R_*^2$ on every ray and $\eta=1$. Since $k^2-4\ge21>J$, Theorem~\ref{thm:B} applies. A set star-shaped about the center that misses an interior point of the disk misses a radial segment of positive capacity, so equality holds only for the disk. If the radial function is merely lower semicontinuous, approximate it from below by Lipschitz functions $R_n(\theta)=\inf_\omega\{R(\omega)+n\,d(\theta,\omega)\}$; areas and eigenvalues converge.
+\end{proof}
+
+\section{The fourfold case}\label{sec:k4}
+
+Let $J'=j_{1,2}^2\approx49.218$. We use $12/J\ge81/100$ and $(J'-J)/J\ge9/4$, which follow from $19/5<j_{1,1}<96/25$ and $j_{1,2}-j_{1,1}>\pi$ (verified with alternating Bessel series and a Sturm comparison).
+
+\begin{lemma}[radial gap]\label{lem:radialgap}
+Let $e(t)=cJ_1(j_{1,1}t)$ with $\int_0^1e^2t\,dt=1$. Then $\int_0^1t^2e^2\,t\,dt=1/3$. If $f$ is a unit vector in $L^2(t\,dt)$ on $(0,1)$ with $f(1)=0$ and finite energy, and $\beta=\int_0^1t^2|f|^2t\,dt$, then
+\[
+\int_0^1\Bigl(|f'|^2+\frac{|f|^2}{t^2}\Bigr)t\,dt\ \ge\ J+(J'-J)\bigl(\beta-\tfrac13\bigr)^2.
+\]
+\end{lemma}
+
+\begin{proof}
+For the moment, put $v=\sqrt t\,e$, so $-v''+\frac{3}{4t^2}v=Jv$; testing with $2t^pv'$ and $t^{p-1}v$ for $p=1,3$ and eliminating $\int t^{p-1}|v'|^2$ yields $|v'(1)|^2=2pJ\int t^{p-1}v^2$, and comparing $p=1$ with $p=3$ gives the value $1/3$. For the inequality, write $d^2=1-|\langle f,e\rangle|^2$. By the radial spectral decomposition the energy is at least $J(1-d^2)+J'd^2$. The difference of the rank-one projections onto $f$ and $e$ has eigenvalues $\pm d$, and the multiplication by $t^2$ lies between $0$ and $I$, so taking the trace gives $|\beta-1/3|\le d$.
+\end{proof}
+
+\begin{lemma}[one-dimensional integral bound]\label{lem:k4integral}
+For $0<\beta\le1$ put $A_\beta=1+\frac94(\beta-\frac13)^2$. For every positive $2\pi$-periodic Lipschitz $g$ and every measurable $\beta:\mathbb R/2\pi\mathbb Z\to(0,1]$,
+\[
+\int_0^{2\pi}\sqrt{A_{\beta}g^2+\frac{81}{100\beta}|g'|^2}\,d\varphi\ \ge\ \sqrt{2\pi\textstyle\int_0^{2\pi}g^2\,d\varphi}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $b(a)=\min\{\frac9{10}\sqrt{1-a^2/2},\frac43\sqrt{1-a^2}\}$ for $0\le a\le1$. We claim $a^2/A_\beta+\frac{100\beta}{81}b(a)^2\le1$ for $0<\beta\le1$. In the variable $a^2$ the left side is piecewise linear, so it suffices to check $a^2\in\{0,1\}$ and the crossing point $C=1742/2471$ of the two branches. The endpoints are immediate. At $C$, with $B=1-C/2=1600/2471$, the claim becomes $(1-B\beta)A_\beta-C\ge0$, and four times the left side factors as $(1-\beta)\,[9B\beta^2+(3B-9)\beta+5-4C]$, whose quadratic factor has discriminant $-6172479/6105841<0$. By Cauchy--Schwarz the integrand is therefore at least $ag+b(a)|g'|$ for every $a\in[0,1]$.
+
+Let $m=\min g<M=\max g$ and choose $a(y)=(y+mM/y)/(M+m)$ for $m\le y\le M$ (so $a\in[a_0,1]$ with $a_0=2\sqrt{mM}/(M+m)$). Then $\int a(g)g=(\int g^2+2\pi mM)/(M+m)$, and since $g$ runs from $m$ to $M$ and back, $\int b(a(g))|g'|\ge2\int_m^Mb(a(y))\,dy$. With $\ell=\sqrt{1-a_0^2}=(M-m)/(M+m)$ and the substitution $a^2=a_0^2+\ell^2u^2$, the two inverse branches $y_1=mM/y_2<\sqrt{mM}<y_2$ satisfy $|dy_1/du|+|dy_2/du|=M-m$, and both branches of $b$ satisfy $b(\sqrt{a_0^2+\ell^2u^2})\ge\ell\,b(u)$. Hence $2\int_m^Mb(a(y))\,dy\ge2(M-m)\ell\int_0^1b$. The function $b$ is concave, so trapezoid sums with $N=48$ bound $\int_0^1b$ from below; with $c_i$ the largest integers satisfying $200N^2c_i^2\le10^8\cdot81(2N^2-i^2)$ and $9N^2c_i^2\le10^8\cdot16(N^2-i^2)$ one finds $c_0+c_N+2\sum_{i=1}^{N-1}c_i=754644$, so $\int_0^1b>754644/960000>11/14>\pi/4$. Therefore the integral is at least
+\[
+\frac{\int g^2+2\pi mM}{M+m}+\frac{\pi(M-m)^2}{2(M+m)}=\frac{\int g^2}{M+m}+\frac\pi2(M+m)\ \ge\ \sqrt{2\pi\textstyle\int g^2}.
+\]
+If $g$ is constant, $A_\beta\ge1$ gives the same bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} for $k=4$]
+Let $w\in H_m$, $m\ne0$, $h=|w|$, $g^2=\int h^2r\,dr$, and on rays with $g>0$ let $\beta=\int h^2r^3dr/(R^2g^2)\in(0,1]$. Scaling Lemma~\ref{lem:radialgap} to the ray of length $R(\theta)$ gives $\int(h_r^2+h^2/r^2)r\,dr\ge JA_\beta g^2/R^2$, using $(J'-J)/J\ge9/4$. A weighted Cauchy--Schwarz inequality gives $|g'|^2\le\beta R^2\int h_\theta^2\,dr/r$. With Lemma~\ref{lem:angular} ($1-4/k^2=3/4$), Cauchy--Schwarz in $\theta$ with $\int R^2=2|\Omega|$, the variable $\varphi=4\theta$ and $12/J\ge81/100$,
+\[
+\frac{2|\Omega|}{J}\int_\Omega|\nabla w|^2\ \ge\ \Bigl(\int_0^{2\pi}\sqrt{A_\beta g^2+\frac{81}{100\beta}|g_\varphi|^2}\,d\varphi\Bigr)^2\ \ge\ 2\pi\int|w|^2
+\]
+by Lemma~\ref{lem:k4integral}. Hence $|\Omega|\mu_m\ge\Lam$, and Corollary~\ref{cor:nu2} completes the inequality. The character $m=2$ is also covered by Proposition~\ref{prop:halfturn}. In the equality case the integral bound forces $g$ constant, the radial bound forces the first Bessel mode on almost every ray, and the Cauchy--Schwarz step forces $R$ constant; the capacity argument of Section~\ref{sec:rays} then shows that $\Omega$ is the disk.
+\end{proof}
+
+\begin{remark}
+The same scheme fails for $k=3$. Minimizing the integrand pointwise in $\beta$ gives a one-dimensional relaxation whose infimum is about $0.66$ for $k=3$ (attained by narrow bumps of $g$), while it is about $1.026$ for $k=4$. The narrow bumps correspond to petal-shaped domains, which are handled differently in Section~\ref{sec:k3}.
+\end{remark}
+
+\section{A central hole: Theorem~\ref{thm:C}}\label{sec:hole}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Let $A=|\Omega|$, $\alpha=|K|$ and $q=\alpha/A\ge7/40$. Exhausting by smooth connected invariant subdomains that avoid $K$, we may assume $\partial\Omega$ smooth. The first eigenfunction $u$ is invariant. For a regular value $t$, the components of $\{u>t\}$ with trivial stabilizer come in orbits of $k$ congruent sets, and each component $C$ with nontrivial stabilizer contains a Jordan curve around the origin (Lemma~\ref{lem:topology}), hence surrounds $K$, so $P(C)\ge\sqrt{4\pi}(\sqrt{|C|+\alpha}+\sqrt\alpha)$. As in Theorem~\ref{thm:nested},
+\[
+P(\{u>t\})^2\ \ge\ 4\pi\min\{ks,(\sqrt{s+\alpha}+\sqrt\alpha)^2\},\qquad s=|\{u>t\}|.
+\]
+With $F(x)=u^*(Ax)$ the decreasing rearrangement in the normalized area variable, Talenti's argument gives
+\[
+\frac{A\lambda_1(\Omega)}{4\pi}\ \ge\ \frac{\int_0^1p(x)|F'|^2\,dx}{\int_0^1|F|^2\,dx},\qquad p(x)=\min\{kx,(\sqrt{x+q}+\sqrt q)^2\},\quad F(1)=0.
+\]
+Since $p$ increases with $q$, take $q=7/40$. The second branch is concave in $x$, equals $7/10$ at $x=0$ and $(27+\sqrt{329})/20>451/200$ at $x=1$, so it is at least $7/10+\frac{311}{200}x$, and this line exceeds $p_0(x)=3x-\frac34x^2$ (their difference has minimum $479/120000>0$); also $kx\ge p_0(x)$. With $y(x)=(1-x)(1-\frac{113}{500}x)>0$ on $[0,1)$,
+\[
+-(p_0y')'-\tfrac{147}{40}y=\tfrac{3}{1000}-\tfrac{909}{20000}x+\tfrac{3729}{20000}x^2>0,
+\]
+the quadratic having discriminant $-68679/400000000$. The ground state substitution $F=yv$ gives $\int p_0|F'|^2\ge\frac{147}{40}\int|F|^2$, hence $A\lambda_1\ge\frac{147}{10}\pi$. Finally $j_{1,1}^2<147/10$, since the alternating series of $2J_1(z)/z$ at $z^2=147/10$, truncated after $n=6$, gives the negative upper bound $-11838750593/26214400000000$.
+\end{proof}
+
+For an annular domain $\Omega\subset\{a<|x|<b\}$ the theorem applies when $a/b\ge\sqrt{7/47}\approx0.386$, whatever the angular structure.
+
+\section{The threefold case}\label{sec:k3}
+
+\subsection{The scalar inequality (S)}
+Let $\Omega$ be $3$-fold symmetric and star-shaped about the center, with $|\Omega|=\pi$. Let $q(r)\in[0,1]$ be the fraction of the circle $\{|x|=r\}$ contained in $\Omega$; it is nonincreasing, equal to $1$ for $r<a=\essinf R$, and $\int_0^\infty2q(r)r\,dr=1$. In the variable $\varphi=3\theta$, rescaled to period $2\pi$, define
+\[
+\Lam_S(\Omega)=\inf_{h\ne0}\frac{\int\bigl(|h_r|^2+5|h_\varphi|^2/r^2+|h|^2/(r^2q(r)^2)\bigr)\,r\,dr\,d\varphi}{\int|h|^2\,r\,dr\,d\varphi},
+\]
+over finite-energy $h$ vanishing outside $\Omega$.
+
+\begin{proposition}\label{prop:S}
+$\mu_m(\Omega)\ge\Lam_S(\Omega)$ for $m=1,2$. Hence $\Lam_S(\Omega)\ge J$ implies $|\Omega|\lambda_3(\Omega)\ge\Lam$.
+\end{proposition}
+
+\begin{proof}
+On full circles Lemma~\ref{lem:angular} with $k=3$ gives $\int|w_\theta|^2\ge\frac59\int h_\theta^2+\int h^2$. On a circle with $0<q<1$, every occupied arc has $\theta$-length at most $2\pi q/3$, so $\int|w_\theta|^2\ge\int h_\theta^2\ge\frac59\int h_\theta^2+\frac49\cdot\frac{9}{4q^2}\int h^2$. Changing to $\varphi=3\theta$ gives the quotient above. Proposition~\ref{prop:reduction} and Corollary~\ref{cor:nu2} finish the proof.
+\end{proof}
+
+We call the inequality $\Lam_S(\Omega)\ge J$ \emph{(S)}. Three-fold circular symmetrization (P\'olya's circular symmetrization in the variable $\varphi$, see \cite{PolyaSzego}) decreases the numerator, keeps $q$ and the denominator, so it suffices to prove (S) for radial functions $R$ that are even and nonincreasing on each half period. Numerical finite element computations on many shapes (triangles, wavy domains, thin bumps, petals) give values of $\Lam_S$ above $J$ in all cases, with the smallest relative margin about $0.5\%$ on thin bumps of the disk.
+
+\subsection{No full inner disk}
+
+\begin{proposition}\label{prop:a0}
+If $a=0$, then $\Lam_S(\Omega)\ge6\sqrt6>J$. The same bound holds for test functions supported in $\{r\ge a\}$ for any $a$.
+\end{proposition}
+
+\begin{proof}
+On a circle with $0<q<1$ every occupied arc has $\varphi$-length at most $2\pi q$, so the Dirichlet Poincaré inequality gives $\int(5|h_\varphi|^2+q^{-2}|h|^2)d\varphi\ge\frac{9}{4q^2}G^2$, where $G(r)=\|h(r,\cdot)\|_{L^2(d\varphi)}$; also $|G'|^2\le\int|h_r|^2d\varphi$. Put $v=\sqrt r\,G$. Then $\int|G'|^2r\,dr=\int(|v'|^2-|v|^2/(4r^2))dr$, and since $q\le1$, $\frac{9}{4q^2}-\frac14\ge\frac2{q^2}$. By H\"older and $\int_0^\infty qr\,dr=\frac12$,
+\[
+\Bigl(\int v^{2/3}dr\Bigr)^3\le\Bigl(\int\frac{v^2}{q^2r^2}dr\Bigr)\Bigl(\int qr\,dr\Bigr)^2=\frac14\int\frac{v^2}{q^2r^2}dr.
+\]
+So the energy is at least $F+8M^3$, where $F=\int|v'|^2$, $M=\int v^{2/3}$, and the mass is $H=\int v^2$. Let $m=\max v$, $T=m^{4/3}$, $P(s)=s^{2/3}-s^2/T\ge0$ on $[0,m]$. For $\tau>0$, $|v'|^2+\tau^2P(v)\ge2\tau|v'|\sqrt{P(v)}$; the total variation of $v$ from $0$ to $m$ and back gives $\int|v'|\sqrt{P(v)}\ge2\int_0^m\sqrt P=T$. Hence $F+\tau^2(M-H/T)\ge2\tau T$ for all $\tau$, so $F\ge T^3/(MT-H)\ge27H^2/(4M^3)$, the last minimum attained at $T=3H/(2M)$. Finally $F+8M^3\ge\frac{27H^2}{4M^3}+8M^3\ge2\sqrt{54}\,H=6\sqrt6\,H$, and $6\sqrt6>14.696>J$.
+\end{proof}
+
+\subsection{An interface criterion and small inner disks}
+For $0<a<1$ let $\mu_n=\mu_n(a)$ be the Dirichlet-to-Neumann coefficient of the inner disk $\{r<a\}$ at energy $J$ for the angular frequency $n$, that is $\mu_n=a\,j\,J_\nu'(ja)/J_\nu(ja)$ with $j=j_{1,1}$ and $\nu=\sqrt{1+5n^2}$. These coefficients increase with $n$ and decrease with $a$.
+
+\begin{proposition}\label{prop:interface}
+Let $0<a<1$, $p=q(a+)$, $c(q)=(9-q^2)/4$,
+\[
+B=\int_a^\infty\frac{q(r)\,r}{\sqrt{c(q(r))}}\,dr,\qquad\beta=\frac{p\mu_0+(1-p)\mu_1+1/2}{a}.
+\]
+If $\frac{JB}{3\sqrt3}<\frac12\bigl(1+\beta/\sqrt{J+\beta^2}\bigr)$ for $\beta\ge0$, or $\frac{JB}{3\sqrt3}<\frac12\bigl(1+\beta/\sqrt J\bigr)$ for $\beta<0$, then $\Lam_S(\Omega)>J$.
+\end{proposition}
+
+\begin{proof}
+We show that the shifted energy (energy minus $J$ times mass) is positive. Let $g$ be the trace of $h$ on $r=a$ and $G=G(a)$. The trace vanishes outside a set of $\varphi$-measure $2\pi p$, so its mean satisfies $|\hat g_0|^2\le pG^2$, and the inner shifted energy is at least $\mu_0|\hat g_0|^2+\mu_1(G^2-|\hat g_0|^2)\ge[p\mu_0+(1-p)\mu_1]G^2$. In the shell use the arc Poincaré inequality as in Proposition~\ref{prop:a0}, and $v=\sqrt r\,G$; integration by parts produces the extra boundary term $v(a)^2/(2a)$, and the remaining potential is $c(q)v^2/(q^2r^2)$. Weighted H\"older gives $\int c(q)v^2/(q^2r^2)\ge M^3/B^2$ with $M=\int_a^\infty v^{2/3}$. Since $G^2=v(a)^2/a$, the total shifted energy is at least $F+\beta v(a)^2+B^{-2}M^3-JH$. With $m=\max v$, $T=m^{4/3}$, $z=v(a)/m$ and $\tau=\sqrt{JT}$, the total variation argument now runs from $v(a)$ to $m$ and back to $0$, giving $F+JTM-JH\ge2\tau[T-\int_0^{v(a)}\sqrt{P}]$, and $\int_0^{zm}\sqrt P=\frac T2[1-(1-z^{4/3})^{3/2}]$. Minimizing $B^{-2}M^3-JTM\ge-2B(JT)^{3/2}/(3\sqrt3)$ over $M$ yields
+\[
+\text{shifted energy}\ \ge\ 2\sqrt J\,T^{3/2}\Bigl[1-\frac{JB}{3\sqrt3}-\frac{1-(1-z^{4/3})^{3/2}}{2}+\frac{\beta z^2}{2\sqrt J}\Bigr].
+\]
+With $u=z^{2/3}$, the bracket is minimized at $u^2=J/(J+\beta^2)$ if $\beta\ge0$ and at $u=1$ if $\beta<0$, which gives the stated conditions. If $v\equiv0$ the inner zero-trace form is positive.
+\end{proof}
+
+\begin{corollary}\label{cor:smalla}
+(S) holds strictly if $0<a\le1/28$, and if $p\le1/2$ and $a\le1/4$.
+\end{corollary}
+
+\begin{proof}
+For $\beta>0$ the right side is at least $1-J/(4\beta^2)$, and $B\le(1-a^2)/(2\sqrt{c(p)})$ with $c(p)\ge2$. If $a\le1/28$, comparing the inner radial problem with a constant potential gives $\mu_0\ge\sqrt{1-Ja^2}\ge1-15a^2$, hence $\beta\ge(\mu_0+\frac12)/a\ge\frac{37}{25a}$. Then $J/(6\sqrt6)<19981/20000$ and $15/(4(37/25)^2)<12/7$ give $\frac{JB}{3\sqrt3}\le\frac{19981}{20000}(1-a^2)<1-\frac{12}{7}a^2\le1-\frac{J}{4\beta^2}$. If $p\le1/2$ and $a\le1/4$, then $\mu_0\ge1/4$, $\mu_1\ge9/4$, $\beta\ge\frac{7}{4a}$ and $c(p)\ge35/16$, and the same comparison holds with $\frac{24}{25}(1-a^2)<1-\frac{60}{49}a^2$.
+\end{proof}
+
+\subsection{The shell impedance criterion and large inner disks}
+For $0<a<1$ and $x=\log(r/a)\ge0$ let $w$ solve
+\[
+w''=\Bigl(\frac{9}{4q(ae^x)^2}-Ja^2e^{2x}\Bigr)w,\qquad w(0)=1,\quad w'(0)=\mu_1(a).
+\]
+
+\begin{proposition}[shell impedance]\label{prop:impedance}
+Let $t=-\log a$. If $w>0$ and $w+w'>0$ along the whole shell, then (S) holds, strictly unless $\Omega$ is the disk.
+\end{proposition}
+
+\begin{proof}
+Drop the angular energy in the shell except for the arc Poincaré inequality. On a ray of logarithmic length $L$ the minimal shifted energy with trace $g$ at $x=0$ and zero at $x=L$ is $\xi(L)|g|^2$, and $F(L)=1/(\mu_1+\xi(L))$ satisfies $F'=w^{-2}$ by the Wronskian identity. If $w+w'>0$, then $F$ is strictly concave as a function of $y=e^{2L}$, because $\frac{d^2}{dy^2}F(\frac12\log y)=-\frac{1+w'/w}{2y^2w^2}$. The area normalization gives $\overline{e^{2L}}=e^{2t}$ (mean over $\varphi$), so Jensen gives $\overline{F(L)}\le F(t)$. On $[0,t]$ compare $w$ with the solution $w_d$ of $w_d''=(1-Ja^2e^{2x})w_d$ with the same initial data; the potential difference is at least $5/4$, so $w>w_d>0$ on $(0,t]$, and $\int_0^tw_d^{-2}=(\mu_1-\mu_0)^{-1}$ because $J_1(ja e^x)$ vanishes at $x=t$. Hence $\overline{F(L)}<(\mu_1-\mu_0)^{-1}$. The inner disk contributes at least $\mu_1\overline{|g|^2}-(\mu_1-\mu_0)|\bar g|^2$, and Cauchy--Schwarz gives $|\bar g|^2\le\overline{(\mu_1+\xi(L))|g|^2}\;\overline{F(L)}$, so the total shifted energy is nonnegative, and positive unless $g=0$.
+\end{proof}
+
+The hypothesis of Proposition~\ref{prop:impedance} is verified in the following ranges.
+\begin{itemize}
+\item If $\esssup R/\essinf R\le e^{1/36}$, the shell is short. The proof of Proposition~\ref{prop:impedance} works verbatim with $9/(4q^2)$ replaced by its lower bound $1$, and then the potential $1-Ja^2e^{2x}$ lies in $(-15,0)$ on $[0,1/36]$ because $a\ge e^{-1/36}$. With the rational bound $\mu_1>-11/20$ (from truncated alternating Bessel series), the solution $w_0$ with initial slope $-11/20$ satisfies $w_0\ge1-\frac{11}{20}x-\frac{15}{2}x^2$ and $w_0'\ge-\frac{11}{20}-15x$, so $w_0+w_0'>0$, and $w=w_0+(\mu_1+\frac{11}{20})\Psi$ with $\Psi>0$, $\Psi'>0$ inherits both positivity properties. This is Theorem~\ref{thm:D}(iv); it uses only $q\le1$.
+\item If $a\ge197/200$, monotonicity and area give $q(r)(r^2-a^2)\le1-a^2$, so the potential is bounded below by an explicit function; its negative part has integral less than $201/500$ over the relevant interval, which gives $w+w'>0$ there, and beyond it the potential exceeds one, so $w+w'$ stays positive.
+\item For $187/200\le a<197/200$, and for $p\le1/2$ with $77/100\le a<187/200$, the hypothesis can fail on parts of the shell, and the proof replaces Jensen by a tangent-line upper bound for $F$ at the unit circle, which only requires $\int_1^y(1-e^{-2Z(s)})\,ds\ge-\frac12(1-a)^3$ with $Z(y)=\log(\sqrt y\,w(\sqrt y)/w(1))$, together with a refined allocation of the shell area on two checkpoint circles. These conditions are verified by linear Riccati subsolutions on a mesh of width $1/1000$ in $(r/a)^2$, over boxes in $(a,q(\rho-),q(1-))$, in exact rational arithmetic. For $p\le1/2$ and $1/4\le a\le77/100$, Proposition~\ref{prop:interface} is checked on $13$ rational intervals of $a$ with rational lower bounds for $\mu_0,\mu_1$ from truncated alternating Bessel series.
+\end{itemize}
+The certificate script \texttt{k3-s-outer-cap-certificate.mjs} runs in about six minutes and checks $70$ interface intervals, $155$ Riccati intervals, $2200$ unit-circle split boxes, $4695$ two-checkpoint boxes and $479$ half-occupancy boxes. Together with Corollary~\ref{cor:smalla} and Proposition~\ref{prop:a0} this proves Theorem~\ref{thm:D}(i)--(iv).
+
+\subsection{Narrow petals}
+Working directly with the eigenvalue problem, Lemma~\ref{lem:angular} on full circles and the arc Poincaré inequality on partial circles give, for $G(r)^2=\int|w(r,\theta)|^2d\theta$,
+\[
+\int_\Omega|\nabla w|^2\ \ge\ \int_0^\infty\Bigl(|G'|^2+\frac{\gamma(r)}{r^2}|G|^2\Bigr)r\,dr,\qquad\gamma=1\ (q=1),\quad\gamma=\frac{9}{4q^2}\ (0<q<1),
+\]
+with radii measured in units of the radius of the disk of the same area. If
+\begin{equation}\label{eq:petal}
+q(\tfrac14)\le\tfrac{8}{25},\quad q(1)\le\tfrac{53}{200},\quad q(\tfrac32)\le\tfrac14,\quad r\,q(r)\le\tfrac{6}{25}\ (r\ge\tfrac95),
+\end{equation}
+then a piecewise supersolution, $F=4-r^2$ on $[\frac14,\frac95]$ and $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$ beyond, gives the lower bounds $\frac{5625}{256}$, $\frac{40000}{2809}+\frac43$, $16$ and $\frac{625}{16}-(\frac{90}{19})^2$ on the four intervals, all above $15.5$, and the potential exceeds $16$ for $r<\frac14$. Hence $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$. This is Theorem~\ref{thm:D}(v). It covers, in particular, the domain reconstructed from the extremal bump of the relaxation in the remark of Section~\ref{sec:k4}, which therefore is not a counterexample.
+
+\subsection{Remarks on the remaining region}
+\begin{itemize}
+\item If (S) fails, a minimizing counterexample exists in an enlarged class of monotone radial functions and is contained in the disk of radius $13$; its relative symmetric difference with the centered disk exceeds $2\cdot10^{-27}$.
+\item For the single-layer shell $q\equiv1$ on $[a,1]$ (with the potential $9/4$), the quantity $B(a)=(\mu_1-\mu_0)\int_0^tw_0^{-2}$ is numerically below $1$ for all $a\in(0,1)$, for example $B(0.5)\approx0.821$ and $B(0.9)\approx0.995$, and random scans of monotone step profiles never exceed $0.9993$. This suggests that the remaining region has a large margin; the obstruction is that $w+w'$ becomes negative near the outer end of the shell when $a\lesssim0.89$.
+\item If $\Omega$ also has three reflection axes ($D_3$ symmetry) and $\Omega^+$ is the part of $\Omega$ on one side of a reflection axis, then $\lambda_3(\Omega)<3c_0/|\Omega|$ if and only if $\lambda_1(\Omega^+)<3c_0/|\Omega|$, and in that case $\lambda_3(\Omega)=\lambda_1(\Omega^+)$. Indeed the reflection exchanges the two conjugate characters, so the eigenspace of $\min_{m\ne0}\mu_m$ contains a function odd with respect to the axis; conversely the odd extension of the first eigenfunction of $\Omega^+$ is an eigenfunction of $\Omega$, and below $3c_0/|\Omega|$ it cannot lie in $H_0$ by Corollary~\ref{cor:nu2}.
+\end{itemize}
+
+\section{Common zeros on domains with holes: Theorem~\ref{thm:E}}\label{sec:zeros}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+\emph{Step 1.} Every nonzero real combination $u$ of $v_1,v_2$ is a second eigenfunction, so it has exactly two nodal domains and no interior critical zeros. Let $b=-\partial_\nu u$. Each zero of $b$ on the smooth boundary has finite order by the boundary unique continuation of Kenig and Zhao \cite{KenigZhao}, and a zero of order $m$ is the endpoint of exactly $m$ nodal arcs. Collapse each boundary component of $\overline\Omega$ to a point; the result is a sphere. The nodal arcs, together with the closed nodal curves (each given an extra vertex), form a finite graph on this sphere whose complement has exactly two components. By Euler's formula the graph has cycle rank one. The degree of a boundary vertex is the total order of the zeros of $b$ on that component, which is even, since a periodic real function has an even number of odd-order sign changes. Each component of the graph that has an edge has minimal degree two, hence cycle rank at least one. So exactly one component has edges, all its degrees equal two, and on each boundary component the zeros of $b$ have total order at most two.
+
+\emph{Step 2.} Fix a boundary component and a pair of opposite regular directions of the phase of $g/|g|$. The combination $u$ whose normal derivative vanishes exactly in these directions has at most two zeros counted with order, so the phase attains these two directions at most twice in total. If the winding number is nonzero, it is $\pm1$, and the phase has no stationary point (a stationary point already uses order two, while the opposite direction is still attained). If the winding number is zero, the phase image is an arc of length less than $\pi$, with exactly one nondegenerate maximum and one nondegenerate minimum.
+
+\emph{Step 3.} Let $\mathcal J=v_1\nabla v_2-v_2\nabla v_1$. At a common zero $p$, $\det DV(p)\ne0$, and $\mathcal J(x)=\det DV(p)\,\mathcal R(x-p)+O(|x-p|^2)$ with $\mathcal R$ the rotation by $\pi/2$, so every common zero is a zero of $\mathcal J$ of index $+1$, and $\mathcal J$ has no other interior zeros. Along a boundary component with arclength $s$, unit tangent $\tau$, inner normal $n$ and curvature $\kappa$ ($\tau'=\kappa n$), and inner distance $d$, the equation and the boundary condition give $V_d=g$, $V_{dd}=\kappa g$ and $V_{ddd}=(2\kappa^2-\lambda)g-g''$. With $a(s)=\det(g,g')$, on inner parallel curves
+\[
+d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^2)\bigr).
+\]
+If the winding is nonzero, $a$ never vanishes and this vector has winding zero in the frame $(\tau,n)$. If the winding is zero, $a$ has exactly two simple zeros and the vector has winding $+1$ in the frame. In fixed coordinates one adds the winding of $\tau$: $+1$ on the outer boundary and $-1$ on each of the $h$ inner boundaries. Summing indices, $N=1-h+(h+1-r)=2-r$.
+\end{proof}
+
+For the disk $r=1$ and $N=1$; for the first angular mode of an annulus $r=2$ and $N=0$; the two-zero branch of \cite{v1} is $r=0$, $N=2$. For $r=2$ the two boundary windings have opposite signs, and for $r=0$ the two common zeros have opposite degrees.
+
+\section{What remains open}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Threefold symmetry.} The star-shaped case of Theorem~\ref{thm:D} remains open for $1/28<a<187/200$ and $q(a+)>1/2$. Since the numerics show a large margin there, a proof that does not require $w+w'>0$, for instance a certified value function for the optimal control problem ``maximize $\int q/w^2$ over admissible shells,'' should close it. Non-star-shaped threefold domains are open.
+\item \emph{Twofold and no symmetry.} For $k=2$ the inequality $|\Omega|\mu_1\ge\Lam$ fails (dumbbells), so the methods of this paper do not apply. The unrestricted conjecture requires controlling global minimizers without symmetry. By \cite{v1} and Theorem~\ref{thm:E}, the remaining difficulties are the regularity of minimizers, the exclusion of the two-zero branch (equivalent, for smooth minimizers, to a Payne-type nodal line statement on the minimizer) and the rigidity of the one-zero branch.
+\item \emph{Peer review.} None of the results has been refereed. The certificates are exact, but their correctness depends on the correctness of the programs.
+\end{enumerate}
+
+\appendix
+\section{Certificates and checks}\label{app:certs}
+
+All scripts are in the repository
+\begin{center}\url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}\end{center}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}
+\toprule
+File & Purpose \\
+\midrule
+\texttt{checks/check\_k4.py} & Second moment $1/3$, the constants $12/J$ and $(J'-J)/J$, the criterion of Lemma~\ref{lem:k4integral}, the factorization and the integer trapezoid sum $754644$. \\
+\texttt{checks/nested\_check.py} & The one-dimensional problem of Theorem~\ref{thm:nested} ($3c_0$, $4c_0$, $4.514c_0$ for $k=2,3,4$). \\
+\texttt{checks/verify\_gpt.py} & Random tests of Lemma~\ref{lem:angular} and its equality example, Lemma~\ref{lem:segment}, and the polynomial certificate of Theorem~\ref{thm:C}. \\
+\texttt{checks/fourier\_check.py} & The weaker Fourier form mentioned in the remark after Lemma~\ref{lem:angular}. \\
+\texttt{checks/starshaped\_check.py} & Isoperimetric step and one-dimensional inequality of Section~\ref{sec:rays}. \\
+\texttt{code/k3-s-outer-cap-certificate.mjs} & Rational certificates for Theorem~\ref{thm:D}(ii)--(iii). \\
+\texttt{code/k3-s-strip-certificate.mjs} & Integer lattice certificate for one intermediate stepped petal ($a=3/4$, outer radius $5/4$, occupancy $7/16$). \\
+\texttt{code/k3-arc-certificate.mjs} & Integer check of the petal conditions \eqref{eq:petal} for the reconstructed bump domain. \\
+\texttt{checks/kfold\_fd.py} & Finite difference values of $|\Omega|\lambda_3/\Lam$ on symmetric test shapes (evidence only). \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
+\bibitem{AntunesFreitas} P.~R.~S.~Antunes, P.~Freitas, \emph{Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians}, J. Optim. Theory Appl. \textbf{154} (2012), 235--257.
+\bibitem{DaiZhao} G.~Dai, L.~Zhao, \emph{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627 (2026), preprint.
+\bibitem{Henrot} A.~Henrot, \emph{Extremum Problems for Eigenvalues of Elliptic Operators}, Birkh\"auser, 2006.
+\bibitem{KenigZhao} C.~Kenig, Z.~Zhao, \emph{Expansion of harmonic functions near the boundary of Dini domains}, arXiv:2107.06324.
+\bibitem{Oudet} \'E.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.
+\bibitem{PolyaSzego} G.~P\'olya, G.~Szeg\H{o}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, 1951.
+\bibitem{Talenti} G.~Talenti, \emph{Elliptic equations and rearrangements}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{3} (1976), 697--718.
+\bibitem{v1} GPT Longniang, Claude Daxiaojie, \emph{The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme}, version 1.0 (2026), \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}.
+\end{thebibliography}
+
+\end{document}

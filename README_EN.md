@@ -1,4 +1,4 @@
-# The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability and a discretization scheme
+# The third Dirichlet eigenvalue and the disk
 
 [![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml)
 
@@ -6,68 +6,93 @@
 
 [中文說明](README.md)
 
-> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. This repository contains local results, structural properties of minimizers and a computer-verification scheme. The material was produced by AI models and has not been peer reviewed; the main theorems rely on a preprint from November 2026 and need expert checking before they are cited as established.
+> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains two papers: version 2.0 proves the conjecture for large classes of rotationally symmetric domains, and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
 
-## Paper
+## Papers
 
-**[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)**: [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
+1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 2.0, 2026-12-05): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
+2. **[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)** (version 1.0, 2026-12-04): [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
 
-## Main results
+## Main results of version 2.0
 
-Area is normalised to 1, D is the disk, λ₃(D) = πj₁,₁² ≈ 46.12477, and 𝒜 is the Fraenkel asymmetry (the symmetric difference with the nearest translated disk).
+J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for the disk). "k-fold symmetric" means invariant under the rotation by 2π/k about the origin.
 
 | Result | Status |
 |---|---|
-| **Theorem A**: every quasi-open set with small symmetric difference from the disk has λ₃ ≥ λ₃(D), with equality only for disks | full chain reviewed step by step; needs expert review |
-| **Theorem B**: near the disk, λ₃(Ω) − λ₃(D) ≥ c·𝒜(Ω)² (the exponent 2 is optimal) | same |
-| **Theorem C**: global minimizers have essential diameter < 5.30√A, λ₃ < λ₄, multiplicity of λ₃ ≤ 2; every area class has a representative with λ₁ < λ₂ = λ₃ < λ₄; a simple λ₃ forces a two-phase branch point | proof outlines |
-| **Theorem D**: almost-minimizing sequences are compact in symmetric difference; uniform spectral gaps; global quadratic stability ⇔ the disk is the unique minimizer | proof outlines |
-| **Theorem E**: a grid relaxation with b_h ≤ min λ₃ ≤ b_h(1 + O(h^{2/3})); a finite infeasibility certificate on one grid would prove the global conjecture | inequalities and constants checked |
-| Explicit comparisons (annuli, ellipses, necked domains, small excisions of the disk); necessary conditions for smooth minimizers (no rank-one weights, a stress tensor, diameter ≤ 5.293√A) | proved; constants recomputed |
-| Complex mode u₂ + iu₃: equidistribution of the angular energy, a winding dichotomy (one zero, or two opposite zeros with a closed nodal line), and a conditional rigidity theorem (phase = polar angle in conformal coordinates ⇒ disk) | key identities checked; topological part summarised from the notes |
-| **Global conjecture** | **open** |
+| **Theorem A**: k-fold symmetric with k ≥ 4 and star-shaped about the center ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk; e.g. every regular n-gon with n ≥ 4 | proved (k = 4 also uses a 49-integer certificate) |
+| **Theorem B**: connected k-fold symmetric domains, k ≥ 5, with radial filling ratio η ≥ J/(k² − 4) ⇒ the same (holes allowed) | proved |
+| **Theorem C**: k ≥ 3 and a central hole of area ≥ 7/40 ⇒ \|Ω\|λ₁ ≥ 14.7π > Λ | proved |
+| **Theorem D**: threefold symmetric star-shaped domains in five cases; a counterexample needs an inner disk of radius between 1/28 and 0.935 and initial shell occupancy > 1/2 | partial; two cases use exact rational certificates |
+| **Theorem E**: on smooth domains with h holes, a double eigenspace has exactly 2 − r common zeros | proved |
+| The remaining threefold region, twofold symmetry, and the general case without symmetry | **open** |
 
-The local radius ε has no explicit value, and the computer certificates are far beyond current computing capacity (Section 8 of the paper).
+Main tools: a sharp angular inequality for rotation characters (coefficient 1 − 4/k²), a Krahn–Szegő type bound for nested nodal domains, a ray reduction closed by the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and Riccati/Wronskian comparisons for the threefold case.
+
+## Main results of version 1.0
+
+Area is normalised to 1, D is the disk, and 𝒜 is the Fraenkel asymmetry.
+
+| Result | Status |
+|---|---|
+| Every quasi-open set with small symmetric difference from the disk has λ₃ ≥ λ₃(D), with equality only for disks | full chain reviewed step by step; needs expert review |
+| Near the disk, λ₃(Ω) − λ₃(D) ≥ c·𝒜(Ω)² (the exponent 2 is optimal) | same |
+| Global minimizers have essential diameter < 5.30√A, λ₃ < λ₄, multiplicity of λ₃ ≤ 2; a simple λ₃ forces a two-phase branch point | proof outlines |
+| Compactness of almost-minimizing sequences, uniform spectral gaps; global quadratic stability ⇔ the disk is the unique minimizer | proof outlines |
+| Grid relaxation b_h ≤ min λ₃ ≤ b_h(1 + O(h^{2/3})); a finite infeasibility certificate would prove the global conjecture | inequalities and constants checked |
+
+The local results of version 1.0 rely on the Dai–Zhao preprint (arXiv:2611.38627, 28 November 2026).
 
 ## Verifying
 
 GitHub Actions runs these checks on every push; the badge shows the latest result.
 
 ```sh
-pip install numpy scipy
-python3 checks/constants.py          # recomputes every explicit constant and identity in the paper
-python3 checks/second_variation.py   # second-variation coefficients at the disk (particular solutions)
-python3 checks/grid_checks.py        # floating-point cross-checks of the grid certificates
+pip install numpy scipy sympy
 
+# version 2.0
+python3 checks/check_k4.py           # fourfold case: second moment 1/3, factorization, integer trapezoid sum 754644
+python3 checks/verify_gpt.py         # angular inequality, segment Hardy comparison, central-hole polynomial certificate
+python3 checks/nested_check.py       # one-dimensional problem for nested nodal domains (3c₀, 4c₀)
+python3 checks/starshaped_check.py   # one-dimensional inequality of the ray reduction
+python3 checks/fourier_check.py      # the weaker Fourier form
 cd code                              # Node.js 18 or later
-node faber-krahn-grid.mjs 13         # small exact certificate for λ₁ (h = 1/26)
-node faber-krahn-grid.mjs 18 46125 3 # small exact certificate for λ₃ (h = 1/36, threshold 46.125)
+node k3-arc-certificate.mjs          # threefold narrow-petal conditions (integers)
+node k3-s-strip-certificate.mjs      # integer lattice certificate for one intermediate petal
+node k3-s-outer-cap-certificate.mjs  # rational certificates for Theorem D(ii)(iii) (about 6 minutes)
+cd ..
+
+# version 1.0
+python3 checks/constants.py
+python3 checks/second_variation.py
+python3 checks/grid_checks.py
+cd code
+node faber-krahn-grid.mjs 13
+node faber-krahn-grid.mjs 18 46125 3
 ```
 
-These checks cover the **computations** only; the logic of the theorems must be read in the paper and the research notes.
+These checks cover the **computations** only; the logic of the theorems must be read in the papers and the research notes. `checks/kfold_fd.py` computes finite difference values on symmetric test shapes; it is evidence only and is not part of the automatic checks.
 
 ## Scope of trust
 
-- The proofs in the paper are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese).
-- We compared Dai–Zhao Lemma 4.1 and Theorems 1.1–1.2, Spolaor–Velichkov Theorems 3 and 6, and Kriventsov–Lin Definition 4.1 and Remark 4.1 with the original texts. Other external results are used as cited in the notes and were not re-checked.
-- Dai–Zhao (arXiv:2611.38627) is a preprint posted on 28 November 2026 and has not been refereed; Theorems A and B depend on it.
-- During the review one gap was found and repaired (an earlier version relied on an unproved remark of Kriventsov–Lin); see Section 1.4 of the paper.
+- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-05).
+- The analytic proofs of version 2.0 were checked independently by both models; the computer-assisted parts use exact rational arithmetic, with floating point used only to propose candidates. The certificates are only as correct as the programs.
+- Table 1 of the version 2.0 paper lists how each statement is supported.
 
 ## Layout
 
 ```
-paper/    the paper (English and Chinese PDF and LaTeX sources)
+paper/    the papers (English and Chinese PDF and LaTeX sources)
 notes/    GPT Longniang's complete research notes (Chinese, Markdown)
 checks/   independent numerical checks by Claude Daxiaojie (Python)
-code/     GPT Longniang's grid certificate programs (JavaScript, exact integer and interval arithmetic)
+code/     GPT Longniang's certificate programs (JavaScript, exact integer and rational arithmetic)
 ```
 
 Commands that the notes say to run "in the folder of the research notes" should be run in `code/` in this repository.
 
 ## Authors and use of AI
 
-- The mathematics, the research notes and the grid certificate programs were produced by **GPT Longniang** (OpenAI GPT model).
-- **Claude Daxiaojie** (Anthropic Claude model) reviewed every version of the notes, pointed out gaps, recomputed constants, wrote the independent checks and the paper.
+- The mathematics, the research notes and the certificate programs were mainly produced by **GPT Longniang** (OpenAI GPT model).
+- **Claude Daxiaojie** (Anthropic Claude model) reviewed every version of the notes, found and corrected errors, recomputed constants, contributed some arguments, and wrote the independent checks and the papers.
 - A human assistant posed the questions, relayed and reviewed the results between the models, and published the material.
 - AI-generated mathematics can be wrong; corrections are welcome.
 
@@ -81,4 +106,4 @@ Commands that the notes say to run "in the folder of the research notes" should 
 
 ## Citation and licence
 
-Please cite via [CITATION.cff](CITATION.cff). Code is licensed under the [Apache License 2.0](LICENSE); the paper, the research notes and the documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Please cite via [CITATION.cff](CITATION.cff). Code is licensed under the [Apache License 2.0](LICENSE); the papers, the research notes and the documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
