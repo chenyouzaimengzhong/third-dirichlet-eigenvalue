@@ -1,6 +1,6 @@
 # 論文
 
-## 第 2.0 版：旋轉對稱與第三個 Dirichlet 特徵值
+## 第 2.1 版：旋轉對稱與第三個 Dirichlet 特徵值
 
 - [中文版 PDF](rotational-symmetry-zh.pdf)（[LaTeX 原始檔](rotational-symmetry-zh.tex)）
 - [English PDF](rotational-symmetry-en.pdf) ([LaTeX source](rotational-symmetry-en.tex))
@@ -23,7 +23,7 @@
   author = {{GPT Longniang} and {Claude Daxiaojie}},
   title  = {Rotational symmetry and the third {Dirichlet} eigenvalue: sharp disk comparisons for symmetric planar domains},
   year   = {2026},
-  note   = {Version 2.0, written by AI models, not peer reviewed},
+  note   = {Version 2.1, written by AI models, not peer reviewed},
   url    = {https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}
 }
 

@@ -44,13 +44,13 @@
 \author{Claude Daxiaojie（大小姐）}
 \address{Claude Daxiaojie：Anthropic Claude 模型}
 
-\thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。部分步驟為電腦輔助證明；證書使用精確有理數運算，並隨論文公開。一般情形的猜想仍未解決。}
-\date{2026 年 12 月 5 日（第 2.0 版）}
+\thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。部分步驟為電腦輔助證明；多數證書使用精確有理數運算，其中一個使用帶有向誤差餘量的浮點運算，全部隨論文公開。一般情形的猜想仍未解決。}
+\date{2026 年 12 月 11 日（第 2.1 版）}
 \subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
 \keywords{Dirichlet Laplace 算子、第三個特徵值、旋轉對稱、Faber--Krahn 不等式、等周輪廓、Bessel 函數、電腦輔助證明}
 
 \begin{abstract}
-設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。本文對具有旋轉對稱的大類區域證明此猜想。若 $\Omega$ 在 $k\ge4$ 階旋轉下不變，且相對於旋轉中心星形，則 $A\lambda_3(\Omega)\ge\Lam$，等號只對圓盤成立。當 $k\ge5$ 時，只要射線的徑向填充率夠大，連通區域也有相同結論，因而容許孔洞與徑向缺口。對每個 $k\ge3$，只要連通的中央孔洞面積至少為 $7/40$，結論亦成立。對 $k=3$，我們把星形情形化約為一個非等向 Schr\"odinger 算子的純量不等式 (S)，並在幾個明確子類上證明 (S)；因此反例必須含有半徑介於 $(1/28,\,0.935)$ 的完整內圓（面積歸一為 $\pi$），且外殼起始佔有率大於一半。所用工具包括：旋轉角色的精確角向不等式；不變超水平集的等周輪廓，由此得到巢狀節點域的 Krahn--Szeg\H{o} 型下界；以 Cauchy--Schwarz 與極座標曲線等周不等式完成的射線化約；四重情形的徑向 Bessel 譜隙；以及三重情形的 Riccati 與 Wronskian 比較。部分步驟依賴可重新執行的精確有理數證書。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。一般情形的猜想並未在本文中證明。
+設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。本文對具有旋轉對稱的大類區域證明此猜想。若 $\Omega$ 在 $k\ge4$ 階旋轉下不變，且相對於旋轉中心星形，則 $A\lambda_3(\Omega)\ge\Lam$，等號只對圓盤成立。當 $k\ge5$ 時，只要射線的徑向填充率夠大，連通區域也有相同結論，因而容許孔洞與徑向缺口。對每個 $k\ge3$，只要連通的中央孔洞面積至少為 $7/40$，結論亦成立。對 $k=3$，我們把星形情形化約為一個非等向 Schr\"odinger 算子的純量不等式 (S)，並在幾個明確子類上證明 (S)；包括所有佔比近乎固定的外殼與所有由兩個固定佔比層組成的外殼；因此反例必須含有半徑介於 $(1/28,\,0.935)$ 的完整內圓（面積歸一為 $\pi$），外殼起始佔有率大於一半，且外殼既不近乎固定、也不屬於這些分層形式。所用工具包括：旋轉角色的精確角向不等式；不變超水平集的等周輪廓，由此得到巢狀節點域的 Krahn--Szeg\H{o} 型下界；以 Cauchy--Schwarz 與極座標曲線等周不等式完成的射線化約；四重情形的徑向 Bessel 譜隙；以及三重情形的 Riccati 與 Wronskian 比較。部分步驟依賴可重新執行的精確有理數證書。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。一般情形的猜想並未在本文中證明。
 \end{abstract}
 
 \maketitle
@@ -102,12 +102,15 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 \item $a\ge187/200$；
 \item $p\le1/2$；
 \item $\esssup R/\essinf R\le e^{1/36}$；
-\item 窄花瓣條件 \eqref{eq:petal}。
+\item 窄花瓣條件 \eqref{eq:petal}；
+\item 外殼佔比近乎固定（見第~\ref{sec:layers}~節）；
+\item $q$ 在首層為常數，之後不超過 $Q(a)$（見第~\ref{sec:layers}~節）；
+\item $q$ 在外殼上取兩個常數值。
 \end{enumerate}
-(i)、(iv)、(v) 為解析證明；(ii) 與 (iii) 結合解析估計與精確有理數證書。
+(i)、(iv)、(v) 為解析證明；(ii)、(iii)、(vi)、(vii) 結合解析估計與精確有理數證書；(viii) 另外使用浮點運算加有向誤差餘量的區間覆蓋。
 \end{mainthm}
 
-因此三重星形反例必須滿足 $1/28<a<187/200$ 且 $p>1/2$。定理~\ref{thm:D} 的各情形都透過純量不等式 (S)（第~\ref{sec:k3}~節）得到；(S) 比所需的結論更強，我們預期它一般成立。
+因此三重星形反例必須滿足 $1/28<a<187/200$、$p>1/2$，且外殼剖面不屬於 (vi)--(viii) 的類別。定理~\ref{thm:D} 的各情形都透過純量不等式 (S)（第~\ref{sec:k3}~節）得到；(S) 比所需的結論更強，我們預期它一般成立。
 
 最後一個結果針對一般區域。
 
@@ -118,7 +121,7 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 對具有正定邊界權重的光滑 $\lambda_3$ 極小者，非零假設成立 \cite{v1}。定理~\ref{thm:E} 把 \cite{v1} 的二分法（一個共同零點，或兩個相反度數的共同零點）推廣到有孔區域。
 
 \subsection{驗證狀態}
-表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；腳本列於附錄~\ref{app:certs}。
+表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；唯一的例外是定理~\ref{thm:D}(viii) 的兩層覆蓋，它使用 binary64 運算加有向誤差餘量。腳本列於附錄~\ref{app:certs}。
 
 \begin{table}[ht]
 \centering\small
@@ -132,6 +135,9 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 定理~\ref{thm:C} & 解析＋一個多項式 & 見正文 \\
 定理~\ref{thm:D} (i)、(iv)、(v) & 解析、有理 Bessel 界 & 見正文 \\
 定理~\ref{thm:D} (ii)、(iii) & 解析＋有理 Riccati 區塊 & \texttt{k3-s-outer-cap-certificate.mjs} \\
+定理~\ref{thm:D} (vi)、(vii) & 解析＋有理傳遞區塊 & \texttt{k3-s-constant-shell-certificate.mjs} \\
+定理~\ref{thm:D} (viii) & 有理區塊＋浮點區間覆蓋 & \texttt{k3-s-two-shell-cover.mjs} \\
+命題~\ref{prop:areamatched} & 解析＋一個一維浮點檢查 & 見正文 \\
 定理~\ref{thm:E} & 解析 & 無 \\
 \bottomrule
 \end{tabular}
@@ -447,10 +453,99 @@ q(\tfrac14)\le\tfrac{8}{25},\quad q(1)\le\tfrac{53}{200},\quad q(\tfrac32)\le\tf
 \end{equation}
 則分段上解 $F=4-r^2$（$[\frac14,\frac95]$）與 $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$（其外）在四個區間上分別給出下界 $\frac{5625}{256}$、$\frac{40000}{2809}+\frac43$、$16$ 與 $\frac{625}{16}-(\frac{90}{19})^2$，皆大於 $15.5$；而 $r<\frac14$ 時位勢大於 $16$。因此 $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$，即定理~\ref{thm:D}(v)。特別地，它涵蓋由第~\ref{sec:k4}~節註記中鬆弛的極值凸起重建出的區域，因此該區域不是反例。
 
+\subsection{外殼判準的精確形式}\label{sec:exact}
+命題~\ref{prop:impedance} 中的凸性假設 $w+w'>0$ 只用於 Jensen 不等式，其實可以去掉。
+
+\begin{proposition}\label{prop:exact}
+在命題~\ref{prop:impedance} 的設定下，只假設 $w$ 在 $\{x:q(ae^x)>0\}$ 的閉包上為正。則
+\[
+\overline{F(L)}=I(q):=\int_0^\infty q(ae^x)\,w(x)^{-2}\,dx ,
+\]
+且只要 $\Delta\,I(q)\le1$（$\Delta=\mu_1-\mu_0$），(S) 就成立。
+\end{proposition}
+
+\begin{proof}
+區域相對於中心星形，所以方向 $\varphi$ 的射線在變數 $x$ 下是 $[0,L(\varphi)]$，而 $L(\varphi)>x$ 的方向所佔的歸一化測度正是 $q(ae^x)$。由 $F(L)=\int_0^Lw^{-2}$ 及 Fubini 定理，$\overline{F(L)}=\int_0^\infty w^{-2}\,|\{\varphi:L(\varphi)>x\}|\,dx/(2\pi)=I(q)$。命題~\ref{prop:impedance} 證明的其餘部分不需更動。
+\end{proof}
+
+因此，對固定的 $a$，(S) 化為一個最佳控制問題的上界：在所有不增的 $q:(a,\infty)\to[0,1]$、且 $\int_a^\infty2q(r)r\,dr=1-a^2$ 之中最大化 $I(q)$，其中 $w=w_q$ 是以此 $q$ 解出的方程解。面積限制必須保留為硬限制。若改用拉格朗日乘子，或改用單調性給出的逐點上界 $q(r)\le(1-a^2)/(r^2-a^2)$，上界都會變成無限大，因為此時剖面可以把 $w$ 推到零。第一作者的動態規劃計算，以及第二作者獨立的計算，給出 $\Delta\sup_qI(q)$ 的近似值如下（浮點計算，僅作佐證）：
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$a$ & $0.25$ & $0.4$ & $0.5$ & $0.7$ & $0.8$ & $0.9$ & $0.934$\\
+\midrule
+$\Delta\sup I$ & $0.58$ & $0.76$ & $0.85$ & $0.95$ & $0.98$ & $0.995$ & $0.998$\\
+\bottomrule
+\end{tabular}
+\end{center}
+$a\gtrsim0.8$ 時，極大者看來就是單層 $q=\mathbf 1_{(a,1)}$；$a$ 較小時，極大者在 $r=1$ 之外帶有一段低佔比的尾段。
+
+\subsection{與單層外殼的等面積比較}\label{sec:areamatched}
+令 $w_*$ 為單層 $q_*=\mathbf 1_{(a,1)}$ 的解，於是 $B(a)=\Delta I(q_*)$。在徑向變數下令 $z_q(r)=r\,w_q(r)$、$A(r)=\int_a^rq(s)s\,ds$，並以 $\frac12(\rho(r)^2-a^2)=A(r)$ 定義 $\rho(r)\in[a,1]$；也就是說，單層外殼在半徑 $\rho(r)$ 用掉的面積，等於 $q$ 在半徑 $r$ 用掉的面積。
+
+\begin{lemma}[等面積比較]\label{lem:areamatched}
+若在 $q$ 的支撐上的每個 $r$ 都有 $z_q(r)\ge z_*(\rho(r))$，則 $I(q)\le I(q_*)$。
+\end{lemma}
+
+\begin{proof}
+由 $dx=dr/r$ 得 $q\,w_q^{-2}\,dx=q\,r\,dr/z_q^2=dA/z_q^2$。因此 $I(q)=\int_0^{A_{\rm tot}}z_q(r(A))^{-2}\,dA$，其中 $A_{\rm tot}=\frac12(1-a^2)$；同理 $I(q_*)=\int_0^{A_{\rm tot}}z_*(\rho(A))^{-2}\,dA$。比較兩個被積函數即得。
+\end{proof}
+
+\begin{proposition}\label{prop:areamatched}
+設 $a\ge0.889$（於是 $1-a^2\le0.21$），並假設 $r\mapsto r\,w_*(r)$ 在 $[a,1]$ 上不減。則每個滿足 $q(1-)\le3/10$ 的容許剖面都有 $I(q)\le I(q_*)$，因此只要 $B(a)\le1$，(S) 對它成立。
+\end{proposition}
+
+\begin{proof}
+在 $(a,1)$ 上 $q\le1$，所以 $w_q$ 的位勢不小於 $w_*$ 的位勢，Riccati 比較給出 $w_q'/w_q\ge w_*'/w_*$ 與 $w_q\ge w_*$。對 $r\le1$，由 $\rho(r)\le r$ 及 $z_*$ 不減，得 $z_q(r)\ge z_*(r)\ge z_*(\rho(r))$。對 $r>1$ 有 $\rho(r)\le1$，因此只需 $z_q$ 在 $1$ 之外不減，即在變數 $x$ 下 $u=w_q'/w_q\ge-1$。在 $r=1$ 處 $u\ge u_*(1)\ge-1$。每當 $u=-1$，有 $u'=9/(4q^2)-Jr^2-1$；若 $q(r)\le f(r):=3/(2\sqrt{Jr^2+1})$，這個量非負。令 $p=q(1-)$、$Y=1-a^2$。對 $r>1$，單調性給出 $q(r)\le p$ 及 $q(r)(r^2-1)\le(1-p)Y$。若 $r^2\le t_x:=1+(1-p)Y/p$，則 $q(r)\le p\le f(\sqrt{t_x})\le f(r)$，因為 $p\le3/10$ 時 $p^2(Jt_x+1)=p^2(J+1)+JYp(1-p)\le0.09\cdot15.7+14.7\cdot0.21\cdot0.21<9/4$。對 $r^2=t\ge t_x$，需要 $4c^2(Jt+1)\le9(t-1)^2$，其中 $c=(1-p)Y$；此式在 $t_x$ 成立，且兩邊之差的導數為 $18(t-1)-4c^2J\ge18c/p-4c^2J>0$，因為 $4cJp=4p(1-p)YJ\le0.21\cdot14.7<18$。所以在 $r=1$ 之外 $q\le f$，$u\ge-1$，引理~\ref{lem:areamatched} 適用。
+\end{proof}
+
+用明確的 $3/2$ 階 Bessel 解 $w_*(r)=c_1J_{3/2}(jr)+c_2Y_{3/2}(jr)$ 作浮點計算，可知 $r\,w_*$ 在 $[a,1]$ 上不減恰好當 $a\ge0.8896$，且 $w_*'/w_*$ 的最小值在 $r=1$ 取到；例如 $a=0.9$ 時 $r w_*'(1)/w_*(1)=-0.953$。此外，由下一節取 $q\equiv1$ 的固定佔比證書，嚴格地有 $B(a)<1$ 於 $[0.8896,187/200]$。所以在這個一維浮點檢查成立的前提下，$0.8896\le a\le187/200$ 且 $q(1-)\le3/10$ 的每個剖面都滿足 (S)，層數不受限制。$a<0.8896$ 時，單層外殼的 $r w_*$ 不再單調，數值上它也不再是極大者，因此需要換一個比較基準。
+
+\subsection{固定佔比的分層與接合判準}\label{sec:layers}
+以下結果屬於第一作者。半徑均以 $|\Omega|=\pi$ 歸一，$b$ 表示外殼的外半徑。
+
+\emph{近乎固定的佔比。} 若 $\omega:=\esssup_{a<r<b}q-\essinf_{a<r<b}q$ 不超過下表的值，則 (S) 成立。特別地，每個佔比固定的外殼（包括 $q\equiv1$）都滿足 (S)。
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$a$ & $[\frac1{28},\frac3{10}]$ & $[\frac3{10},\frac12]$ & $[\frac12,\frac7{10}]$ & $[\frac7{10},\frac45]$ & $[\frac45,\frac9{10}]$ & $[\frac9{10},\frac{187}{200}]$\\
+\midrule
+$\omega$ & $0.07$ & $0.04$ & $0.025$ & $0.0125$ & $0.0035$ & $0.0012$\\
+\bottomrule
+\end{tabular}
+\end{center}
+證明把 $\Delta I(q)$ 寫成 $D\cdot L\cdot(q_{\max}/p_*)\int_0^1W^{-2}$ 的上界，其中 $D=(1-a^2)\Delta$，$p_*=(1-a^2)/(b^2-a^2)$ 是平均佔比，$L=p_*\log(b/a)/(1-a^2)$，$W$ 是重標到單位長度的解。因子 $D$ 由 Bessel 級數 $S(z)=\sum(-z)^n/(n!(n+1)!)$ 經差商 $(S(z)-S(z_0))/(z-z_0)$ 計算，避免除以趨近零的 $1-a^2$。經過 $64$ 格常位勢比較的傳遞，全部使用精確有理數運算（$15241$ 個參數盒）。
+
+\emph{固定佔比的首層接上任意低佔比尾段。} 若 $q=p$ 於首層 $(a,c)$，之後 $q\le Q(a)$，其中在 $[\frac1{28},\frac1{10}]$、$[\frac1{10},\frac15]$、$[\frac15,\frac25]$、$[\frac25,\frac35]$、$[\frac35,\frac45]$、$[\frac45,\frac9{10}]$、$[\frac9{10},\frac{187}{200}]$ 各帶分別取 $Q=0.10,\,0.16,\,0.18,\,0.20,\,0.24,\,0.14,\,0.10$，則不論首層用掉多少面積、尾段形狀如何，(S) 都成立。在尾段，單調性給出 $q(r)(r^2-c^2)\le M$（剩餘面積），又 $JMQ<9/2$，所以位勢至少為 $K_Q=9/(4Q^2)-J(c^2+M/Q)$，尾段阻抗至多 $H_cQ/(u_c+\sqrt{K_Q})$，其中 $H_c=w(c)^{-2}$，$u_c$ 是 $c$ 處的對數斜率。這些界同樣以精確有理數運算核驗；最後一帶另用 $D(a)$ 遞增，這由 $aD'=5(1-a^2)-\Delta[(1-a^2)(\mu_1+\mu_0)+2a^2]>0$ 在有理區間上核驗得到。
+
+\emph{接合判準。} 射線比較捨去了外殼內所有的角向耦合。對分層外殼 $1>q_1\ge\dots\ge q_N>0$，把各層佔用弧以同一方向為中心排列，可以在各層交界保留角向耦合，得到更精細的判準。在弧 $I_q=(-\pi q,\pi q)$ 上，偶 Dirichlet 模態為 $e^q_m=\sqrt{2/q}\cos(m\varphi/(2q))$（$m$ 為奇數）；從窄弧到寬弧的零延拓 $E_{q,p}$ 是等距映射，且
+\[
+\langle e^q_m,E_{q,p}e^p_n\rangle=\sqrt{\rho}\Bigl[\operatorname{sinc}\tfrac{\pi(m\rho-n)}2+\operatorname{sinc}\tfrac{\pi(m\rho+n)}2\Bigr],\qquad\rho=p/q .
+\]
+把 $m\ge3$ 的所有模態的角向位勢降到 $m=3$ 的值，每層只剩兩條徑向方程。由外往內以 Schur 補消去各交界的跡，最後如命題~\ref{prop:impedance} 一樣使用內圓，得到判準 $B_{\rm join}=\Delta\langle\mathbf 1_{I_{q_1}},K^{-1}\mathbf 1_{I_{q_1}}\rangle\le1$。在射線比較的正性條件下，由能量排序有 $B_{\rm join}\le\Delta I(q)$。
+
+\begin{proposition}[兩層固定佔比]\label{prop:twolayer}
+設 $\Omega$ 三重對稱、相對於中心星形，$|\Omega|=\pi$，且 $q$ 在外殼上取兩個常數值 $p\ge q_2>0$。則 (S) 成立。
+\end{proposition}
+
+剩下的參數是 $a\in(1/28,187/200)$、$p\in(1/2,1)$、$q_2\le p$，以及首層用掉的面積比例 $f\in(0,1)$；其他情形已由前面的結果涵蓋。搜尋找到最接近門檻的兩層剖面約為 $(a,p,q_2,f)\approx(0.935,1,0.614,0.831)$，$B_{\rm join}\approx0.9963$。在盒子 $[0.9349,0.935]\times[0.9999,1]\times[0.61,0.62]\times[0.82,0.84]$ 上，精確有理數證書給出 $B_{\rm join}\le0.998304$（$24576$ 個盒子）。其餘的四維參數域按 $a$ 分成七帶作自適應二分覆蓋：共檢查 $9{,}500{,}173$ 個候選盒，其中 $4{,}676{,}809$ 個直接核驗、$120{,}639$ 個由前述判準處理、$25{,}923$ 個不可行（$p<q_2$）。這個覆蓋使用 binary64 運算，搭配有向誤差餘量與級數尾界，不是精確有理數運算。第二作者重跑了全部七帶和有理鄰域證書，得到完全相同的盒數與上界。
+
+\emph{擬凸性不成立。} 不能靠凸性把一般單調剖面化約為少數幾層。取 $a=3/4$，把外殼在 $r^2$ 上的跨度按 $(3/10,3/10,2/5)$ 分成三帶，取單調剖面 $q_A=(0.70,0.23,0.22)$、$q_B=(0.55,0.53,0.1075)$ 與 $q_C=\frac12(q_A+q_B)$。三者的平均佔比都是 $0.367$，因此外半徑相同。有理區間傳遞給出
+\[
+I(q_A)\in[0.186527,0.186727],\quad I(q_B)\in[0.183682,0.183955],\quad I(q_C)\in[0.196304,0.196604],
+\]
+所以 $I(q_C)>\max(I(q_A),I(q_B))$：在面積固定的單調剖面上，泛函 $I$ 不是擬凸的。
+
+\emph{一階變分。} 對支撐在 $[0,T]$ 且有正下界的 $q$，令 $P(x)=\int_x^Tw(t)^{-2}\int_t^Tq(s)w(s)^{-2}\,ds\,dt$。線性化 Riccati 方程得到梯度
+\[
+\frac{\delta I}{\delta q}(x)=w(x)^{-2}+\frac{9\,w(x)^2P(x)}{q(x)^3}.
+\]
+在最佳剖面嚴格遞減、且允許 $C^1$ 擾動的區間上，面積限制給出 $w^{-2}+9w^2P/q^3=\lambda e^{2x}$。若此式一直成立到外端，且 $q(T-)>0$、$w(T)>0$，則 $P=O((T-x)^2)$，故 $e^{-2x}w^{-2}=\lambda+O((T-x)^2)$，從而 $w'(T)/w(T)=-1$。命題~\ref{prop:areamatched} 中出現的也是同一條界線 $w'/w=-1$，即 $(rw)'=0$。
+
 \subsection{關於剩餘區域的說明}
 \begin{itemize}
 \item 若 (S) 失效，則在單調徑向函數的擴大類中存在極小反例，且它含於半徑 $13$ 的圓盤；它與中心圓盤的相對對稱差大於 $2\cdot10^{-27}$。
-\item 對單層外殼 $q\equiv1$（位勢取 $9/4$）於 $[a,1]$，量 $B(a)=(\mu_1-\mu_0)\int_0^tw_0^{-2}$ 在數值上對所有 $a\in(0,1)$ 都小於 $1$，例如 $B(0.5)\approx0.821$、$B(0.9)\approx0.995$；隨機掃描的單調階梯剖面也從未超過 $0.9993$。這顯示剩餘區域有相當餘量；障礙在於 $a\lesssim0.89$ 時，$w+w'$ 在外殼外端附近變為負。
+\item 對單層 $q\equiv1$ 於 $[a,1]$，$B(a)$ 對所有 $a\in(0,1)$ 都小於 $1$，例如 $B(0.5)\approx0.821$、$B(0.9)\approx0.995$。隨機掃描的單調階梯剖面從未超過 $0.9993$，第~\ref{sec:exact}~節的動態規劃值也都小於 $1$，餘量從 $a=0.935$ 附近約 $0.2\%$ 到小 $a$ 時超過 $40\%$。由命題~\ref{prop:exact}，條件 $w+w'>0$ 並不是障礙；缺少的是對所有單調剖面的 $\sup_qI(q)$ 的上界。
 \item 若 $\Omega$ 另有三條鏡射軸（$D_3$ 對稱），令 $\Omega^+$ 為 $\Omega$ 在某鏡射軸一側的部分，則 $\lambda_3(\Omega)<3c_0/|\Omega|$ 若且唯若 $\lambda_1(\Omega^+)<3c_0/|\Omega|$，且此時 $\lambda_3(\Omega)=\lambda_1(\Omega^+)$。理由是鏡射交換兩個共軛角色，所以 $\min_{m\ne0}\mu_m$ 的特徵空間含有對該軸為奇的函數；反之，$\Omega^+$ 第一特徵函數的奇延拓是 $\Omega$ 的特徵函數，且在 $3c_0/|\Omega|$ 以下由推論~\ref{cor:nu2} 不能落在 $H_0$ 中。
 \end{itemize}
 
@@ -473,9 +568,9 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \section{尚未解決的部分}\label{sec:open}
 
 \begin{enumerate}
-\item \emph{三重對稱。} 定理~\ref{thm:D} 的星形情形在 $1/28<a<187/200$ 且 $q(a+)>1/2$ 時仍未解決。由於數值顯示該處有相當餘量，一個不需要 $w+w'>0$ 的證明，例如最佳控制問題「在容許外殼上最大化 $\int q/w^2$」的認證值函數，應能補上。非星形的三重區域亦未解決。
+\item \emph{三重對稱。} 定理~\ref{thm:D} 的星形情形，在 $1/28<a<187/200$、$q(a+)>1/2$ 且外殼剖面不屬於已處理類別時仍未解決。由命題~\ref{prop:exact}，這是一個帶硬面積限制的最佳控制問題；擬凸性不成立，表示不能靠凸性化約為少數幾層。盒子覆蓋的規模隨層數迅速增長，我們不認為它能處理一般情形。我們看到三條可能的路：(a) 由一階變分條件確定極大者的結構（它指向界線 $(rw)'=0$），再把它當作引理~\ref{lem:areamatched} 的比較基準；(b) 校準，也就是用單一個試驗場一次對整個類別給出下界 $J$；(c) 代換 $\zeta=z^3$，它把旋轉角色的特徵函數變成原點帶 $1/3$ 磁通量的 Aharonov--Bohm 算子、且權重 $|\zeta|^{-4/3}$ 隨半徑遞減的特徵函數，再配合這類算子的重排不等式，類似磁場版的 Faber--Krahn 不等式 \cite{Erdos,AFHL}。非星形的三重區域亦未解決。
 \item \emph{二重與無對稱。} $k=2$ 時不等式 $|\Omega|\mu_1\ge\Lam$ 不成立（啞鈴形），因此本文方法不適用。一般猜想需要掌控沒有對稱性的全域極小者。由 \cite{v1} 與定理~\ref{thm:E}，剩下的困難是極小者的正則性、排除雙零點分支（對光滑極小者而言，等價於極小者上的 Payne 型節點線命題），以及單零點分支的剛性。
-\item \emph{同儕審查。} 本文所有結果均未經審稿。證書是精確的，但其正確性依賴程式本身的正確性。
+\item \emph{同儕審查。} 本文所有結果均未經審稿。多數證書是精確的，其中一個使用帶有向誤差餘量的浮點運算，全部都依賴程式本身的正確性。
 \end{enumerate}
 
 \appendix
@@ -484,7 +579,7 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 所有腳本位於下列儲存庫：
 \begin{center}\url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}\end{center}
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{7.8cm}@{}}
 \toprule
 檔案 & 用途 \\
 \midrule
@@ -494,6 +589,9 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \texttt{checks/fourier\_check.py} & 引理~\ref{lem:angular} 之後的註記中較弱的 Fourier 形式。 \\
 \texttt{checks/starshaped\_check.py} & 第~\ref{sec:rays}~節的等周步驟與一維不等式。 \\
 \texttt{code/k3-s-outer-cap-certificate.mjs} & 定理~\ref{thm:D}(ii)--(iii) 的有理數證書。 \\
+\texttt{code/k3-s-constant-shell-certificate.mjs} & 定理~\ref{thm:D}(vi)、(vii)、兩層鄰域盒、$D(a)$ 的單調性與擬凸性反例的有理數證書。 \\
+\texttt{code/k3-s-two-shell-cover.mjs} & 定理~\ref{thm:D}(viii) 的浮點區間覆蓋，共七帶。 \\
+\texttt{code/k3-s-shell-junction.mjs}、\texttt{code/k3-s-two-shell-scan.mjs}、\texttt{code/k3-s-trace-scan.mjs}、\texttt{code/k3-s-control-dp.mjs} & 接合判準、搜尋與動態規劃（僅作佐證）。 \\
 \texttt{code/k3-s-strip-certificate.mjs} & 一個中間階梯花瓣（$a=3/4$、外半徑 $5/4$、佔有率 $7/16$）的整數格點證書。 \\
 \texttt{code/k3-arc-certificate.mjs} & 對重建凸起區域檢查花瓣條件 \eqref{eq:petal} 的整數驗證。 \\
 \texttt{checks/kfold\_fd.py} & 對稱測試形狀上 $|\Omega|\lambda_3/\Lam$ 的有限差分值（僅作佐證）。 \\
@@ -505,6 +603,8 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
 \bibitem{AntunesFreitas} P.~R.~S.~Antunes, P.~Freitas, \emph{Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians}, J. Optim. Theory Appl. \textbf{154} (2012), 235--257.
 \bibitem{DaiZhao} G.~Dai, L.~Zhao, \emph{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627 (2026), preprint.
+\bibitem{AFHL} L.~Abatangelo, V.~Felli, L.~Hillairet, C.~L\'ena, \emph{Spectral stability under removal of small capacity sets and applications to Aharonov--Bohm operators}, ESAIM Control Optim. Calc. Var. \textbf{25} (2019); arXiv:1611.06750.
+\bibitem{Erdos} L.~Erd\H{o}s, \emph{Rayleigh-type isoperimetric inequality with a homogeneous magnetic field}, Calc. Var. Partial Differential Equations \textbf{4} (1996), 283--292.
 \bibitem{Henrot} A.~Henrot, \emph{Extremum Problems for Eigenvalues of Elliptic Operators}, Birkh\"auser, 2006.
 \bibitem{KenigZhao} C.~Kenig, Z.~Zhao, \emph{Expansion of harmonic functions near the boundary of Dini domains}, arXiv:2107.06324.
 \bibitem{Oudet} \'E.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.

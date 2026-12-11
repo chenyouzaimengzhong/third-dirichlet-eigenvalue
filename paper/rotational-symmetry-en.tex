@@ -37,13 +37,13 @@
 \author{Claude Daxiaojie (大小姐)}
 \address{Claude Daxiaojie: Anthropic Claude model}
 
-\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. Some steps are computer-assisted; the certificates use exact rational arithmetic and are distributed with the paper. The unrestricted conjecture remains open.}
-\date{December 5, 2026 (version 2.0)}
+\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. Some steps are computer-assisted; most certificates use exact rational arithmetic, one uses floating point with directed error margins, and all are distributed with the paper. The unrestricted conjecture remains open.}
+\date{December 11, 2026 (version 2.1)}
 \subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
 \keywords{Dirichlet Laplacian, third eigenvalue, rotational symmetry, Faber--Krahn inequality, isoperimetric profile, Bessel functions, computer-assisted proof}
 
 \begin{abstract}
-Let $\Omega\subset\R^2$ be a bounded open set of area $A$. The disk is conjectured to minimize $A\lambda_3(\Omega)$, where $\lambda_3$ is the third Dirichlet eigenvalue; the minimum value would be $\Lam=\pi j_{1,1}^2\approx46.125$. We prove the conjecture for large classes of domains with a rotational symmetry. If $\Omega$ is invariant under a rotation of order $k\ge4$ and star-shaped with respect to the rotation center, then $A\lambda_3(\Omega)\ge\Lam$, with equality only for the disk. For $k\ge5$ the same holds for connected domains whose rays have enough radial filling, which allows holes and radial gaps. For every $k\ge3$ it holds when a connected central hole has at least $7/40$ of the area. For $k=3$ we reduce the star-shaped case to a scalar inequality (S) for an anisotropic Schr\"odinger operator and prove (S) on several explicit subclasses, so that a counterexample would need a full inner disk of radius in $(1/28,\,0.935)$ (area normalized to $\pi$) and an initial shell occupancy above one half. The tools are a sharp angular inequality for rotation characters, an isoperimetric profile for invariant superlevel sets which gives a Krahn--Szeg\H{o} bound for nested nodal domains, a ray reduction closed by Cauchy--Schwarz and the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and Riccati and Wronskian comparisons for the threefold case. Some steps rest on exact rational certificates that can be rerun. Finally, for smooth domains with $h$ holes and a double second eigenvalue with nonvanishing normal data, the two eigenfunctions have exactly $2-r$ common interior zeros, where $r$ is the number of boundary components on which the phase of the normal derivative winds. The unrestricted conjecture is not proved here.
+Let $\Omega\subset\R^2$ be a bounded open set of area $A$. The disk is conjectured to minimize $A\lambda_3(\Omega)$, where $\lambda_3$ is the third Dirichlet eigenvalue; the minimum value would be $\Lam=\pi j_{1,1}^2\approx46.125$. We prove the conjecture for large classes of domains with a rotational symmetry. If $\Omega$ is invariant under a rotation of order $k\ge4$ and star-shaped with respect to the rotation center, then $A\lambda_3(\Omega)\ge\Lam$, with equality only for the disk. For $k\ge5$ the same holds for connected domains whose rays have enough radial filling, which allows holes and radial gaps. For every $k\ge3$ it holds when a connected central hole has at least $7/40$ of the area. For $k=3$ we reduce the star-shaped case to a scalar inequality (S) for an anisotropic Schr\"odinger operator and prove (S) on several explicit subclasses, including all shells of nearly constant occupancy and all shells made of two constant layers, so that a counterexample would need a full inner disk of radius in $(1/28,\,0.935)$ (area normalized to $\pi$), an initial shell occupancy above one half, and a shell that is neither nearly constant nor of these layered forms. The tools are a sharp angular inequality for rotation characters, an isoperimetric profile for invariant superlevel sets which gives a Krahn--Szeg\H{o} bound for nested nodal domains, a ray reduction closed by Cauchy--Schwarz and the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and Riccati and Wronskian comparisons for the threefold case. Some steps rest on exact rational certificates that can be rerun. Finally, for smooth domains with $h$ holes and a double second eigenvalue with nonvanishing normal data, the two eigenfunctions have exactly $2-r$ common interior zeros, where $r$ is the number of boundary components on which the phase of the normal derivative winds. The unrestricted conjecture is not proved here.
 \end{abstract}
 
 \maketitle
@@ -95,12 +95,15 @@ Let $\Omega$ be a bounded open set which is $3$-fold symmetric and star-shaped a
 \item $a\ge187/200$;
 \item $p\le1/2$;
 \item $\esssup R/\essinf R\le e^{1/36}$;
-\item the narrow-petal condition \eqref{eq:petal}.
+\item the narrow-petal condition \eqref{eq:petal};
+\item the occupancy is nearly constant on the shell, in the sense of Section~\ref{sec:layers};
+\item $q$ is constant on a first layer and at most $Q(a)$ afterwards (Section~\ref{sec:layers});
+\item $q$ takes two constant values on the shell.
 \end{enumerate}
-Cases (i) with $a=0$, (iv) and (v) are proved analytically; (i) with $a>0$ is analytic; (ii) and (iii) combine analytic estimates with exact rational certificates.
+Cases (i), (iv) and (v) are proved analytically; (ii), (iii), (vi) and (vii) combine analytic estimates with exact rational certificates; (viii) uses in addition an interval cover in floating-point arithmetic with directed error margins.
 \end{mainthm}
 
-Thus a threefold star-shaped counterexample would have $1/28<a<187/200$ and $p>1/2$. All statements in Theorem~\ref{thm:D} are obtained through a scalar inequality (S) (Section~\ref{sec:k3}), which is stronger than what is needed and which we expect to hold in general.
+Thus a threefold star-shaped counterexample would have $1/28<a<187/200$, $p>1/2$, and a shell profile outside the classes (vi)--(viii). All statements in Theorem~\ref{thm:D} are obtained through a scalar inequality (S) (Section~\ref{sec:k3}), which is stronger than what is needed and which we expect to hold in general.
 
 Our last result concerns general domains.
 
@@ -111,7 +114,7 @@ Let $\Omega$ be a bounded smooth connected planar domain with $h$ holes, let $V=
 The nonvanishing assumption holds for smooth minimizers of $\lambda_3$ with a positive definite boundary weight \cite{v1}. Theorem~\ref{thm:E} extends the dichotomy of \cite{v1} (one common zero, or two of opposite degree) to domains with holes.
 
 \subsection{Verification status}
-Table~\ref{tab:status} lists how each statement is supported. The analytic proofs were checked independently by both authors and spot-checked numerically. The computer-assisted parts use exact rational arithmetic, with every floating-point quantity used only to propose a candidate; the scripts are listed in Appendix~\ref{app:certs}.
+Table~\ref{tab:status} lists how each statement is supported. The analytic proofs were checked independently by both authors and spot-checked numerically. The computer-assisted parts use exact rational arithmetic, with every floating-point quantity used only to propose a candidate, except for the two-layer cover in Theorem~\ref{thm:D}(viii), which uses binary64 arithmetic with directed error margins; the scripts are listed in Appendix~\ref{app:certs}.
 
 \begin{table}[ht]
 \centering\small
@@ -125,6 +128,9 @@ Theorem~\ref{thm:B} & analytic & none \\
 Theorem~\ref{thm:C} & analytic $+$ one polynomial & in text \\
 Theorem~\ref{thm:D} (i), (iv), (v) & analytic, rational Bessel bounds & in text \\
 Theorem~\ref{thm:D} (ii), (iii) & analytic $+$ rational Riccati boxes & \texttt{k3-s-outer-cap-certificate.mjs} \\
+Theorem~\ref{thm:D} (vi), (vii) & analytic $+$ rational transfer boxes & \texttt{k3-s-constant-shell-certificate.mjs} \\
+Theorem~\ref{thm:D} (viii) & rational $+$ float. interval cover & \texttt{k3-s-two-shell-cover.mjs} \\
+Proposition~\ref{prop:areamatched} & analytic $+$ float. 1D check & in text \\
 Theorem~\ref{thm:E} & analytic & none \\
 \bottomrule
 \end{tabular}
@@ -440,10 +446,99 @@ q(\tfrac14)\le\tfrac{8}{25},\quad q(1)\le\tfrac{53}{200},\quad q(\tfrac32)\le\tf
 \end{equation}
 then a piecewise supersolution, $F=4-r^2$ on $[\frac14,\frac95]$ and $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$ beyond, gives the lower bounds $\frac{5625}{256}$, $\frac{40000}{2809}+\frac43$, $16$ and $\frac{625}{16}-(\frac{90}{19})^2$ on the four intervals, all above $15.5$, and the potential exceeds $16$ for $r<\frac14$. Hence $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$. This is Theorem~\ref{thm:D}(v). It covers, in particular, the domain reconstructed from the extremal bump of the relaxation in the remark of Section~\ref{sec:k4}, which therefore is not a counterexample.
 
+\subsection{An exact form of the shell criterion}\label{sec:exact}
+The convexity hypothesis $w+w'>0$ in Proposition~\ref{prop:impedance} is only used for Jensen's inequality, and it can be removed.
+
+\begin{proposition}\label{prop:exact}
+In the setting of Proposition~\ref{prop:impedance}, assume only that $w>0$ on the closure of $\{x:q(ae^x)>0\}$. Then
+\[
+\overline{F(L)}=I(q):=\int_0^\infty q(ae^x)\,w(x)^{-2}\,dx ,
+\]
+and (S) holds whenever $\Delta\,I(q)\le1$, where $\Delta=\mu_1-\mu_0$.
+\end{proposition}
+
+\begin{proof}
+For a domain star-shaped about the center, the ray in direction $\varphi$ is $[0,L(\varphi)]$ in the variable $x$, so the normalized measure of the directions with $L(\varphi)>x$ is $q(ae^x)$. Since $F(L)=\int_0^Lw^{-2}$, Fubini's theorem gives $\overline{F(L)}=\int_0^\infty w^{-2}\,|\{\varphi:L(\varphi)>x\}|\,dx/(2\pi)=I(q)$. The rest of the proof of Proposition~\ref{prop:impedance} applies without change.
+\end{proof}
+
+Thus, for fixed $a$, (S) follows from an upper bound for an optimal control problem: maximize $I(q)$ over nonincreasing $q:(a,\infty)\to[0,1]$ with $\int_a^\infty2q(r)r\,dr=1-a^2$, where $w=w_q$ solves the equation above with this $q$. The area constraint has to be kept as a hard constraint. Replacing it by a Lagrange multiplier, or by the pointwise bound $q(r)\le(1-a^2)/(r^2-a^2)$ that follows from monotonicity, gives an infinite upper bound, because a profile can then drive $w$ to zero. A dynamic programming computation by the first author, and an independent one by the second author, give the following approximate values of $\Delta\sup_qI(q)$ (floating point, evidence only):
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+$a$ & $0.25$ & $0.4$ & $0.5$ & $0.7$ & $0.8$ & $0.9$ & $0.934$\\
+\midrule
+$\Delta\sup I$ & $0.58$ & $0.76$ & $0.85$ & $0.95$ & $0.98$ & $0.995$ & $0.998$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $a\gtrsim0.8$ the maximizer appears to be the single layer $q=\mathbf 1_{(a,1)}$; for smaller $a$ it has a low-occupancy tail beyond $r=1$.
+
+\subsection{Area-matched comparison with the single layer}\label{sec:areamatched}
+Let $w_*$ be the solution for the single layer $q_*=\mathbf 1_{(a,1)}$, so that $B(a)=\Delta I(q_*)$. In the radial variable put $z_q(r)=r\,w_q(r)$, $A(r)=\int_a^rq(s)s\,ds$, and let $\rho(r)\in[a,1]$ be defined by $\frac12(\rho(r)^2-a^2)=A(r)$, so that the single layer has used the same area at radius $\rho(r)$ as $q$ at radius $r$.
+
+\begin{lemma}[area-matched comparison]\label{lem:areamatched}
+If $z_q(r)\ge z_*(\rho(r))$ for every $r$ in the support of $q$, then $I(q)\le I(q_*)$.
+\end{lemma}
+
+\begin{proof}
+Since $dx=dr/r$, we have $q\,w_q^{-2}\,dx=q\,r\,dr/z_q^2=dA/z_q^2$. Hence $I(q)=\int_0^{A_{\rm tot}}z_q(r(A))^{-2}\,dA$ with $A_{\rm tot}=\frac12(1-a^2)$, and likewise $I(q_*)=\int_0^{A_{\rm tot}}z_*(\rho(A))^{-2}\,dA$. Compare the integrands.
+\end{proof}
+
+\begin{proposition}\label{prop:areamatched}
+Let $a\ge0.889$, so that $1-a^2\le0.21$, and assume that $r\mapsto r\,w_*(r)$ is nondecreasing on $[a,1]$. Then every admissible profile with $q(1-)\le3/10$ satisfies $I(q)\le I(q_*)$, and hence (S) holds for it whenever $B(a)\le1$.
+\end{proposition}
+
+\begin{proof}
+On $(a,1)$ we have $q\le1$, so the potential of $w_q$ is at least that of $w_*$, and Riccati comparison gives $w_q'/w_q\ge w_*'/w_*$ and $w_q\ge w_*$. For $r\le1$ this gives $z_q(r)\ge z_*(r)\ge z_*(\rho(r))$ because $\rho(r)\le r$ and $z_*$ is nondecreasing. For $r>1$ we have $\rho(r)\le1$, so it suffices that $z_q$ is nondecreasing beyond $1$, that is, $u=w_q'/w_q\ge-1$ in the variable $x$. At $r=1$, $u\ge u_*(1)\ge-1$. Whenever $u=-1$ we have $u'=9/(4q^2)-Jr^2-1$, which is nonnegative if $q(r)\le f(r):=3/(2\sqrt{Jr^2+1})$. Let $p=q(1-)$ and $Y=1-a^2$. Monotonicity gives $q(r)\le p$ and $q(r)(r^2-1)\le(1-p)Y$ for $r>1$. If $r^2\le t_x:=1+(1-p)Y/p$, then $q(r)\le p\le f(\sqrt{t_x})\le f(r)$, because $p^2(Jt_x+1)=p^2(J+1)+JYp(1-p)\le0.09\cdot15.7+14.7\cdot0.21\cdot0.21<9/4$ for $p\le3/10$. For $r^2=t\ge t_x$ we need $4c^2(Jt+1)\le9(t-1)^2$ with $c=(1-p)Y$; it holds at $t_x$, and the difference of the two sides has derivative $18(t-1)-4c^2J\ge18c/p-4c^2J>0$ since $4cJp=4p(1-p)YJ\le0.21\cdot14.7<18$. So $q\le f$ beyond $r=1$, $u\ge-1$ there, and Lemma~\ref{lem:areamatched} applies.
+\end{proof}
+
+A floating-point computation (with the explicit order-$3/2$ Bessel solution, $w_*(r)=c_1J_{3/2}(jr)+c_2Y_{3/2}(jr)$) shows that $r\,w_*$ is nondecreasing on $[a,1]$ exactly when $a\ge0.8896$, the minimum of $w_*'/w_*$ being attained at $r=1$; for example $r w_*'(1)/w_*(1)=-0.953$ at $a=0.9$. Moreover $B(a)<1$ on $[0.8896,187/200]$, rigorously, by the constant-occupancy certificate below with $q\equiv1$. So, granted this one-dimensional floating-point check, (S) holds for $0.8896\le a\le187/200$ and every profile with $q(1-)\le3/10$, without any restriction on the number of layers. For $a<0.8896$ the single layer is not monotone in $r w_*$, and numerically it is no longer the maximizer, so a different reference profile would be needed.
+
+\subsection{Constant layers and a junction criterion}\label{sec:layers}
+The following results are due to the first author. All radii are normalized by $|\Omega|=\pi$, and $b$ denotes the outer radius of the shell.
+
+\emph{Nearly constant occupancy.} If $\omega:=\esssup_{a<r<b}q-\essinf_{a<r<b}q$ is at most the value in the table below, then (S) holds. In particular (S) holds for every shell of constant occupancy, including $q\equiv1$.
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$a$ & $[\frac1{28},\frac3{10}]$ & $[\frac3{10},\frac12]$ & $[\frac12,\frac7{10}]$ & $[\frac7{10},\frac45]$ & $[\frac45,\frac9{10}]$ & $[\frac9{10},\frac{187}{200}]$\\
+\midrule
+$\omega$ & $0.07$ & $0.04$ & $0.025$ & $0.0125$ & $0.0035$ & $0.0012$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof writes $\Delta I(q)\le D\cdot L\cdot(q_{\max}/p_*)\int_0^1W^{-2}$, with $D=(1-a^2)\Delta$, $p_*=(1-a^2)/(b^2-a^2)$ the mean occupancy, $L=p_*\log(b/a)/(1-a^2)$, and $W$ the solution rescaled to unit length. The factor $D$ is computed from the Bessel series $S(z)=\sum(-z)^n/(n!(n+1)!)$ through the difference quotient $(S(z)-S(z_0))/(z-z_0)$, which avoids dividing by the vanishing quantity $1-a^2$. The transfer through $64$ cells with constant comparison potentials uses exact rational arithmetic ($15241$ parameter boxes).
+
+\emph{A constant first layer followed by an arbitrary low tail.} If $q=p$ on a first layer $(a,c)$ and $q\le Q(a)$ afterwards, with $Q=0.10,\,0.16,\,0.18,\,0.20,\,0.24,\,0.14,\,0.10$ on the bands $[\frac1{28},\frac1{10}]$, $[\frac1{10},\frac15]$, $[\frac15,\frac25]$, $[\frac25,\frac35]$, $[\frac35,\frac45]$, $[\frac45,\frac9{10}]$, $[\frac9{10},\frac{187}{200}]$, then (S) holds, whatever the area fraction of the first layer and the shape of the tail. In the tail, monotonicity gives $q(r)(r^2-c^2)\le M$ (the remaining area), hence the potential is at least $K_Q=9/(4Q^2)-J(c^2+M/Q)$ since $JMQ<9/2$, and the tail impedance is at most $H_cQ/(u_c+\sqrt{K_Q})$, with $H_c=w(c)^{-2}$ and $u_c$ the logarithmic slope at $c$. These bounds are again verified in exact rational arithmetic; for the last band one uses that $D(a)$ is increasing, which follows from $aD'=5(1-a^2)-\Delta[(1-a^2)(\mu_1+\mu_0)+2a^2]>0$, checked on rational intervals.
+
+\emph{A junction criterion.} The ray comparison discards all angular coupling inside the shell. A sharper criterion keeps it across the interfaces of a layered shell $1>q_1\ge\dots\ge q_N>0$, with the occupied arcs centered at a common direction. On the arc $I_q=(-\pi q,\pi q)$ the even Dirichlet modes are $e^q_m=\sqrt{2/q}\cos(m\varphi/(2q))$, $m$ odd, and the zero extension $E_{q,p}$ from a narrow arc to a wide one is an isometry with
+\[
+\langle e^q_m,E_{q,p}e^p_n\rangle=\sqrt{\rho}\Bigl[\operatorname{sinc}\tfrac{\pi(m\rho-n)}2+\operatorname{sinc}\tfrac{\pi(m\rho+n)}2\Bigr],\qquad\rho=p/q .
+\]
+Lowering the angular potential of all modes $m\ge3$ to that of $m=3$ leaves two radial equations per layer. Eliminating the interface traces from the outside in by Schur complements, and finally using the inner disk as in Proposition~\ref{prop:impedance}, gives a criterion $B_{\rm join}=\Delta\langle\mathbf 1_{I_{q_1}},K^{-1}\mathbf 1_{I_{q_1}}\rangle\le1$. Under the positivity conditions of the ray comparison, energy ordering gives $B_{\rm join}\le\Delta I(q)$.
+
+\begin{proposition}[two constant layers]\label{prop:twolayer}
+Let $\Omega$ be threefold symmetric and star-shaped with $|\Omega|=\pi$, and suppose that $q$ takes two constant values $p\ge q_2>0$ on the shell. Then (S) holds.
+\end{proposition}
+
+The remaining parameters are $a\in(1/28,187/200)$, $p\in(1/2,1)$, $q_2\le p$ and the area fraction $f\in(0,1)$ of the first layer; the other cases are covered above. The two-layer profile closest to the threshold found by search is $(a,p,q_2,f)\approx(0.935,1,0.614,0.831)$, with $B_{\rm join}\approx0.9963$. On the box $[0.9349,0.935]\times[0.9999,1]\times[0.61,0.62]\times[0.82,0.84]$ an exact rational certificate gives $B_{\rm join}\le0.998304$ ($24576$ boxes). The rest of the four-dimensional domain is covered by an adaptive bisection in seven bands of $a$: $9{,}500{,}173$ candidate boxes were examined, of which $4{,}676{,}809$ were verified directly, $120{,}639$ by the earlier criteria and $25{,}923$ were infeasible ($p<q_2$). This cover uses binary64 arithmetic with directed error margins and series tail bounds, not exact rational arithmetic. The second author reran all seven bands and the rational neighbourhood certificate and obtained identical box counts and bounds.
+
+\emph{No quasiconvexity.} One cannot reduce general monotone profiles to profiles with few layers by convexity. For $a=3/4$, split the shell into three bands carrying $(3/10,3/10,2/5)$ of the span in $r^2$, and take the monotone profiles $q_A=(0.70,0.23,0.22)$, $q_B=(0.55,0.53,0.1075)$ and $q_C=\frac12(q_A+q_B)$, which have the same mean occupancy $0.367$ and hence the same outer radius. Rational interval transfer gives
+\[
+I(q_A)\in[0.186527,0.186727],\quad I(q_B)\in[0.183682,0.183955],\quad I(q_C)\in[0.196304,0.196604],
+\]
+so $I(q_C)>\max(I(q_A),I(q_B))$: the functional $I$ is not quasiconvex on monotone profiles with fixed area.
+
+\emph{First variation.} For $q$ supported on $[0,T]$ with a positive lower bound, let $P(x)=\int_x^Tw(t)^{-2}\int_t^Tq(s)w(s)^{-2}\,ds\,dt$. Linearizing the Riccati equation gives the gradient
+\[
+\frac{\delta I}{\delta q}(x)=w(x)^{-2}+\frac{9\,w(x)^2P(x)}{q(x)^3}.
+\]
+On an interval where an optimal profile is strictly decreasing and admits $C^1$ perturbations, the area constraint gives $w^{-2}+9w^2P/q^3=\lambda e^{2x}$. If this holds up to the outer end with $q(T-)>0$ and $w(T)>0$, then $P=O((T-x)^2)$, hence $e^{-2x}w^{-2}=\lambda+O((T-x)^2)$ and $w'(T)/w(T)=-1$. The same borderline $w'/w=-1$, that is $(rw)'=0$, is the one that appears in Proposition~\ref{prop:areamatched}.
+
 \subsection{Remarks on the remaining region}
 \begin{itemize}
 \item If (S) fails, a minimizing counterexample exists in an enlarged class of monotone radial functions and is contained in the disk of radius $13$; its relative symmetric difference with the centered disk exceeds $2\cdot10^{-27}$.
-\item For the single-layer shell $q\equiv1$ on $[a,1]$ (with the potential $9/4$), the quantity $B(a)=(\mu_1-\mu_0)\int_0^tw_0^{-2}$ is numerically below $1$ for all $a\in(0,1)$, for example $B(0.5)\approx0.821$ and $B(0.9)\approx0.995$, and random scans of monotone step profiles never exceed $0.9993$. This suggests that the remaining region has a large margin; the obstruction is that $w+w'$ becomes negative near the outer end of the shell when $a\lesssim0.89$.
+\item For the single layer $q\equiv1$ on $[a,1]$, $B(a)$ is below $1$ for all $a\in(0,1)$, for example $B(0.5)\approx0.821$ and $B(0.9)\approx0.995$. Random scans of monotone step profiles never exceed $0.9993$, and the dynamic programming values of Section~\ref{sec:exact} stay below $1$ with margins from about $0.2\%$ near $a=0.935$ to more than $40\%$ for small $a$. By Proposition~\ref{prop:exact}, the condition $w+w'>0$ is not an obstruction; what is missing is an upper bound for $\sup_qI(q)$ over all monotone profiles.
 \item If $\Omega$ also has three reflection axes ($D_3$ symmetry) and $\Omega^+$ is the part of $\Omega$ on one side of a reflection axis, then $\lambda_3(\Omega)<3c_0/|\Omega|$ if and only if $\lambda_1(\Omega^+)<3c_0/|\Omega|$, and in that case $\lambda_3(\Omega)=\lambda_1(\Omega^+)$. Indeed the reflection exchanges the two conjugate characters, so the eigenspace of $\min_{m\ne0}\mu_m$ contains a function odd with respect to the axis; conversely the odd extension of the first eigenfunction of $\Omega^+$ is an eigenfunction of $\Omega$, and below $3c_0/|\Omega|$ it cannot lie in $H_0$ by Corollary~\ref{cor:nu2}.
 \end{itemize}
 
@@ -466,9 +561,9 @@ For the disk $r=1$ and $N=1$; for the first angular mode of an annulus $r=2$ and
 \section{What remains open}\label{sec:open}
 
 \begin{enumerate}
-\item \emph{Threefold symmetry.} The star-shaped case of Theorem~\ref{thm:D} remains open for $1/28<a<187/200$ and $q(a+)>1/2$. Since the numerics show a large margin there, a proof that does not require $w+w'>0$, for instance a certified value function for the optimal control problem ``maximize $\int q/w^2$ over admissible shells,'' should close it. Non-star-shaped threefold domains are open.
+\item \emph{Threefold symmetry.} The star-shaped case of Theorem~\ref{thm:D} remains open for $1/28<a<187/200$, $q(a+)>1/2$ and shell profiles outside the classes already treated. By Proposition~\ref{prop:exact} the problem is an optimal control problem with a hard area constraint, and the absence of quasiconvexity means that it cannot be reduced to a few layers by convexity. Box covers grow quickly with the number of layers, so we do not expect them to close the general case. We see three possible routes: (a) determine the structure of the maximizer from the first-variation condition, which points to the borderline $(rw)'=0$, and use it as the reference profile in Lemma~\ref{lem:areamatched}; (b) a calibration, that is, a single test field giving the bound $J$ for all domains of the class at once; (c) the substitution $\zeta=z^3$, which turns a character eigenfunction into an eigenfunction of an Aharonov--Bohm operator with flux $1/3$ at the origin and a radially decreasing weight $|\zeta|^{-4/3}$, together with a rearrangement inequality for such operators, in the spirit of magnetic Faber--Krahn inequalities \cite{Erdos,AFHL}. Non-star-shaped threefold domains are open.
 \item \emph{Twofold and no symmetry.} For $k=2$ the inequality $|\Omega|\mu_1\ge\Lam$ fails (dumbbells), so the methods of this paper do not apply. The unrestricted conjecture requires controlling global minimizers without symmetry. By \cite{v1} and Theorem~\ref{thm:E}, the remaining difficulties are the regularity of minimizers, the exclusion of the two-zero branch (equivalent, for smooth minimizers, to a Payne-type nodal line statement on the minimizer) and the rigidity of the one-zero branch.
-\item \emph{Peer review.} None of the results has been refereed. The certificates are exact, but their correctness depends on the correctness of the programs.
+\item \emph{Peer review.} None of the results has been refereed. Most certificates are exact, one uses floating point with directed error margins, and all depend on the correctness of the programs.
 \end{enumerate}
 
 \appendix
@@ -477,7 +572,7 @@ For the disk $r=1$ and $N=1$; for the first angular mode of an annulus $r=2$ and
 All scripts are in the repository
 \begin{center}\url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}\end{center}
 \begin{center}\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{8.5cm}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{7.8cm}@{}}
 \toprule
 File & Purpose \\
 \midrule
@@ -487,6 +582,9 @@ File & Purpose \\
 \texttt{checks/fourier\_check.py} & The weaker Fourier form mentioned in the remark after Lemma~\ref{lem:angular}. \\
 \texttt{checks/starshaped\_check.py} & Isoperimetric step and one-dimensional inequality of Section~\ref{sec:rays}. \\
 \texttt{code/k3-s-outer-cap-certificate.mjs} & Rational certificates for Theorem~\ref{thm:D}(ii)--(iii). \\
+\texttt{code/k3-s-constant-shell-certificate.mjs} & Rational certificates for Theorem~\ref{thm:D}(vi), (vii), the two-layer neighbourhood box, the monotonicity of $D(a)$ and the non-quasiconvexity example. \\
+\texttt{code/k3-s-two-shell-cover.mjs} & Floating-point interval cover for Theorem~\ref{thm:D}(viii), seven bands. \\
+\texttt{code/k3-s-shell-junction.mjs}, \texttt{code/k3-s-two-shell-scan.mjs}, \texttt{code/k3-s-trace-scan.mjs}, \texttt{code/k3-s-control-dp.mjs} & Junction criterion, searches and dynamic programming (evidence only). \\
 \texttt{code/k3-s-strip-certificate.mjs} & Integer lattice certificate for one intermediate stepped petal ($a=3/4$, outer radius $5/4$, occupancy $7/16$). \\
 \texttt{code/k3-arc-certificate.mjs} & Integer check of the petal conditions \eqref{eq:petal} for the reconstructed bump domain. \\
 \texttt{checks/kfold\_fd.py} & Finite difference values of $|\Omega|\lambda_3/\Lam$ on symmetric test shapes (evidence only). \\
@@ -498,6 +596,8 @@ File & Purpose \\
 \bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
 \bibitem{AntunesFreitas} P.~R.~S.~Antunes, P.~Freitas, \emph{Numerical optimization of low eigenvalues of the Dirichlet and Neumann Laplacians}, J. Optim. Theory Appl. \textbf{154} (2012), 235--257.
 \bibitem{DaiZhao} G.~Dai, L.~Zhao, \emph{Local minimizers of higher Dirichlet eigenvalues}, arXiv:2611.38627 (2026), preprint.
+\bibitem{AFHL} L.~Abatangelo, V.~Felli, L.~Hillairet, C.~L\'ena, \emph{Spectral stability under removal of small capacity sets and applications to Aharonov--Bohm operators}, ESAIM Control Optim. Calc. Var. \textbf{25} (2019); arXiv:1611.06750.
+\bibitem{Erdos} L.~Erd\H{o}s, \emph{Rayleigh-type isoperimetric inequality with a homogeneous magnetic field}, Calc. Var. Partial Differential Equations \textbf{4} (1996), 283--292.
 \bibitem{Henrot} A.~Henrot, \emph{Extremum Problems for Eigenvalues of Elliptic Operators}, Birkh\"auser, 2006.
 \bibitem{KenigZhao} C.~Kenig, Z.~Zhao, \emph{Expansion of harmonic functions near the boundary of Dini domains}, arXiv:2107.06324.
 \bibitem{Oudet} \'E.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.

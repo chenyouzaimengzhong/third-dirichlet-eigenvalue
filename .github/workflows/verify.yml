@@ -73,3 +73,25 @@ jobs:
       - name: 定理 D(ii)(iii) 的有理數證書（約 6 分鐘）
         working-directory: code
         run: node k3-s-outer-cap-certificate.mjs
+
+  v21-certificates:
+    name: 第 2.1 版：固定佔比與兩層鄰域證書
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 近乎固定佔比（定理 D(vi)）
+        working-directory: code
+        run: node k3-s-constant-shell-certificate.mjs
+      - name: 首層接低佔比尾段，中間四帶（定理 D(vii)）
+        working-directory: code
+        run: node k3-s-constant-shell-certificate.mjs --drop
+      - name: 兩層外殼最接近門檻處的有理證書
+        working-directory: code
+        run: node k3-s-constant-shell-certificate.mjs --junction-neighborhood
+      - name: 擬凸性反例
+        working-directory: code
+        run: node k3-s-constant-shell-certificate.mjs --no-quasiconvexity

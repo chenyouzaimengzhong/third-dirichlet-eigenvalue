@@ -10,10 +10,10 @@
 
 ## 論文
 
-1. **[旋轉對稱與第三個 Dirichlet 特徵值：對稱平面區域的精確圓盤比較](paper/)**（第 2.0 版，2026-12-05）：[中文 PDF](paper/rotational-symmetry-zh.pdf) · [English PDF](paper/rotational-symmetry-en.pdf)
+1. **[旋轉對稱與第三個 Dirichlet 特徵值：對稱平面區域的精確圓盤比較](paper/)**（第 2.1 版，2026-12-11）：[中文 PDF](paper/rotational-symmetry-zh.pdf) · [English PDF](paper/rotational-symmetry-en.pdf)
 2. **[第三個 Dirichlet 特徵值與圓盤：局部極小性、平方穩定性、極小區域的結構與可認證的離散化方案](paper/)**（第 1.0 版，2026-12-04）：[中文 PDF](paper/third-eigenvalue-zh.pdf) · [English PDF](paper/third-eigenvalue-en.pdf)
 
-## 第 2.0 版的主要結果
+## 第 2.x 版的主要結果
 
 記 J = j₁,₁² ≈ 14.682，Λ = πJ ≈ 46.125（圓盤的 |Ω|λ₃）。「k 重對稱」指在繞原點旋轉 2π/k 下不變。
 
@@ -22,7 +22,8 @@
 | **定理 A**：k ≥ 4 重對稱、相對於中心星形 ⇒ \|Ω\|λ₃ ≥ Λ，等號只對圓盤。例如所有 n ≥ 4 的正 n 邊形 | 已證明（k = 4 另用 49 個整數的證書） |
 | **定理 B**：k ≥ 5 重對稱的連通區域，徑向填充率 η ≥ J/(k² − 4) ⇒ 同上（容許孔洞） | 已證明 |
 | **定理 C**：k ≥ 3 重對稱、中央孔洞面積 ≥ 7/40 ⇒ \|Ω\|λ₁ ≥ 14.7π > Λ | 已證明 |
-| **定理 D**：三重對稱星形區域在五種情形成立；反例必須有半徑介於 1/28 與 0.935 的內圓，且外殼起始佔有率 > 1/2 | 部分結果；兩種情形用精確有理數證書 |
+| **定理 D**：三重對稱星形區域在八種情形成立，包括佔比近乎固定的外殼、首層固定接低佔比尾段，以及任意兩層固定佔比的外殼（2.1 版新增）；反例必須有半徑介於 1/28 與 0.935 的內圓、外殼起始佔有率 > 1/2，且外殼不屬於這些類別 | 部分結果；精確有理數證書，兩層外殼另用浮點區間覆蓋 |
+| **2.1 版新增**：外殼判準的精確形式（不需 w + w′ > 0）、與單層外殼的等面積比較引理、擬凸性不成立的反例、一階變分給出的尾端條件 w′/w = −1 | 已證明（等面積比較的推論另需一個一維浮點檢查） |
 | **定理 E**：有 h 個孔洞的光滑區域，二重特徵空間恰有 2 − r 個共同零點 | 已證明 |
 | 三重對稱的剩餘區域、二重對稱、無對稱的一般情形 | **未解決** |
 
@@ -59,6 +60,14 @@ cd code                              # 需要 Node.js 18 以上
 node k3-arc-certificate.mjs          # 三重窄花瓣條件（整數）
 node k3-s-strip-certificate.mjs      # 一個中間花瓣的整數格點證書
 node k3-s-outer-cap-certificate.mjs  # 定理 D(ii)(iii) 的有理數證書（約 6 分鐘）
+node k3-s-constant-shell-certificate.mjs                        # 定理 D(vi) 近乎固定佔比（約 30 秒）
+node k3-s-constant-shell-certificate.mjs --drop                 # 定理 D(vii) 首層接低尾段，中間四帶
+node k3-s-constant-shell-certificate.mjs --drop-edges           # 同上，邊緣帶（較久）
+node k3-s-constant-shell-certificate.mjs --drop-high            # 同上，最高半徑帶
+node k3-s-constant-shell-certificate.mjs --junction-neighborhood # 兩層外殼最接近門檻處的有理證書
+node k3-s-constant-shell-certificate.mjs --no-quasiconvexity    # 擬凸性反例
+node k3-s-two-shell-cover.mjs 0 --robin                         # 定理 D(viii) 兩層覆蓋（浮點區間），帶 0–6
+# 帶 1、2、3、6 不加參數；帶 4、5 加 --modal；七帶合計約 17 分鐘
 cd ..
 
 # 第 1.0 版
@@ -74,9 +83,9 @@ node faber-krahn-grid.mjs 18 46125 3
 
 ## 信任範圍
 
-- 論文中的證明是濃縮版，完整論證在 [notes/研究筆記.md](notes/研究筆記.md)（中文，2026-12-05 版）。
-- 第 2.0 版的解析證明由兩個模型獨立檢查；電腦輔助部分用精確有理數運算，浮點數只用來提出候選值。證書的正確性仍依賴程式本身。
-- 第 2.0 版各結論的支持方式見論文表 1。
+- 論文中的證明是濃縮版，完整論證在 [notes/研究筆記.md](notes/研究筆記.md)（中文，2026-12-11 版）。
+- 第 2.x 版的解析證明由兩個模型獨立檢查；兩層外殼覆蓋（k3-s-two-shell-cover.mjs）使用雙精度浮點加有向誤差餘量，其餘證書使用精確有理數；電腦輔助部分用精確有理數運算，浮點數只用來提出候選值。證書的正確性仍依賴程式本身。
+- 第 2.1 版各結論的支持方式見論文表 1。
 
 ## 資料夾結構
 

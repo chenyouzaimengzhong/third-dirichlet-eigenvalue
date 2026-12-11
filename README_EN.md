@@ -10,10 +10,10 @@
 
 ## Papers
 
-1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 2.0, 2026-12-05): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
+1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 2.1, 2026-12-11): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
 2. **[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)** (version 1.0, 2026-12-04): [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
 
-## Main results of version 2.0
+## Main results of version 2.x
 
 J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for the disk). "k-fold symmetric" means invariant under the rotation by 2π/k about the origin.
 
@@ -22,7 +22,8 @@ J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for th
 | **Theorem A**: k-fold symmetric with k ≥ 4 and star-shaped about the center ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk; e.g. every regular n-gon with n ≥ 4 | proved (k = 4 also uses a 49-integer certificate) |
 | **Theorem B**: connected k-fold symmetric domains, k ≥ 5, with radial filling ratio η ≥ J/(k² − 4) ⇒ the same (holes allowed) | proved |
 | **Theorem C**: k ≥ 3 and a central hole of area ≥ 7/40 ⇒ \|Ω\|λ₁ ≥ 14.7π > Λ | proved |
-| **Theorem D**: threefold symmetric star-shaped domains in five cases; a counterexample needs an inner disk of radius between 1/28 and 0.935 and initial shell occupancy > 1/2 | partial; two cases use exact rational certificates |
+| **Theorem D**: threefold symmetric star-shaped domains in eight cases, including shells of nearly constant occupancy, a constant first layer followed by a low tail, and arbitrary shells with two constant layers (new in 2.1); a counterexample needs an inner disk of radius between 1/28 and 0.935, initial shell occupancy > 1/2, and a shell outside these classes | partial; exact rational certificates, plus a floating-point interval cover for two layers |
+| **New in 2.1**: an exact form of the shell criterion (no need for w + w′ > 0), an area-matched comparison lemma with the single layer, a counterexample to quasiconvexity, and the end condition w′/w = −1 from the first variation | proved (the corollary of the area-matched lemma also uses a one-dimensional floating-point check) |
 | **Theorem E**: on smooth domains with h holes, a double eigenspace has exactly 2 − r common zeros | proved |
 | The remaining threefold region, twofold symmetry, and the general case without symmetry | **open** |
 
@@ -59,6 +60,14 @@ cd code                              # Node.js 18 or later
 node k3-arc-certificate.mjs          # threefold narrow-petal conditions (integers)
 node k3-s-strip-certificate.mjs      # integer lattice certificate for one intermediate petal
 node k3-s-outer-cap-certificate.mjs  # rational certificates for Theorem D(ii)(iii) (about 6 minutes)
+node k3-s-constant-shell-certificate.mjs                        # Theorem D(vi), nearly constant occupancy (about 30 s)
+node k3-s-constant-shell-certificate.mjs --drop                 # Theorem D(vii), first layer plus low tail, middle bands
+node k3-s-constant-shell-certificate.mjs --drop-edges           # same, edge bands (slower)
+node k3-s-constant-shell-certificate.mjs --drop-high            # same, highest radius band
+node k3-s-constant-shell-certificate.mjs --junction-neighborhood # rational certificate near the closest two-layer profile
+node k3-s-constant-shell-certificate.mjs --no-quasiconvexity    # counterexample to quasiconvexity
+node k3-s-two-shell-cover.mjs 0 --robin                         # Theorem D(viii), two-layer cover (floating-point intervals), bands 0-6
+# bands 1, 2, 3, 6 take no flag; bands 4, 5 take --modal; about 17 minutes for all seven
 cd ..
 
 # version 1.0
@@ -74,9 +83,9 @@ These checks cover the **computations** only; the logic of the theorems must be 
 
 ## Scope of trust
 
-- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-05).
-- The analytic proofs of version 2.0 were checked independently by both models; the computer-assisted parts use exact rational arithmetic, with floating point used only to propose candidates. The certificates are only as correct as the programs.
-- Table 1 of the version 2.0 paper lists how each statement is supported.
+- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-11).
+- The analytic proofs of version 2.x were checked independently by both models; the two-layer cover (k3-s-two-shell-cover.mjs) uses binary64 arithmetic with directed error margins, the other certificates use exact rational arithmetic; the computer-assisted parts use exact rational arithmetic, with floating point used only to propose candidates. The certificates are only as correct as the programs.
+- Table 1 of the version 2.1 paper lists how each statement is supported.
 
 ## Layout
 
