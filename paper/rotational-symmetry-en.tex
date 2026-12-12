@@ -37,13 +37,13 @@
 \author{Claude Daxiaojie (大小姐)}
 \address{Claude Daxiaojie: Anthropic Claude model}
 
-\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. Some steps are computer-assisted; most certificates use exact rational arithmetic, one uses floating point with directed error margins, and all are distributed with the paper. The unrestricted conjecture remains open.}
-\date{December 11, 2026 (version 2.1)}
+\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. Theorem~D is computer-assisted; its certificates use exact integer interval arithmetic and have been rerun by both authors but not checked by independent experts. Some partial results use floating point with directed error margins. All programs are distributed with the paper. The unrestricted conjecture remains open.}
+\date{December 12, 2026 (version 3.0)}
 \subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
 \keywords{Dirichlet Laplacian, third eigenvalue, rotational symmetry, Faber--Krahn inequality, isoperimetric profile, Bessel functions, computer-assisted proof}
 
 \begin{abstract}
-Let $\Omega\subset\R^2$ be a bounded open set of area $A$. The disk is conjectured to minimize $A\lambda_3(\Omega)$, where $\lambda_3$ is the third Dirichlet eigenvalue; the minimum value would be $\Lam=\pi j_{1,1}^2\approx46.125$. We prove the conjecture for large classes of domains with a rotational symmetry. If $\Omega$ is invariant under a rotation of order $k\ge4$ and star-shaped with respect to the rotation center, then $A\lambda_3(\Omega)\ge\Lam$, with equality only for the disk. For $k\ge5$ the same holds for connected domains whose rays have enough radial filling, which allows holes and radial gaps. For every $k\ge3$ it holds when a connected central hole has at least $7/40$ of the area. For $k=3$ we reduce the star-shaped case to a scalar inequality (S) for an anisotropic Schr\"odinger operator and prove (S) on several explicit subclasses, including all shells of nearly constant occupancy and all shells made of two constant layers, so that a counterexample would need a full inner disk of radius in $(1/28,\,0.935)$ (area normalized to $\pi$), an initial shell occupancy above one half, and a shell that is neither nearly constant nor of these layered forms. The tools are a sharp angular inequality for rotation characters, an isoperimetric profile for invariant superlevel sets which gives a Krahn--Szeg\H{o} bound for nested nodal domains, a ray reduction closed by Cauchy--Schwarz and the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and Riccati and Wronskian comparisons for the threefold case. Some steps rest on exact rational certificates that can be rerun. Finally, for smooth domains with $h$ holes and a double second eigenvalue with nonvanishing normal data, the two eigenfunctions have exactly $2-r$ common interior zeros, where $r$ is the number of boundary components on which the phase of the normal derivative winds. The unrestricted conjecture is not proved here.
+Let $\Omega\subset\R^2$ be a bounded open set of area $A$. The disk is conjectured to minimize $A\lambda_3(\Omega)$, where $\lambda_3$ is the third Dirichlet eigenvalue; the minimum value would be $\Lam=\pi j_{1,1}^2\approx46.125$. We prove the conjecture for every bounded open set invariant under a rotation by $2\pi/3$, with equality only for the disk up to a set of zero capacity; connected such sets even satisfy $A\lambda_2\ge\Lam$. This proof is computer-assisted. It reduces the problem to a scalar inequality (S) for an anisotropic Schr\"odinger operator, rewrites (S) in the \emph{area radius}, in which the shape of the domain enters only through two scalar functions, and closes it by a calibration with two explicit barrier functions, one for the angular mean and one for the remainder. The resulting polynomial inequalities are certified in exact integer interval arithmetic. We also prove, analytically up to a small integer certificate, the conjecture for domains with a rotational symmetry of order $k\ge4$ that are star-shaped about the center, for $k\ge5$ under a radial filling condition that allows holes, and for every $k\ge3$ when a central hole has at least $7/40$ of the area. The tools include a sharp angular inequality for rotation characters, a Krahn--Szeg\H{o} bound for nested nodal domains, a ray reduction closed by the isoperimetric inequality for a polar curve, and a radial Bessel gap. Finally, for smooth domains with $h$ holes and a double second eigenvalue with nonvanishing normal data, the two eigenfunctions have exactly $2-r$ common interior zeros, where $r$ is the number of boundary components on which the phase of the normal derivative winds. The conjecture without symmetry remains open.
 \end{abstract}
 
 \maketitle
@@ -89,21 +89,14 @@ Let $\Omega$ be a bounded connected open set which is $k$-fold symmetric with $k
 \end{mainthm}
 
 \begin{mainthm}[threefold symmetry]\label{thm:D}
-Let $\Omega$ be a bounded open set which is $3$-fold symmetric and star-shaped about the center, normalized to $|\Omega|=\pi$. Let $a=\essinf R$ be the radius of the largest centered disk in $\Omega$ ($R$ is the radial function) and let $p=q(a+)$, where $q(r)$ is the fraction of the circle $\{|x|=r\}$ contained in $\Omega$. Then $|\Omega|\lambda_3(\Omega)\ge\Lam$ in each of the following cases:
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $a\le1/28$ (including $a=0$);
-\item $a\ge187/200$;
-\item $p\le1/2$;
-\item $\esssup R/\essinf R\le e^{1/36}$;
-\item the narrow-petal condition \eqref{eq:petal};
-\item the occupancy is nearly constant on the shell, in the sense of Section~\ref{sec:layers};
-\item $q$ is constant on a first layer and at most $Q(a)$ afterwards (Section~\ref{sec:layers});
-\item $q$ takes two constant values on the shell.
-\end{enumerate}
-Cases (i), (iv) and (v) are proved analytically; (ii), (iii), (vi) and (vii) combine analytic estimates with exact rational certificates; (viii) uses in addition an interval cover in floating-point arithmetic with directed error margins.
+Let $\Omega\subset\R^2$ be a bounded open set invariant under the rotation by $2\pi/3$ about some point. Then
+\[
+|\Omega|\,\lambda_3(\Omega)\ \ge\ \Lam ,
+\]
+with equality if and only if $\Omega$ is a disk up to a set of zero capacity. If $\Omega$ is moreover connected, then even $|\Omega|\lambda_2(\Omega)\ge\Lam$. The proof is computer-assisted: it reduces the statement to the positivity of explicit polynomials in three variables, which is certified in exact integer interval arithmetic.
 \end{mainthm}
 
-Thus a threefold star-shaped counterexample would have $1/28<a<187/200$, $p>1/2$, and a shell profile outside the classes (vi)--(viii). All statements in Theorem~\ref{thm:D} are obtained through a scalar inequality (S) (Section~\ref{sec:k3}), which is stronger than what is needed and which we expect to hold in general.
+No star-shapedness or other geometric assumption is made. Since a $k$-fold symmetric set is $3$-fold symmetric when $3\mid k$, the theorem covers all $k$ divisible by $3$. The proof uses the scalar inequality (S) of Section~\ref{sec:k3} and a calibration by two explicit barrier functions in the \emph{area radius} $t$, defined by $\pi t^2=$ the area of $\Omega$ inside the circle of radius $r$. In this variable the shape of the domain enters only through two scalar functions, so a single certificate covers all domains at once. Before this proof we had obtained (S) for several subclasses of star-shaped domains by other means; these are recorded in Section~\ref{sec:earlier}.
 
 Our last result concerns general domains.
 
@@ -114,11 +107,11 @@ Let $\Omega$ be a bounded smooth connected planar domain with $h$ holes, let $V=
 The nonvanishing assumption holds for smooth minimizers of $\lambda_3$ with a positive definite boundary weight \cite{v1}. Theorem~\ref{thm:E} extends the dichotomy of \cite{v1} (one common zero, or two of opposite degree) to domains with holes.
 
 \subsection{Verification status}
-Table~\ref{tab:status} lists how each statement is supported. The analytic proofs were checked independently by both authors and spot-checked numerically. The computer-assisted parts use exact rational arithmetic, with every floating-point quantity used only to propose a candidate, except for the two-layer cover in Theorem~\ref{thm:D}(viii), which uses binary64 arithmetic with directed error margins; the scripts are listed in Appendix~\ref{app:certs}.
+Table~\ref{tab:status} lists how each statement is supported. The analytic proofs were checked independently by both authors and spot-checked numerically. For Theorem~\ref{thm:D} the second author checked the reduction, the angular bounds, the two-mode identity and the derivative formulas of the barriers (the latter symbolically), and reran all certificates with identical results; the certificate programs themselves have not been audited line by line. The computer-assisted parts use exact rational arithmetic, with every floating-point quantity used only to propose a candidate, except for the two-layer cover in Proposition~\ref{prop:Dold}(viii), which uses binary64 arithmetic with directed error margins; the scripts are listed in Appendix~\ref{app:certs}.
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
 \toprule
 Statement & Method & Certificate \\
 \midrule
@@ -126,10 +119,12 @@ Theorem~\ref{thm:A}, $k\ge5$ & analytic & none \\
 Theorem~\ref{thm:A}, $k=4$ & analytic $+$ 49 integers & \texttt{check\_k4.py} \\
 Theorem~\ref{thm:B} & analytic & none \\
 Theorem~\ref{thm:C} & analytic $+$ one polynomial & in text \\
-Theorem~\ref{thm:D} (i), (iv), (v) & analytic, rational Bessel bounds & in text \\
-Theorem~\ref{thm:D} (ii), (iii) & analytic $+$ rational Riccati boxes & \texttt{k3-s-outer-cap-certificate.mjs} \\
-Theorem~\ref{thm:D} (vi), (vii) & analytic $+$ rational transfer boxes & \texttt{k3-s-constant-shell-certificate.mjs} \\
-Theorem~\ref{thm:D} (viii) & rational $+$ float. interval cover & \texttt{k3-s-two-shell-cover.mjs} \\
+Theorem~\ref{thm:D} & analytic reduction $+$ integer interval certificate & \texttt{k3-s-universal-two-mode.mjs} \\
+Theorem~\ref{thm:D}, star-shaped (second proof) & analytic $+$ integer cell certificate & \texttt{k3-s-area-barrier.mjs} \\
+Proposition~\ref{prop:Dold} (i), (iv), (v) & analytic, rational Bessel bounds & in text \\
+Proposition~\ref{prop:Dold} (ii), (iii) & analytic $+$ rational Riccati boxes & \texttt{k3-s-outer-cap-certificate.mjs} \\
+Proposition~\ref{prop:Dold} (vi), (vii) & analytic $+$ rational transfer boxes & \texttt{k3-s-constant-shell-certificate.mjs} \\
+Proposition~\ref{prop:Dold} (viii) & rational $+$ float. interval cover & \texttt{k3-s-two-shell-cover.mjs} \\
 Proposition~\ref{prop:areamatched} & analytic $+$ float. 1D check & in text \\
 Theorem~\ref{thm:E} & analytic & none \\
 \bottomrule
@@ -372,6 +367,92 @@ On full circles Lemma~\ref{lem:angular} with $k=3$ gives $\int|w_\theta|^2\ge\fr
 
 We call the inequality $\Lam_S(\Omega)\ge J$ \emph{(S)}. Three-fold circular symmetrization (P\'olya's circular symmetrization in the variable $\varphi$, see \cite{PolyaSzego}) decreases the numerator, keeps $q$ and the denominator, so it suffices to prove (S) for radial functions $R$ that are even and nonincreasing on each half period. Numerical finite element computations on many shapes (triangles, wavy domains, thin bumps, petals) give values of $\Lam_S$ above $J$ in all cases, with the smallest relative margin about $0.5\%$ on thin bumps of the disk.
 
+\begin{remark}\label{rem:Sgeneral}
+The proof of Proposition~\ref{prop:S} uses only that, on a circle with occupancy $q<1$, the occupied part of one period of length $2\pi/3$ has total length $2\pi q/3$, so that every occupied arc is at most that long. It therefore holds for every bounded connected open set invariant under the rotation by $2\pi/3$, with $q(r)$ the occupancy of the circle of radius $r$ and $\Lam_S$ defined by the same quotient over finite-energy functions vanishing outside $\Omega$.
+\end{remark}
+
+\subsection{The area radius}\label{sec:arearadius}
+The following subsections give a complete proof of Theorem~\ref{thm:D}. It is due to the first author; the second author checked the derivations and reran the certificates. Let $\Omega$ be bounded, open, connected and invariant under the rotation by $2\pi/3$, with $|\Omega|=\pi$. On occupied radii put
+\[
+t(r)^2=\int_0^r2s\,q(s)\,ds,\qquad d=\frac tr,\qquad k=\frac{dr}{dt}=\frac dq,\qquad \xi=k-d,\qquad z=Jt^2 .
+\]
+Then $t$ runs through a subinterval of $[0,1]$, whatever the shape of $\Omega$, and with a prime denoting $d/dt$,
+\[
+0<d\le1,\qquad \xi\ge0,\qquad t\,d'=d\,(1-kd),
+\]
+with $\xi=0$ exactly on full circles. For a test function $h$ of (S) put $v=\sqrt r\,h$, and write $\langle\cdot\rangle$ for the normalized average over $\varphi\in[0,2\pi)$, $N=\langle|v|^2\rangle$ and $m=\langle v\rangle$. An integration by parts in $r$ shows that the (S)-energy minus $J$ times the mass equals
+\[
+\int\Bigl[\langle|v_r|^2\rangle+\frac{5\langle|v_\varphi|^2\rangle+q^{-2}N-N/4}{r^2}-JN\Bigr]dr .
+\]
+In the variable $t$ one has $q^{-2}r^{-2}=k^2/t^2$ and $r^{-2}=d^2/t^2$, so the shape of $\Omega$ enters only through $k$ and $d$.
+
+\begin{lemma}[angular bounds with the mean]\label{lem:angmean}
+Let $n=|m|^2/(qN)\in[0,1]$. Then $5\langle|v_\varphi|^2\rangle+q^{-2}N\ge c(n)\,q^{-2}N$, where $c(n)=\max(9/4,\,6-5n)$ if $q<1$ and $c(n)=6-5n$ if $q=1$.
+\end{lemma}
+
+\begin{proof}
+Concatenate the occupied arcs of one period of $\varphi$ into an interval of length $2\pi q$; the concatenated function vanishes at the junctions. The Dirichlet Poincaré inequality gives $\langle|v_\varphi|^2\rangle\ge N/(4q^2)$, and the periodic Poincaré inequality applied to $v$ minus its mean $m/q$ over the arcs gives $\langle|v_\varphi|^2\rangle\ge(N-|m|^2/q)/q^2$. On a full circle only the second bound is available.
+\end{proof}
+
+\begin{lemma}[two-mode completion of squares]\label{lem:twomode}
+Let $p$ and $b$ be locally absolutely continuous functions of $r$, except that $b$ may have downward jumps, and put $P=tp$, $B=tb$. For a constant $c$ let
+\[
+\mathcal H_c=k\Bigl(ck^2-\frac{d^2}4-z-P^2\Bigr)-t^2p',\qquad
+\mathcal B_c=k\Bigl(ck^2-\frac{d^2}4-z-B^2\Bigr)+\xi(P-B)^2-t^2b' .
+\]
+Then, for test functions supported away from $r=0$ and from the outer end, the shifted energy is at least
+\[
+\int\bigl[(1-qn)\mathcal H_{c(n)}+qn\,\mathcal B_{c(n)}\bigr]\frac{N}{t^2}\,dt
+\]
+plus the nonnegative quantity $\int\langle|v_r-pv+(p-b)m\chi|^2\rangle\,dr$, where $\chi$ is the indicator of the occupied set.
+\end{lemma}
+
+\begin{proof}
+Expand the square. Since $v=0$ off the occupied set, $\langle\chi v_r\rangle=m_r$ and $\langle\chi\rangle=q$, and the cross terms are $-pN_r+(p-b)(|m|^2)_r$. After an integration by parts (a downward jump of $b$ contributes a nonnegative boundary term) the remainder per unit $N$ is $(1-qn)(V-J-p_r-p^2)+qn\,(V-J-b_r-b^2+(1-q)(p-b)^2)$, where $V$ is the angular potential and we used $2p(p-b)-q(p-b)^2=p^2-b^2+(1-q)(p-b)^2$. Multiplying by $kt^2$ and using $k(1-q)=\xi$ gives the stated form.
+\end{proof}
+
+Since $c(n)$ enters $(1-qn)\mathcal H+qn\mathcal B$ only through $c(n)k^3$, the integrand is affine in $n$ on $[0,3/4]$ and on $[3/4,1]$. Hence (S) follows from the pointwise conditions, for all $z\in(0,J)$, $d\in(0,1]$, $\xi\ge0$:
+\begin{equation}\label{eq:twomodecrit}
+\mathcal H_6\ge0,\qquad \mathcal B_1\big|_{\xi=0}\ge0,\qquad (k-nd)\,\mathcal H_{9/4}+nd\,\mathcal B_{9/4}\ge0\quad(n=\tfrac34,1).
+\end{equation}
+
+\subsection{Explicit barriers and the certificate}\label{sec:barriers}
+Let $M_\nu(x)=\frac12+\sqrt x\,J_\nu'(\sqrt x)/J_\nu(\sqrt x)$, so that $M_\nu(Jr^2)/r$ is the logarithmic derivative of $\sqrt r\,J_\nu(jr)$ plus $1/(2r)$. The low-mode barrier is $B=FA$ with $A=M_1(z)$, $F=1+\gamma(1-d^2)$, where $\gamma=0$ for $z<14.1$ and $\gamma=7/50$ for $z\ge14.1$; at the switch $A<-48$, so $b$ jumps downward. The high-mode barrier is $P=\max(P_0,P_D)$, where $P_D=d\,M_{\sqrt6}(z/d^2)$ (used when $z/d^2\le24$) and
+\[
+C=\tfrac{43}{20}+\tfrac{19}{10}d,\quad L=3\sqrt{3C},\quad u=z/L,\quad W=\frac{L}{2-u},\quad P_0=(1-u)\sqrt W .
+\]
+One checks $W=z+P_0^2$, $2z\,\partial_zP_0-P_0=-2W^{3/2}/L$ and $\partial_dP_0=\frac{19}{20C}\,W^{3/2}/L$, so $t^2p'$ is explicit; on the branch $P_D$ the Bessel equation gives $t^2p'=k(23d^2/4-z-P^2)$, and then $\mathcal H_6=12d^2\xi+18d\xi^2+6\xi^3\ge0$. With these choices every condition in \eqref{eq:twomodecrit} becomes a polynomial in $\xi$ of degree at most four with a positive leading coefficient, whose coefficients are explicit functions of $(z,d)$. Near the pole of $A$ at $z=J$ one multiplies by powers of $s=(-A)^{-1/2}$.
+
+The script \texttt{k3-s-universal-two-mode.mjs} covers $z\in[0,J)$, $d\in(0,1]$ by boxes, bounds $M_\nu$ by alternating Bessel series with exact integer arithmetic (denominators $2^{96}$ or $2^{128}$), and proves positivity of the polynomials in $\xi\in[0,\infty)$ through the substitution $\xi=y/(1-y)$ and Bernstein coefficients with de Casteljau subdivision. It accepts $101{,}443+1{,}156+584=103{,}183$ boxes, and a second run with different subdivision and precision accepts $109{,}079$ boxes. It also certifies $14.1<J<14.682$, $M_1(14.1)<-48$, $M_1(14.6)<-300$, $J_{\sqrt6}(\sqrt{24})>0$ and $M_{\sqrt6}(24)<-5$. A separate script compares the expanded polynomials with the unexpanded expressions at $1{,}760$ points.
+
+\subsection{A separate proof for star-shaped domains}\label{sec:starbarrier}
+For star-shaped domains the first author also gives a simpler barrier proof. If $\Omega$ is star-shaped and contains the disk of radius $a$, then $q$ is nonincreasing, $t=r$ on $[0,a]$, and $q r^2\le t^2\le r^2$ gives $k\ge1$ and $1/k\le d\le1$. With $P=v_r/v$ for the shell solution, $P'=k[(9k^2-d^2)/(4t^2)-J-P^2]$ and $\int q\,w^{-2}\,dx=\int_a^1d\,v^{-2}\,dt$. A piecewise linear $p$ with $p'\le k((9k^2-1)/(4t^2)-J-p^2)$ for all $k\ge1$ gives $P\ge p$, and a piecewise linear $g>0$ with $g(1)=0$ makes $W=d^{3/4}/(v^2(P-p+1/g))$ satisfy $W'+d/v^2\le0$. Hence $\int q\,w^{-2}\le1/(a(\beta_1(a)-p(a)+1/g(a)))$ and Proposition~\ref{prop:exact} applies once $g(a)(p(a)-\beta_0(a))<1$, where $\beta_i=(\mu_i+1/2)/a$. The sufficient cellwise inequality is a cubic in $k$ whose supremum over $k\ge1$ is explicit. The script \texttt{k3-s-area-barrier.mjs} verifies it on $1{,}634{,}500$ cells for $1/28\le a\le197/200$ (a refined run uses $3{,}524{,}236$ cells); the largest value of $g(a)(p(a)-\beta_0(a))$ is $0.999950$.
+
+\subsection{Proof of Theorem~\ref{thm:D}}\label{sec:proofD}
+Let $\Omega$ be connected. The conditions \eqref{eq:twomodecrit} hold by the certificate, so Lemmas~\ref{lem:angmean} and~\ref{lem:twomode} give (S) for compactly supported test functions; a radial cutoff near the center (controlled by the finite integral $\int|h|^2\,dr\,d\varphi/r$) and approximation extend it to all finite-energy functions. By Remark~\ref{rem:Sgeneral} and Proposition~\ref{prop:S}, every nontrivial character satisfies $|\Omega|\mu_m\ge\Lam$, and Corollary~\ref{cor:nu2} gives $|\Omega|\nu_2\ge3c_0>\Lam$. Since $\lambda_1$ is simple, the eigenspace of $\lambda_2$ lies in a nontrivial character or in $H_0$ above $\lambda_1$, so $|\Omega|\lambda_2(\Omega)\ge\Lam$, and a fortiori $|\Omega|\lambda_3\ge\Lam$.
+
+If $\Omega$ is not connected, the rotation permutes its components: orbits of three congruent components, each of area at most $|\Omega|/3$, whose first eigenvalues exceed $3c_0/|\Omega|>\Lam/|\Omega|$; and invariant components, each of which contributes at most one eigenvalue below $\Lam/|\Omega|$ by the connected case. Three eigenvalues at most $\Lam/|\Omega|$ would require three components $\Omega_i$ with $\lambda_1(\Omega_i)|\Omega_i|\ge c_0$, hence total area at least $3c_0|\Omega|/\Lam>|\Omega|$, a contradiction.
+
+In the equality case the square in Lemma~\ref{lem:twomode} and the nonnegative remainders vanish; the remainders are strictly positive wherever $q<1$ on a set of positive measure, and for full circles with a hole at the center, so $\Omega$ is a disk up to a set of measure zero, hence $\Omega\subset D$ for a disk $D$ of the same area, and the spectral gap argument of Section~\ref{sec:rays} shows that $D\setminus\Omega$ has zero capacity.
+
+\subsection{Earlier partial results}\label{sec:earlier}
+The rest of this section records the partial results obtained before the proof above. They are not needed for Theorem~\ref{thm:D}, but several of them are analytic or use exact rational certificates and give independent proofs for subclasses of star-shaped domains.
+
+\begin{proposition}\label{prop:Dold}
+Let $\Omega$ be threefold symmetric and star-shaped about the center, with $|\Omega|=\pi$, let $a$ be the radius of the largest centered disk in $\Omega$ and $p=q(a+)$. Then (S) holds in each of the following cases:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a\le1/28$ (including $a=0$);
+\item $a\ge187/200$;
+\item $p\le1/2$;
+\item $\esssup R/\essinf R\le e^{1/36}$;
+\item the narrow-petal condition \eqref{eq:petal};
+\item the occupancy is nearly constant on the shell, in the sense of Section~\ref{sec:layers};
+\item $q$ is constant on a first layer and at most $Q(a)$ afterwards (Section~\ref{sec:layers});
+\item $q$ takes two constant values on the shell.
+\end{enumerate}
+Cases (i), (iv) and (v) are proved analytically; (ii), (iii), (vi) and (vii) combine analytic estimates with exact rational certificates; (viii) uses in addition an interval cover in floating-point arithmetic with directed error margins.
+\end{proposition}
+
 \subsection{No full inner disk}
 
 \begin{proposition}\label{prop:a0}
@@ -429,11 +510,11 @@ Drop the angular energy in the shell except for the arc Poincaré inequality. On
 
 The hypothesis of Proposition~\ref{prop:impedance} is verified in the following ranges.
 \begin{itemize}
-\item If $\esssup R/\essinf R\le e^{1/36}$, the shell is short. The proof of Proposition~\ref{prop:impedance} works verbatim with $9/(4q^2)$ replaced by its lower bound $1$, and then the potential $1-Ja^2e^{2x}$ lies in $(-15,0)$ on $[0,1/36]$ because $a\ge e^{-1/36}$. With the rational bound $\mu_1>-11/20$ (from truncated alternating Bessel series), the solution $w_0$ with initial slope $-11/20$ satisfies $w_0\ge1-\frac{11}{20}x-\frac{15}{2}x^2$ and $w_0'\ge-\frac{11}{20}-15x$, so $w_0+w_0'>0$, and $w=w_0+(\mu_1+\frac{11}{20})\Psi$ with $\Psi>0$, $\Psi'>0$ inherits both positivity properties. This is Theorem~\ref{thm:D}(iv); it uses only $q\le1$.
+\item If $\esssup R/\essinf R\le e^{1/36}$, the shell is short. The proof of Proposition~\ref{prop:impedance} works verbatim with $9/(4q^2)$ replaced by its lower bound $1$, and then the potential $1-Ja^2e^{2x}$ lies in $(-15,0)$ on $[0,1/36]$ because $a\ge e^{-1/36}$. With the rational bound $\mu_1>-11/20$ (from truncated alternating Bessel series), the solution $w_0$ with initial slope $-11/20$ satisfies $w_0\ge1-\frac{11}{20}x-\frac{15}{2}x^2$ and $w_0'\ge-\frac{11}{20}-15x$, so $w_0+w_0'>0$, and $w=w_0+(\mu_1+\frac{11}{20})\Psi$ with $\Psi>0$, $\Psi'>0$ inherits both positivity properties. This is Proposition~\ref{prop:Dold}(iv); it uses only $q\le1$.
 \item If $a\ge197/200$, monotonicity and area give $q(r)(r^2-a^2)\le1-a^2$, so the potential is bounded below by an explicit function; its negative part has integral less than $201/500$ over the relevant interval, which gives $w+w'>0$ there, and beyond it the potential exceeds one, so $w+w'$ stays positive.
 \item For $187/200\le a<197/200$, and for $p\le1/2$ with $77/100\le a<187/200$, the hypothesis can fail on parts of the shell, and the proof replaces Jensen by a tangent-line upper bound for $F$ at the unit circle, which only requires $\int_1^y(1-e^{-2Z(s)})\,ds\ge-\frac12(1-a)^3$ with $Z(y)=\log(\sqrt y\,w(\sqrt y)/w(1))$, together with a refined allocation of the shell area on two checkpoint circles. These conditions are verified by linear Riccati subsolutions on a mesh of width $1/1000$ in $(r/a)^2$, over boxes in $(a,q(\rho-),q(1-))$, in exact rational arithmetic. For $p\le1/2$ and $1/4\le a\le77/100$, Proposition~\ref{prop:interface} is checked on $13$ rational intervals of $a$ with rational lower bounds for $\mu_0,\mu_1$ from truncated alternating Bessel series.
 \end{itemize}
-The certificate script \texttt{k3-s-outer-cap-certificate.mjs} runs in about six minutes and checks $70$ interface intervals, $155$ Riccati intervals, $2200$ unit-circle split boxes, $4695$ two-checkpoint boxes and $479$ half-occupancy boxes. Together with Corollary~\ref{cor:smalla} and Proposition~\ref{prop:a0} this proves Theorem~\ref{thm:D}(i)--(iv).
+The certificate script \texttt{k3-s-outer-cap-certificate.mjs} runs in about six minutes and checks $70$ interface intervals, $155$ Riccati intervals, $2200$ unit-circle split boxes, $4695$ two-checkpoint boxes and $479$ half-occupancy boxes. Together with Corollary~\ref{cor:smalla} and Proposition~\ref{prop:a0} this proves Proposition~\ref{prop:Dold}(i)--(iv).
 
 \subsection{Narrow petals}
 Working directly with the eigenvalue problem, Lemma~\ref{lem:angular} on full circles and the arc Poincaré inequality on partial circles give, for $G(r)^2=\int|w(r,\theta)|^2d\theta$,
@@ -444,7 +525,7 @@ with radii measured in units of the radius of the disk of the same area. If
 \begin{equation}\label{eq:petal}
 q(\tfrac14)\le\tfrac{8}{25},\quad q(1)\le\tfrac{53}{200},\quad q(\tfrac32)\le\tfrac14,\quad r\,q(r)\le\tfrac{6}{25}\ (r\ge\tfrac95),
 \end{equation}
-then a piecewise supersolution, $F=4-r^2$ on $[\frac14,\frac95]$ and $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$ beyond, gives the lower bounds $\frac{5625}{256}$, $\frac{40000}{2809}+\frac43$, $16$ and $\frac{625}{16}-(\frac{90}{19})^2$ on the four intervals, all above $15.5$, and the potential exceeds $16$ for $r<\frac14$. Hence $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$. This is Theorem~\ref{thm:D}(v). It covers, in particular, the domain reconstructed from the extremal bump of the relaxation in the remark of Section~\ref{sec:k4}, which therefore is not a counterexample.
+then a piecewise supersolution, $F=4-r^2$ on $[\frac14,\frac95]$ and $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$ beyond, gives the lower bounds $\frac{5625}{256}$, $\frac{40000}{2809}+\frac43$, $16$ and $\frac{625}{16}-(\frac{90}{19})^2$ on the four intervals, all above $15.5$, and the potential exceeds $16$ for $r<\frac14$. Hence $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$. This is Proposition~\ref{prop:Dold}(v). It covers, in particular, the domain reconstructed from the extremal bump of the relaxation in the remark of Section~\ref{sec:k4}, which therefore is not a counterexample.
 
 \subsection{An exact form of the shell criterion}\label{sec:exact}
 The convexity hypothesis $w+w'>0$ in Proposition~\ref{prop:impedance} is only used for Jensen's inequality, and it can be removed.
@@ -535,10 +616,9 @@ so $I(q_C)>\max(I(q_A),I(q_B))$: the functional $I$ is not quasiconvex on monoto
 \]
 On an interval where an optimal profile is strictly decreasing and admits $C^1$ perturbations, the area constraint gives $w^{-2}+9w^2P/q^3=\lambda e^{2x}$. If this holds up to the outer end with $q(T-)>0$ and $w(T)>0$, then $P=O((T-x)^2)$, hence $e^{-2x}w^{-2}=\lambda+O((T-x)^2)$ and $w'(T)/w(T)=-1$. The same borderline $w'/w=-1$, that is $(rw)'=0$, is the one that appears in Proposition~\ref{prop:areamatched}.
 
-\subsection{Remarks on the remaining region}
+\subsection{Further remarks}
 \begin{itemize}
-\item If (S) fails, a minimizing counterexample exists in an enlarged class of monotone radial functions and is contained in the disk of radius $13$; its relative symmetric difference with the centered disk exceeds $2\cdot10^{-27}$.
-\item For the single layer $q\equiv1$ on $[a,1]$, $B(a)$ is below $1$ for all $a\in(0,1)$, for example $B(0.5)\approx0.821$ and $B(0.9)\approx0.995$. Random scans of monotone step profiles never exceed $0.9993$, and the dynamic programming values of Section~\ref{sec:exact} stay below $1$ with margins from about $0.2\%$ near $a=0.935$ to more than $40\%$ for small $a$. By Proposition~\ref{prop:exact}, the condition $w+w'>0$ is not an obstruction; what is missing is an upper bound for $\sup_qI(q)$ over all monotone profiles.
+\item Before Theorem~\ref{thm:D} was proved, a compactness argument showed that a failure of (S) would produce a minimizing counterexample in an enlarged class of monotone radial functions, contained in the disk of radius $13$ and with relative symmetric difference from the centered disk above $2\cdot10^{-27}$. Numerically, the single layer $q\equiv1$ on $[a,1]$ gives $B(a)<1$ for all $a$, random scans of monotone step profiles never exceed $0.9993$, and the dynamic programming values of Section~\ref{sec:exact} stay below $1$ with margins from about $0.2\%$ near $a=0.935$ to more than $40\%$ for small $a$.
 \item If $\Omega$ also has three reflection axes ($D_3$ symmetry) and $\Omega^+$ is the part of $\Omega$ on one side of a reflection axis, then $\lambda_3(\Omega)<3c_0/|\Omega|$ if and only if $\lambda_1(\Omega^+)<3c_0/|\Omega|$, and in that case $\lambda_3(\Omega)=\lambda_1(\Omega^+)$. Indeed the reflection exchanges the two conjugate characters, so the eigenspace of $\min_{m\ne0}\mu_m$ contains a function odd with respect to the axis; conversely the odd extension of the first eigenfunction of $\Omega^+$ is an eigenfunction of $\Omega$, and below $3c_0/|\Omega|$ it cannot lie in $H_0$ by Corollary~\ref{cor:nu2}.
 \end{itemize}
 
@@ -561,7 +641,8 @@ For the disk $r=1$ and $N=1$; for the first angular mode of an annulus $r=2$ and
 \section{What remains open}\label{sec:open}
 
 \begin{enumerate}
-\item \emph{Threefold symmetry.} The star-shaped case of Theorem~\ref{thm:D} remains open for $1/28<a<187/200$, $q(a+)>1/2$ and shell profiles outside the classes already treated. By Proposition~\ref{prop:exact} the problem is an optimal control problem with a hard area constraint, and the absence of quasiconvexity means that it cannot be reduced to a few layers by convexity. Box covers grow quickly with the number of layers, so we do not expect them to close the general case. We see three possible routes: (a) determine the structure of the maximizer from the first-variation condition, which points to the borderline $(rw)'=0$, and use it as the reference profile in Lemma~\ref{lem:areamatched}; (b) a calibration, that is, a single test field giving the bound $J$ for all domains of the class at once; (c) the substitution $\zeta=z^3$, which turns a character eigenfunction into an eigenfunction of an Aharonov--Bohm operator with flux $1/3$ at the origin and a radially decreasing weight $|\zeta|^{-4/3}$, together with a rearrangement inequality for such operators, in the spirit of magnetic Faber--Krahn inequalities \cite{Erdos,AFHL}. Non-star-shaped threefold domains are open.
+\item \emph{Threefold symmetry.} Theorem~\ref{thm:D} settles threefold symmetric domains, but its proof is computer-assisted and has not been checked by independent experts. An independent audit of the certificate programs, or a proof of the polynomial inequalities \eqref{eq:twomodecrit} by hand, would be valuable.
+\item \emph{Fourfold and fivefold symmetry without star-shapedness.} Theorem~\ref{thm:A} needs star-shapedness for $k=4$, and Theorem~\ref{thm:B} needs a filling condition for $k\ge5$. The two-mode calibration of Section~\ref{sec:barriers} uses the coefficient $1-4/k^2=5/9$ of the threefold character; for $k=4,5$ the angular coefficient is larger, so we expect an analogous certificate to exist, but we have not carried it out.
 \item \emph{Twofold and no symmetry.} For $k=2$ the inequality $|\Omega|\mu_1\ge\Lam$ fails (dumbbells), so the methods of this paper do not apply. The unrestricted conjecture requires controlling global minimizers without symmetry. By \cite{v1} and Theorem~\ref{thm:E}, the remaining difficulties are the regularity of minimizers, the exclusion of the two-zero branch (equivalent, for smooth minimizers, to a Payne-type nodal line statement on the minimizer) and the rigidity of the one-zero branch.
 \item \emph{Peer review.} None of the results has been refereed. Most certificates are exact, one uses floating point with directed error margins, and all depend on the correctness of the programs.
 \end{enumerate}
@@ -581,9 +662,13 @@ File & Purpose \\
 \texttt{checks/verify\_gpt.py} & Random tests of Lemma~\ref{lem:angular} and its equality example, Lemma~\ref{lem:segment}, and the polynomial certificate of Theorem~\ref{thm:C}. \\
 \texttt{checks/fourier\_check.py} & The weaker Fourier form mentioned in the remark after Lemma~\ref{lem:angular}. \\
 \texttt{checks/starshaped\_check.py} & Isoperimetric step and one-dimensional inequality of Section~\ref{sec:rays}. \\
-\texttt{code/k3-s-outer-cap-certificate.mjs} & Rational certificates for Theorem~\ref{thm:D}(ii)--(iii). \\
-\texttt{code/k3-s-constant-shell-certificate.mjs} & Rational certificates for Theorem~\ref{thm:D}(vi), (vii), the two-layer neighbourhood box, the monotonicity of $D(a)$ and the non-quasiconvexity example. \\
-\texttt{code/k3-s-two-shell-cover.mjs} & Floating-point interval cover for Theorem~\ref{thm:D}(viii), seven bands. \\
+\texttt{code/k3-s-universal-two-mode.mjs} & Integer interval certificate for Theorem~\ref{thm:D} (conditions \eqref{eq:twomodecrit}); \texttt{--refine} reruns with other subdivision and precision. \\
+\texttt{code/k3-s-universal-algebra-check.mjs} & Floating-point comparison of the expanded polynomials with the unexpanded expressions. \\
+\texttt{code/k3-s-area-barrier.mjs} & Integer cell certificate for the star-shaped barrier proof (Section~\ref{sec:starbarrier}). \\
+\texttt{code/k3-s-return-barrier.mjs}, \texttt{code/k3-s-two-mode-certificate.mjs} & Intermediate certificates for non-star-shaped subclasses (see the research notes). \\
+\texttt{code/k3-s-outer-cap-certificate.mjs} & Rational certificates for Proposition~\ref{prop:Dold}(ii)--(iii). \\
+\texttt{code/k3-s-constant-shell-certificate.mjs} & Rational certificates for Proposition~\ref{prop:Dold}(vi), (vii), the two-layer neighbourhood box, the monotonicity of $D(a)$ and the non-quasiconvexity example. \\
+\texttt{code/k3-s-two-shell-cover.mjs} & Floating-point interval cover for Proposition~\ref{prop:Dold}(viii), seven bands. \\
 \texttt{code/k3-s-shell-junction.mjs}, \texttt{code/k3-s-two-shell-scan.mjs}, \texttt{code/k3-s-trace-scan.mjs}, \texttt{code/k3-s-control-dp.mjs} & Junction criterion, searches and dynamic programming (evidence only). \\
 \texttt{code/k3-s-strip-certificate.mjs} & Integer lattice certificate for one intermediate stepped petal ($a=3/4$, outer radius $5/4$, occupancy $7/16$). \\
 \texttt{code/k3-arc-certificate.mjs} & Integer check of the petal conditions \eqref{eq:petal} for the reconstructed bump domain. \\

@@ -44,13 +44,13 @@
 \author{Claude Daxiaojie（大小姐）}
 \address{Claude Daxiaojie：Anthropic Claude 模型}
 
-\thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。部分步驟為電腦輔助證明；多數證書使用精確有理數運算，其中一個使用帶有向誤差餘量的浮點運算，全部隨論文公開。一般情形的猜想仍未解決。}
-\date{2026 年 12 月 11 日（第 2.1 版）}
+\thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。定理~D 為電腦輔助證明；其證書使用精確整數區間運算，已由兩位作者重跑，但尚未經獨立專家核對。部分結果使用帶有向誤差餘量的浮點運算。所有程式隨論文公開。一般情形的猜想仍未解決。}
+\date{2026 年 12 月 12 日（第 3.0 版）}
 \subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
 \keywords{Dirichlet Laplace 算子、第三個特徵值、旋轉對稱、Faber--Krahn 不等式、等周輪廓、Bessel 函數、電腦輔助證明}
 
 \begin{abstract}
-設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。本文對具有旋轉對稱的大類區域證明此猜想。若 $\Omega$ 在 $k\ge4$ 階旋轉下不變，且相對於旋轉中心星形，則 $A\lambda_3(\Omega)\ge\Lam$，等號只對圓盤成立。當 $k\ge5$ 時，只要射線的徑向填充率夠大，連通區域也有相同結論，因而容許孔洞與徑向缺口。對每個 $k\ge3$，只要連通的中央孔洞面積至少為 $7/40$，結論亦成立。對 $k=3$，我們把星形情形化約為一個非等向 Schr\"odinger 算子的純量不等式 (S)，並在幾個明確子類上證明 (S)；包括所有佔比近乎固定的外殼與所有由兩個固定佔比層組成的外殼；因此反例必須含有半徑介於 $(1/28,\,0.935)$ 的完整內圓（面積歸一為 $\pi$），外殼起始佔有率大於一半，且外殼既不近乎固定、也不屬於這些分層形式。所用工具包括：旋轉角色的精確角向不等式；不變超水平集的等周輪廓，由此得到巢狀節點域的 Krahn--Szeg\H{o} 型下界；以 Cauchy--Schwarz 與極座標曲線等周不等式完成的射線化約；四重情形的徑向 Bessel 譜隙；以及三重情形的 Riccati 與 Wronskian 比較。部分步驟依賴可重新執行的精確有理數證書。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。一般情形的猜想並未在本文中證明。
+設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。我們對每個在旋轉 $2\pi/3$ 下不變的有界開集證明此猜想，等號只對圓盤扣掉零容量集合成立；這類集合若連通，甚至有 $A\lambda_2\ge\Lam$。這個證明是電腦輔助的：先把問題化為一個非等向 Schr\"odinger 算子的純量不等式 (S)，再把 (S) 改寫在\emph{面積半徑}下（區域的形狀只透過兩個純量函數進入），最後用兩個明確的比較函數作校準，一個管角向平均，一個管其餘部分。所得的多項式不等式以精確整數區間運算核驗。我們也證明（除一個小型整數證書外為解析證明）：具有 $k\ge4$ 階旋轉對稱且相對於中心星形的區域、$k\ge5$ 且滿足徑向填充條件（容許孔洞）的區域，以及任意 $k\ge3$ 而中央孔洞面積至少為 $7/40$ 的區域，都滿足猜想。所用工具包括旋轉角色的精確角向不等式、巢狀節點域的 Krahn--Szeg\H{o} 型下界、以極座標曲線等周不等式完成的射線化約，以及徑向 Bessel 譜隙。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。沒有對稱性的一般猜想仍未解決。
 \end{abstract}
 
 \maketitle
@@ -96,21 +96,14 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 \end{mainthm}
 
 \begin{mainthm}[三重對稱]\label{thm:D}
-設有界開集 $\Omega$ 為三重對稱且相對於中心星形，並歸一為 $|\Omega|=\pi$。令 $a=\essinf R$ 為 $\Omega$ 所含最大中心圓盤的半徑（$R$ 為徑向函數），$p=q(a+)$，其中 $q(r)$ 是圓周 $\{|x|=r\}$ 落在 $\Omega$ 內的比例。則在下列任一情形，$|\Omega|\lambda_3(\Omega)\ge\Lam$：
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item $a\le1/28$（含 $a=0$）；
-\item $a\ge187/200$；
-\item $p\le1/2$；
-\item $\esssup R/\essinf R\le e^{1/36}$；
-\item 窄花瓣條件 \eqref{eq:petal}；
-\item 外殼佔比近乎固定（見第~\ref{sec:layers}~節）；
-\item $q$ 在首層為常數，之後不超過 $Q(a)$（見第~\ref{sec:layers}~節）；
-\item $q$ 在外殼上取兩個常數值。
-\end{enumerate}
-(i)、(iv)、(v) 為解析證明；(ii)、(iii)、(vi)、(vii) 結合解析估計與精確有理數證書；(viii) 另外使用浮點運算加有向誤差餘量的區間覆蓋。
+設 $\Omega\subset\R^2$ 為有界開集，在繞某點旋轉 $2\pi/3$ 下不變。則
+\[
+|\Omega|\,\lambda_3(\Omega)\ \ge\ \Lam ,
+\]
+等號成立若且唯若 $\Omega$ 是圓盤扣掉一個容量為零的集合。若 $\Omega$ 另為連通，甚至有 $|\Omega|\lambda_2(\Omega)\ge\Lam$。證明為電腦輔助：它把結論化為三個變數的明確多項式非負，再以精確整數區間運算核驗。
 \end{mainthm}
 
-因此三重星形反例必須滿足 $1/28<a<187/200$、$p>1/2$，且外殼剖面不屬於 (vi)--(viii) 的類別。定理~\ref{thm:D} 的各情形都透過純量不等式 (S)（第~\ref{sec:k3}~節）得到；(S) 比所需的結論更強，我們預期它一般成立。
+這裡不需要星形或任何其他幾何假設。$3\mid k$ 時 $k$ 重對稱集合也是三重對稱，所以定理涵蓋所有 $3$ 的倍數。證明使用第~\ref{sec:k3}~節的純量不等式 (S)，並在\emph{面積半徑} $t$（由 $\pi t^2=$ 半徑 $r$ 圓內 $\Omega$ 的面積定義）中，用兩個明確的比較函數作校準。在這個變數下，區域的形狀只透過兩個純量函數進入，所以一個證書就同時涵蓋所有區域。在得到這個證明以前，我們曾用其他方法對星形區域的幾個子類證明 (S)，記錄在第~\ref{sec:earlier}~節。
 
 最後一個結果針對一般區域。
 
@@ -121,11 +114,11 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 對具有正定邊界權重的光滑 $\lambda_3$ 極小者，非零假設成立 \cite{v1}。定理~\ref{thm:E} 把 \cite{v1} 的二分法（一個共同零點，或兩個相反度數的共同零點）推廣到有孔區域。
 
 \subsection{驗證狀態}
-表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；唯一的例外是定理~\ref{thm:D}(viii) 的兩層覆蓋，它使用 binary64 運算加有向誤差餘量。腳本列於附錄~\ref{app:certs}。
+表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。對定理~\ref{thm:D}，第二作者核對了化約、角向下界、雙模態恆等式及比較函數的導數公式（後者以符號計算），並重跑全部證書，結果一致；證書程式本身尚未逐行審核。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；唯一的例外是命題~\ref{prop:Dold}(viii) 的兩層覆蓋，它使用 binary64 運算加有向誤差餘量。腳本列於附錄~\ref{app:certs}。
 
 \begin{table}[ht]
 \centering\small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
 \toprule
 結論 & 方法 & 證書 \\
 \midrule
@@ -133,10 +126,12 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 定理~\ref{thm:A}，$k=4$ & 解析＋49 個整數 & \texttt{check\_k4.py} \\
 定理~\ref{thm:B} & 解析 & 無 \\
 定理~\ref{thm:C} & 解析＋一個多項式 & 見正文 \\
-定理~\ref{thm:D} (i)、(iv)、(v) & 解析、有理 Bessel 界 & 見正文 \\
-定理~\ref{thm:D} (ii)、(iii) & 解析＋有理 Riccati 區塊 & \texttt{k3-s-outer-cap-certificate.mjs} \\
-定理~\ref{thm:D} (vi)、(vii) & 解析＋有理傳遞區塊 & \texttt{k3-s-constant-shell-certificate.mjs} \\
-定理~\ref{thm:D} (viii) & 有理區塊＋浮點區間覆蓋 & \texttt{k3-s-two-shell-cover.mjs} \\
+定理~\ref{thm:D} & 解析化約＋整數區間證書 & \texttt{k3-s-universal-two-mode.mjs} \\
+定理~\ref{thm:D}，星形（第二個證明） & 解析＋整數逐格證書 & \texttt{k3-s-area-barrier.mjs} \\
+命題~\ref{prop:Dold} (i)、(iv)、(v) & 解析、有理 Bessel 界 & 見正文 \\
+命題~\ref{prop:Dold} (ii)、(iii) & 解析＋有理 Riccati 區塊 & \texttt{k3-s-outer-cap-certificate.mjs} \\
+命題~\ref{prop:Dold} (vi)、(vii) & 解析＋有理傳遞區塊 & \texttt{k3-s-constant-shell-certificate.mjs} \\
+命題~\ref{prop:Dold} (viii) & 有理區塊＋浮點區間覆蓋 & \texttt{k3-s-two-shell-cover.mjs} \\
 命題~\ref{prop:areamatched} & 解析＋一個一維浮點檢查 & 見正文 \\
 定理~\ref{thm:E} & 解析 & 無 \\
 \bottomrule
@@ -379,6 +374,92 @@ P(\{u>t\})^2\ \ge\ 4\pi\min\{ks,(\sqrt{s+\alpha}+\sqrt\alpha)^2\},\qquad s=|\{u>
 
 稱不等式 $\Lam_S(\Omega)\ge J$ 為 \emph{(S)}。三重圓周對稱化（在變數 $\varphi$ 上的 P\'olya 圓周對稱化，見 \cite{PolyaSzego}）降低分子、保持 $q$ 與分母，故只需對在每個半週期上偶且不增的徑向函數 $R$ 證明 (S)。在許多形狀（三角形、波浪區域、細凸起、花瓣）上的有限元素計算都給出 $\Lam_S>J$，最小相對餘量約 $0.5\%$，出現在圓盤加細凸起的情形。
 
+\begin{remark}\label{rem:Sgeneral}
+命題~\ref{prop:S} 的證明只用到：在佔比 $q<1$ 的圓周上，一個長 $2\pi/3$ 的週期內被佔用的部分總長為 $2\pi q/3$，因此每條佔用弧都不超過這個長度。所以它對每個在旋轉 $2\pi/3$ 下不變的有界連通開集都成立；此時 $q(r)$ 是半徑 $r$ 圓周的佔比，$\Lam_S$ 用同一個商在 $\Omega$ 外為零的有限能量函數上定義。
+\end{remark}
+
+\subsection{面積半徑}\label{sec:arearadius}
+以下幾小節給出定理~\ref{thm:D} 的完整證明。證明屬於第一作者；第二作者核對了推導並重跑了證書。設 $\Omega$ 有界、開、連通，在旋轉 $2\pi/3$ 下不變，且 $|\Omega|=\pi$。在有佔用的半徑上令
+\[
+t(r)^2=\int_0^r2s\,q(s)\,ds,\qquad d=\frac tr,\qquad k=\frac{dr}{dt}=\frac dq,\qquad \xi=k-d,\qquad z=Jt^2 .
+\]
+不論 $\Omega$ 的形狀如何，$t$ 都落在 $[0,1]$ 的子區間內；以撇號表示 $d/dt$，有
+\[
+0<d\le1,\qquad \xi\ge0,\qquad t\,d'=d\,(1-kd),
+\]
+且 $\xi=0$ 恰在完整圓周上成立。對 (S) 的試驗函數 $h$ 令 $v=\sqrt r\,h$，以 $\langle\cdot\rangle$ 表示對 $\varphi\in[0,2\pi)$ 的歸一平均，記 $N=\langle|v|^2\rangle$、$m=\langle v\rangle$。對 $r$ 分部積分可知，(S) 的能量減去 $J$ 倍質量等於
+\[
+\int\Bigl[\langle|v_r|^2\rangle+\frac{5\langle|v_\varphi|^2\rangle+q^{-2}N-N/4}{r^2}-JN\Bigr]dr .
+\]
+在變數 $t$ 下 $q^{-2}r^{-2}=k^2/t^2$、$r^{-2}=d^2/t^2$，所以區域的形狀只透過 $k$ 與 $d$ 進入。
+
+\begin{lemma}[帶平均的角向下界]\label{lem:angmean}
+令 $n=|m|^2/(qN)\in[0,1]$。則 $5\langle|v_\varphi|^2\rangle+q^{-2}N\ge c(n)\,q^{-2}N$，其中 $q<1$ 時 $c(n)=\max(9/4,\,6-5n)$，$q=1$ 時 $c(n)=6-5n$。
+\end{lemma}
+
+\begin{proof}
+把 $\varphi$ 一個週期內的佔用弧首尾相接成長 $2\pi q$ 的區間，接合處函數為零。Dirichlet Poincaré 不等式給出 $\langle|v_\varphi|^2\rangle\ge N/(4q^2)$；對 $v$ 減去它在弧上的平均 $m/q$ 用週期 Poincaré 不等式，得 $\langle|v_\varphi|^2\rangle\ge(N-|m|^2/q)/q^2$。完整圓周上只有第二個下界可用。
+\end{proof}
+
+\begin{lemma}[雙模態配方]\label{lem:twomode}
+設 $p$、$b$ 是 $r$ 的局部絕對連續函數，但 $b$ 可以向下跳，並令 $P=tp$、$B=tb$。對常數 $c$ 令
+\[
+\mathcal H_c=k\Bigl(ck^2-\frac{d^2}4-z-P^2\Bigr)-t^2p',\qquad
+\mathcal B_c=k\Bigl(ck^2-\frac{d^2}4-z-B^2\Bigr)+\xi(P-B)^2-t^2b' .
+\]
+則對支撐避開 $r=0$ 與外端的試驗函數，平移能量至少為
+\[
+\int\bigl[(1-qn)\mathcal H_{c(n)}+qn\,\mathcal B_{c(n)}\bigr]\frac{N}{t^2}\,dt
+\]
+再加上非負量 $\int\langle|v_r-pv+(p-b)m\chi|^2\rangle\,dr$，其中 $\chi$ 是佔用集的指示函數。
+\end{lemma}
+
+\begin{proof}
+展開平方。因 $v$ 在佔用集外為零，$\langle\chi v_r\rangle=m_r$、$\langle\chi\rangle=q$，交叉項為 $-pN_r+(p-b)(|m|^2)_r$。分部積分後（$b$ 向下跳只產生非負的邊界項），每單位 $N$ 的餘項為 $(1-qn)(V-J-p_r-p^2)+qn\,(V-J-b_r-b^2+(1-q)(p-b)^2)$，其中 $V$ 是角向位勢，並用到 $2p(p-b)-q(p-b)^2=p^2-b^2+(1-q)(p-b)^2$。乘以 $kt^2$ 並用 $k(1-q)=\xi$ 即得。
+\end{proof}
+
+$c(n)$ 只透過 $c(n)k^3$ 進入 $(1-qn)\mathcal H+qn\mathcal B$，所以被積函數在 $[0,3/4]$ 與 $[3/4,1]$ 上對 $n$ 都是仿射的。因此只要對所有 $z\in(0,J)$、$d\in(0,1]$、$\xi\ge0$ 成立下列逐點條件，(S) 就成立：
+\begin{equation}\label{eq:twomodecrit}
+\mathcal H_6\ge0,\qquad \mathcal B_1\big|_{\xi=0}\ge0,\qquad (k-nd)\,\mathcal H_{9/4}+nd\,\mathcal B_{9/4}\ge0\quad(n=\tfrac34,1).
+\end{equation}
+
+\subsection{明確的比較函數與證書}\label{sec:barriers}
+令 $M_\nu(x)=\frac12+\sqrt x\,J_\nu'(\sqrt x)/J_\nu(\sqrt x)$，於是 $M_\nu(Jr^2)/r$ 是 $\sqrt r\,J_\nu(jr)$ 的對數導數加上 $1/(2r)$。低模態比較函數取 $B=FA$，其中 $A=M_1(z)$、$F=1+\gamma(1-d^2)$；$z<14.1$ 時 $\gamma=0$，$z\ge14.1$ 時 $\gamma=7/50$。切換處 $A<-48$，所以 $b$ 向下跳。高模態比較函數取 $P=\max(P_0,P_D)$，其中 $P_D=d\,M_{\sqrt6}(z/d^2)$（在 $z/d^2\le24$ 時使用），而
+\[
+C=\tfrac{43}{20}+\tfrac{19}{10}d,\quad L=3\sqrt{3C},\quad u=z/L,\quad W=\frac{L}{2-u},\quad P_0=(1-u)\sqrt W .
+\]
+可驗證 $W=z+P_0^2$、$2z\,\partial_zP_0-P_0=-2W^{3/2}/L$、$\partial_dP_0=\frac{19}{20C}\,W^{3/2}/L$，所以 $t^2p'$ 有明確公式；在 $P_D$ 分支上，Bessel 方程給出 $t^2p'=k(23d^2/4-z-P^2)$，此時 $\mathcal H_6=12d^2\xi+18d\xi^2+6\xi^3\ge0$。在這些選擇下，\eqref{eq:twomodecrit} 的每個條件都變成 $\xi$ 的至多四次多項式，最高次係數為正，各係數是 $(z,d)$ 的明確函數。在 $A$ 於 $z=J$ 的極點附近，改乘上 $s=(-A)^{-1/2}$ 的冪。
+
+腳本 \texttt{k3-s-universal-two-mode.mjs} 用盒子覆蓋 $z\in[0,J)$、$d\in(0,1]$，以交錯 Bessel 級數在精確整數運算中界定 $M_\nu$（分母 $2^{96}$ 或 $2^{128}$），並經由代換 $\xi=y/(1-y)$、Bernstein 係數與 de Casteljau 細分，證明多項式在 $\xi\in[0,\infty)$ 上為正。它接受 $101{,}443+1{,}156+584=103{,}183$ 個盒子；以不同細分與精度重跑時接受 $109{,}079$ 個盒子。它也核驗 $14.1<J<14.682$、$M_1(14.1)<-48$、$M_1(14.6)<-300$、$J_{\sqrt6}(\sqrt{24})>0$ 與 $M_{\sqrt6}(24)<-5$。另一個腳本在 $1{,}760$ 個點比較展開後與未展開的多項式。
+
+\subsection{星形區域的另一個證明}\label{sec:starbarrier}
+對星形區域，第一作者另給出一個較簡單的比較函數證明。若 $\Omega$ 星形且含半徑 $a$ 的圓盤，則 $q$ 不增，在 $[0,a]$ 上 $t=r$，又由 $qr^2\le t^2\le r^2$ 得 $k\ge1$、$1/k\le d\le1$。對外殼解令 $P=v_r/v$，則 $P'=k[(9k^2-d^2)/(4t^2)-J-P^2]$，且 $\int q\,w^{-2}\,dx=\int_a^1d\,v^{-2}\,dt$。若分段線性的 $p$ 對所有 $k\ge1$ 滿足 $p'\le k((9k^2-1)/(4t^2)-J-p^2)$，則 $P\ge p$；若分段線性的 $g>0$、$g(1)=0$ 使 $W=d^{3/4}/(v^2(P-p+1/g))$ 滿足 $W'+d/v^2\le0$，則 $\int q\,w^{-2}\le1/(a(\beta_1(a)-p(a)+1/g(a)))$，只要 $g(a)(p(a)-\beta_0(a))<1$（$\beta_i=(\mu_i+1/2)/a$），命題~\ref{prop:exact} 就適用。逐格的充分不等式是 $k$ 的三次式，它對 $k\ge1$ 的上確界有明確公式。腳本 \texttt{k3-s-area-barrier.mjs} 在 $1/28\le a\le197/200$ 上以 $1{,}634{,}500$ 格驗證它（加細的重跑用 $3{,}524{,}236$ 格），$g(a)(p(a)-\beta_0(a))$ 的最大值為 $0.999950$。
+
+\subsection{定理~\ref{thm:D} 的證明}\label{sec:proofD}
+設 $\Omega$ 連通。證書保證 \eqref{eq:twomodecrit}，所以由引理~\ref{lem:angmean} 與~\ref{lem:twomode}，(S) 對緊支撐試驗函數成立；在圓心附近作徑向截斷（由有限的 $\int|h|^2\,dr\,d\varphi/r$ 控制）並逼近，即推廣到所有有限能量函數。由註~\ref{rem:Sgeneral} 與命題~\ref{prop:S}，每個非平凡角色滿足 $|\Omega|\mu_m\ge\Lam$；推論~\ref{cor:nu2} 給出 $|\Omega|\nu_2\ge3c_0>\Lam$。因 $\lambda_1$ 單重，$\lambda_2$ 的特徵空間落在某個非平凡角色中，或落在 $H_0$ 中高於 $\lambda_1$ 的部分，故 $|\Omega|\lambda_2(\Omega)\ge\Lam$，更有 $|\Omega|\lambda_3\ge\Lam$。
+
+若 $\Omega$ 不連通，旋轉置換其連通分量：一類是三個全等分量組成的軌道，每個分量面積至多 $|\Omega|/3$，其第一特徵值大於 $3c_0/|\Omega|>\Lam/|\Omega|$；另一類是不變分量，由連通情形，每個至多貢獻一個低於 $\Lam/|\Omega|$ 的特徵值。若有三個特徵值不超過 $\Lam/|\Omega|$，就需要三個分量 $\Omega_i$ 滿足 $\lambda_1(\Omega_i)|\Omega_i|\ge c_0$，總面積至少 $3c_0|\Omega|/\Lam>|\Omega|$，矛盾。
+
+等號情形下，引理~\ref{lem:twomode} 的平方項與非負餘項都為零。在 $q<1$ 的正測度半徑集上，以及在中心有孔的完整圓周上，餘項嚴格為正，所以 $\Omega$ 在測度意義下是圓盤，因而 $\Omega\subset D$，$D$ 是同面積圓盤；第~\ref{sec:rays}~節的譜隙論證說明 $D\setminus\Omega$ 容量為零。
+
+\subsection{先前的部分結果}\label{sec:earlier}
+本節其餘部分記錄在上述證明之前得到的部分結果。定理~\ref{thm:D} 不需要它們，但其中幾個是解析證明或使用精確有理數證書，對星形區域的子類給出獨立的證明。
+
+\begin{proposition}\label{prop:Dold}
+設 $\Omega$ 三重對稱、相對於中心星形，$|\Omega|=\pi$，$a$ 為所含最大中心圓盤的半徑，$p=q(a+)$。則在下列任一情形 (S) 成立：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $a\le1/28$（含 $a=0$）；
+\item $a\ge187/200$；
+\item $p\le1/2$；
+\item $\esssup R/\essinf R\le e^{1/36}$；
+\item 窄花瓣條件 \eqref{eq:petal}；
+\item 外殼佔比近乎固定（見第~\ref{sec:layers}~節）；
+\item $q$ 在首層為常數，之後不超過 $Q(a)$（見第~\ref{sec:layers}~節）；
+\item $q$ 在外殼上取兩個常數值。
+\end{enumerate}
+(i)、(iv)、(v) 為解析證明；(ii)、(iii)、(vi)、(vii) 結合解析估計與精確有理數證書；(viii) 另外使用浮點運算加有向誤差餘量的區間覆蓋。
+\end{proposition}
+
 \subsection{沒有完整內圓}
 
 \begin{proposition}\label{prop:a0}
@@ -436,11 +517,11 @@ w''=\Bigl(\frac{9}{4q(ae^x)^2}-Ja^2e^{2x}\Bigr)w,\qquad w(0)=1,\quad w'(0)=\mu_1
 
 命題~\ref{prop:impedance} 的假設在下列範圍得到驗證。
 \begin{itemize}
-\item 若 $\esssup R/\essinf R\le e^{1/36}$，外殼很短。把 $9/(4q^2)$ 換成其下界 $1$ 後，命題~\ref{prop:impedance} 的證明照樣成立；此時因 $a\ge e^{-1/36}$，位勢 $1-Ja^2e^{2x}$ 在 $[0,1/36]$ 上介於 $(-15,0)$。利用有理界 $\mu_1>-11/20$（由截斷的交錯 Bessel 級數得到），初始斜率為 $-11/20$ 的解 $w_0$ 滿足 $w_0\ge1-\frac{11}{20}x-\frac{15}{2}x^2$ 與 $w_0'\ge-\frac{11}{20}-15x$，故 $w_0+w_0'>0$；而 $w=w_0+(\mu_1+\frac{11}{20})\Psi$，其中 $\Psi>0$、$\Psi'>0$，因此 $w$ 繼承兩個正性。這就是定理~\ref{thm:D}(iv)；它只用到 $q\le1$。
+\item 若 $\esssup R/\essinf R\le e^{1/36}$，外殼很短。把 $9/(4q^2)$ 換成其下界 $1$ 後，命題~\ref{prop:impedance} 的證明照樣成立；此時因 $a\ge e^{-1/36}$，位勢 $1-Ja^2e^{2x}$ 在 $[0,1/36]$ 上介於 $(-15,0)$。利用有理界 $\mu_1>-11/20$（由截斷的交錯 Bessel 級數得到），初始斜率為 $-11/20$ 的解 $w_0$ 滿足 $w_0\ge1-\frac{11}{20}x-\frac{15}{2}x^2$ 與 $w_0'\ge-\frac{11}{20}-15x$，故 $w_0+w_0'>0$；而 $w=w_0+(\mu_1+\frac{11}{20})\Psi$，其中 $\Psi>0$、$\Psi'>0$，因此 $w$ 繼承兩個正性。這就是命題~\ref{prop:Dold}(iv)；它只用到 $q\le1$。
 \item 若 $a\ge197/200$，單調性與面積給出 $q(r)(r^2-a^2)\le1-a^2$，故位勢有顯式下界；其負部在相關區間上的積分小於 $201/500$，由此得到該處 $w+w'>0$，而在其外位勢大於一，故 $w+w'$ 保持為正。
 \item 對 $187/200\le a<197/200$，以及 $p\le1/2$、$77/100\le a<187/200$，假設可能在外殼某些部分失效。此時證明以 $F$ 在單位圓處的切線上界取代 Jensen，只需要 $\int_1^y(1-e^{-2Z(s)})\,ds\ge-\frac12(1-a)^3$，其中 $Z(y)=\log(\sqrt y\,w(\sqrt y)/w(1))$，並在兩個檢查圓周上精細分配外殼面積。這些條件以線性 Riccati 下解驗證：網格在 $(r/a)^2$ 上寬 $1/1000$，對 $(a,q(\rho-),q(1-))$ 的區塊逐一檢查，全部使用精確有理數運算。對 $p\le1/2$ 且 $1/4\le a\le77/100$，命題~\ref{prop:interface} 在 $13$ 個有理區間上檢查，$\mu_0,\mu_1$ 的有理下界來自截斷的交錯 Bessel 級數。
 \end{itemize}
-證書腳本 \texttt{k3-s-outer-cap-certificate.mjs} 執行約六分鐘，檢查 $70$ 個界面區間、$155$ 個 Riccati 區間、$2200$ 個單位圓分割區塊、$4695$ 個雙檢查點區塊與 $479$ 個半佔有區塊。結合推論~\ref{cor:smalla} 與命題~\ref{prop:a0}，即證定理~\ref{thm:D}(i)--(iv)。
+證書腳本 \texttt{k3-s-outer-cap-certificate.mjs} 執行約六分鐘，檢查 $70$ 個界面區間、$155$ 個 Riccati 區間、$2200$ 個單位圓分割區塊、$4695$ 個雙檢查點區塊與 $479$ 個半佔有區塊。結合推論~\ref{cor:smalla} 與命題~\ref{prop:a0}，即證命題~\ref{prop:Dold}(i)--(iv)。
 
 \subsection{窄花瓣}
 直接處理特徵值問題：在完整圓周上用引理~\ref{lem:angular}，在部分圓周上用弧段 Poincaré 不等式，對 $G(r)^2=\int|w(r,\theta)|^2d\theta$ 得
@@ -451,7 +532,7 @@ w''=\Bigl(\frac{9}{4q(ae^x)^2}-Ja^2e^{2x}\Bigr)w,\qquad w(0)=1,\quad w'(0)=\mu_1
 \begin{equation}\label{eq:petal}
 q(\tfrac14)\le\tfrac{8}{25},\quad q(1)\le\tfrac{53}{200},\quad q(\tfrac32)\le\tfrac14,\quad r\,q(r)\le\tfrac{6}{25}\ (r\ge\tfrac95),
 \end{equation}
-則分段上解 $F=4-r^2$（$[\frac14,\frac95]$）與 $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$（其外）在四個區間上分別給出下界 $\frac{5625}{256}$、$\frac{40000}{2809}+\frac43$、$16$ 與 $\frac{625}{16}-(\frac{90}{19})^2$，皆大於 $15.5$；而 $r<\frac14$ 時位勢大於 $16$。因此 $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$，即定理~\ref{thm:D}(v)。特別地，它涵蓋由第~\ref{sec:k4}~節註記中鬆弛的極值凸起重建出的區域，因此該區域不是反例。
+則分段上解 $F=4-r^2$（$[\frac14,\frac95]$）與 $F=\frac{19}{25}e^{-\frac{90}{19}(r-\frac95)}$（其外）在四個區間上分別給出下界 $\frac{5625}{256}$、$\frac{40000}{2809}+\frac43$、$16$ 與 $\frac{625}{16}-(\frac{90}{19})^2$，皆大於 $15.5$；而 $r<\frac14$ 時位勢大於 $16$。因此 $|\Omega|\lambda_3\ge\frac{31}{2}\pi>\Lam$，即命題~\ref{prop:Dold}(v)。特別地，它涵蓋由第~\ref{sec:k4}~節註記中鬆弛的極值凸起重建出的區域，因此該區域不是反例。
 
 \subsection{外殼判準的精確形式}\label{sec:exact}
 命題~\ref{prop:impedance} 中的凸性假設 $w+w'>0$ 只用於 Jensen 不等式，其實可以去掉。
@@ -542,10 +623,9 @@ I(q_A)\in[0.186527,0.186727],\quad I(q_B)\in[0.183682,0.183955],\quad I(q_C)\in[
 \]
 在最佳剖面嚴格遞減、且允許 $C^1$ 擾動的區間上，面積限制給出 $w^{-2}+9w^2P/q^3=\lambda e^{2x}$。若此式一直成立到外端，且 $q(T-)>0$、$w(T)>0$，則 $P=O((T-x)^2)$，故 $e^{-2x}w^{-2}=\lambda+O((T-x)^2)$，從而 $w'(T)/w(T)=-1$。命題~\ref{prop:areamatched} 中出現的也是同一條界線 $w'/w=-1$，即 $(rw)'=0$。
 
-\subsection{關於剩餘區域的說明}
+\subsection{其他說明}
 \begin{itemize}
-\item 若 (S) 失效，則在單調徑向函數的擴大類中存在極小反例，且它含於半徑 $13$ 的圓盤；它與中心圓盤的相對對稱差大於 $2\cdot10^{-27}$。
-\item 對單層 $q\equiv1$ 於 $[a,1]$，$B(a)$ 對所有 $a\in(0,1)$ 都小於 $1$，例如 $B(0.5)\approx0.821$、$B(0.9)\approx0.995$。隨機掃描的單調階梯剖面從未超過 $0.9993$，第~\ref{sec:exact}~節的動態規劃值也都小於 $1$，餘量從 $a=0.935$ 附近約 $0.2\%$ 到小 $a$ 時超過 $40\%$。由命題~\ref{prop:exact}，條件 $w+w'>0$ 並不是障礙；缺少的是對所有單調剖面的 $\sup_qI(q)$ 的上界。
+\item 在定理~\ref{thm:D} 證出以前，緊緻性論證顯示：若 (S) 失效，則在單調徑向函數的擴大類中存在極小反例，它含於半徑 $13$ 的圓盤，與中心圓盤的相對對稱差大於 $2\cdot10^{-27}$。數值上，單層 $q\equiv1$ 於 $[a,1]$ 對所有 $a$ 都有 $B(a)<1$，隨機掃描的單調階梯剖面從未超過 $0.9993$，第~\ref{sec:exact}~節的動態規劃值也都小於 $1$，餘量從 $a=0.935$ 附近約 $0.2\%$ 到小 $a$ 時超過 $40\%$。
 \item 若 $\Omega$ 另有三條鏡射軸（$D_3$ 對稱），令 $\Omega^+$ 為 $\Omega$ 在某鏡射軸一側的部分，則 $\lambda_3(\Omega)<3c_0/|\Omega|$ 若且唯若 $\lambda_1(\Omega^+)<3c_0/|\Omega|$，且此時 $\lambda_3(\Omega)=\lambda_1(\Omega^+)$。理由是鏡射交換兩個共軛角色，所以 $\min_{m\ne0}\mu_m$ 的特徵空間含有對該軸為奇的函數；反之，$\Omega^+$ 第一特徵函數的奇延拓是 $\Omega$ 的特徵函數，且在 $3c_0/|\Omega|$ 以下由推論~\ref{cor:nu2} 不能落在 $H_0$ 中。
 \end{itemize}
 
@@ -568,7 +648,8 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \section{尚未解決的部分}\label{sec:open}
 
 \begin{enumerate}
-\item \emph{三重對稱。} 定理~\ref{thm:D} 的星形情形，在 $1/28<a<187/200$、$q(a+)>1/2$ 且外殼剖面不屬於已處理類別時仍未解決。由命題~\ref{prop:exact}，這是一個帶硬面積限制的最佳控制問題；擬凸性不成立，表示不能靠凸性化約為少數幾層。盒子覆蓋的規模隨層數迅速增長，我們不認為它能處理一般情形。我們看到三條可能的路：(a) 由一階變分條件確定極大者的結構（它指向界線 $(rw)'=0$），再把它當作引理~\ref{lem:areamatched} 的比較基準；(b) 校準，也就是用單一個試驗場一次對整個類別給出下界 $J$；(c) 代換 $\zeta=z^3$，它把旋轉角色的特徵函數變成原點帶 $1/3$ 磁通量的 Aharonov--Bohm 算子、且權重 $|\zeta|^{-4/3}$ 隨半徑遞減的特徵函數，再配合這類算子的重排不等式，類似磁場版的 Faber--Krahn 不等式 \cite{Erdos,AFHL}。非星形的三重區域亦未解決。
+\item \emph{三重對稱。} 定理~\ref{thm:D} 解決了三重對稱的區域，但證明是電腦輔助的，尚未經獨立專家核對。獨立審核證書程式，或以人工證明多項式不等式 \eqref{eq:twomodecrit}，都會很有價值。
+\item \emph{不要求星形的四重與五重對稱。} $k=4$ 時定理~\ref{thm:A} 需要星形，$k\ge5$ 時定理~\ref{thm:B} 需要填充條件。第~\ref{sec:barriers}~節的雙模態校準用到三重角色的係數 $1-4/k^2=5/9$；$k=4,5$ 時角向係數更大，因此我們預期存在類似的證書，但尚未實際完成。
 \item \emph{二重與無對稱。} $k=2$ 時不等式 $|\Omega|\mu_1\ge\Lam$ 不成立（啞鈴形），因此本文方法不適用。一般猜想需要掌控沒有對稱性的全域極小者。由 \cite{v1} 與定理~\ref{thm:E}，剩下的困難是極小者的正則性、排除雙零點分支（對光滑極小者而言，等價於極小者上的 Payne 型節點線命題），以及單零點分支的剛性。
 \item \emph{同儕審查。} 本文所有結果均未經審稿。多數證書是精確的，其中一個使用帶有向誤差餘量的浮點運算，全部都依賴程式本身的正確性。
 \end{enumerate}
@@ -588,9 +669,13 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \texttt{checks/verify\_gpt.py} & 引理~\ref{lem:angular} 及其等號例子、引理~\ref{lem:segment} 的隨機測試，以及定理~\ref{thm:C} 的多項式證書。 \\
 \texttt{checks/fourier\_check.py} & 引理~\ref{lem:angular} 之後的註記中較弱的 Fourier 形式。 \\
 \texttt{checks/starshaped\_check.py} & 第~\ref{sec:rays}~節的等周步驟與一維不等式。 \\
-\texttt{code/k3-s-outer-cap-certificate.mjs} & 定理~\ref{thm:D}(ii)--(iii) 的有理數證書。 \\
-\texttt{code/k3-s-constant-shell-certificate.mjs} & 定理~\ref{thm:D}(vi)、(vii)、兩層鄰域盒、$D(a)$ 的單調性與擬凸性反例的有理數證書。 \\
-\texttt{code/k3-s-two-shell-cover.mjs} & 定理~\ref{thm:D}(viii) 的浮點區間覆蓋，共七帶。 \\
+\texttt{code/k3-s-universal-two-mode.mjs} & 定理~\ref{thm:D} 的整數區間證書（條件 \eqref{eq:twomodecrit}）；\texttt{--refine} 以不同細分與精度重跑。 \\
+\texttt{code/k3-s-universal-algebra-check.mjs} & 以浮點比較展開後與未展開的多項式。 \\
+\texttt{code/k3-s-area-barrier.mjs} & 星形比較函數證明的整數逐格證書（第~\ref{sec:starbarrier}~節）。 \\
+\texttt{code/k3-s-return-barrier.mjs}、\texttt{code/k3-s-two-mode-certificate.mjs} & 非星形子類的中間證書（見研究筆記）。 \\
+\texttt{code/k3-s-outer-cap-certificate.mjs} & 命題~\ref{prop:Dold}(ii)--(iii) 的有理數證書。 \\
+\texttt{code/k3-s-constant-shell-certificate.mjs} & 命題~\ref{prop:Dold}(vi)、(vii)、兩層鄰域盒、$D(a)$ 的單調性與擬凸性反例的有理數證書。 \\
+\texttt{code/k3-s-two-shell-cover.mjs} & 命題~\ref{prop:Dold}(viii) 的浮點區間覆蓋，共七帶。 \\
 \texttt{code/k3-s-shell-junction.mjs}、\texttt{code/k3-s-two-shell-scan.mjs}、\texttt{code/k3-s-trace-scan.mjs}、\texttt{code/k3-s-control-dp.mjs} & 接合判準、搜尋與動態規劃（僅作佐證）。 \\
 \texttt{code/k3-s-strip-certificate.mjs} & 一個中間階梯花瓣（$a=3/4$、外半徑 $5/4$、佔有率 $7/16$）的整數格點證書。 \\
 \texttt{code/k3-arc-certificate.mjs} & 對重建凸起區域檢查花瓣條件 \eqref{eq:petal} 的整數驗證。 \\

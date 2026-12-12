@@ -95,3 +95,25 @@ jobs:
       - name: 擬凸性反例
         working-directory: code
         run: node k3-s-constant-shell-certificate.mjs --no-quasiconvexity
+
+  v3-theorem-d:
+    name: 第 3.0 版：定理 D（全部三重對稱）
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 雙模態整數區間證書
+        working-directory: code
+        run: node k3-s-universal-two-mode.mjs
+      - name: 雙模態證書（另一種細分）
+        working-directory: code
+        run: node k3-s-universal-two-mode.mjs --refine
+      - name: 代數展開比對
+        working-directory: code
+        run: node k3-s-universal-algebra-check.mjs
+      - name: 星形比較函數證書
+        working-directory: code
+        run: node k3-s-area-barrier.mjs

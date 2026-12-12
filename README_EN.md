@@ -6,14 +6,14 @@
 
 [中文說明](README.md)
 
-> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains two papers: version 2.0 proves the conjecture for large classes of rotationally symmetric domains, and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
+> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains two papers: version 3.0 proves the conjecture for every threefold symmetric domain (computer-assisted) and for other large classes of rotationally symmetric domains, and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
 
 ## Papers
 
-1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 2.1, 2026-12-11): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
+1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 3.0, 2026-12-12): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
 2. **[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)** (version 1.0, 2026-12-04): [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
 
-## Main results of version 2.x
+## Main results of version 3.0
 
 J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for the disk). "k-fold symmetric" means invariant under the rotation by 2π/k about the origin.
 
@@ -22,12 +22,12 @@ J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for th
 | **Theorem A**: k-fold symmetric with k ≥ 4 and star-shaped about the center ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk; e.g. every regular n-gon with n ≥ 4 | proved (k = 4 also uses a 49-integer certificate) |
 | **Theorem B**: connected k-fold symmetric domains, k ≥ 5, with radial filling ratio η ≥ J/(k² − 4) ⇒ the same (holes allowed) | proved |
 | **Theorem C**: k ≥ 3 and a central hole of area ≥ 7/40 ⇒ \|Ω\|λ₁ ≥ 14.7π > Λ | proved |
-| **Theorem D**: threefold symmetric star-shaped domains in eight cases, including shells of nearly constant occupancy, a constant first layer followed by a low tail, and arbitrary shells with two constant layers (new in 2.1); a counterexample needs an inner disk of radius between 1/28 and 0.935, initial shell occupancy > 1/2, and a shell outside these classes | partial; exact rational certificates, plus a floating-point interval cover for two layers |
-| **New in 2.1**: an exact form of the shell criterion (no need for w + w′ > 0), an area-matched comparison lemma with the single layer, a counterexample to quasiconvexity, and the end condition w′/w = −1 from the first variation | proved (the corollary of the area-matched lemma also uses a one-dimensional floating-point check) |
+| **Theorem D (new in 3.0)**: every bounded open set invariant under rotation by 2π/3 ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk (up to a set of zero capacity); if the set is connected, even \|Ω\|λ₂ ≥ Λ | proved, computer-assisted: exact integer interval certificate (about 100,000 boxes, a few seconds); the certificate code still needs independent expert review |
+| The partial results of version 2.1 (eight cases, the shell criterion, the area-matched comparison, etc.) are kept after Section 8.6 of the paper; they are no longer needed | proved |
 | **Theorem E**: on smooth domains with h holes, a double eigenspace has exactly 2 − r common zeros | proved |
-| The remaining threefold region, twofold symmetry, and the general case without symmetry | **open** |
+| Fourfold and fivefold symmetry without star-shapedness, twofold symmetry, and the general case without symmetry | **open** |
 
-Main tools: a sharp angular inequality for rotation characters (coefficient 1 − 4/k²), a Krahn–Szegő type bound for nested nodal domains, a ray reduction closed by the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and Riccati/Wronskian comparisons for the threefold case.
+Main tools: a sharp angular inequality for rotation characters (coefficient 1 − 4/k²), a Krahn–Szegő type bound for nested nodal domains, a ray reduction closed by the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and, for the threefold case, an area-radius reformulation with two-mode barrier functions that turns (S) into finitely many polynomial inequalities.
 
 ## Main results of version 1.0
 
@@ -50,7 +50,16 @@ GitHub Actions runs these checks on every push; the badge shows the latest resul
 ```sh
 pip install numpy scipy sympy
 
-# version 2.0
+# version 3.0: Theorem D
+cd code
+node k3-s-universal-two-mode.mjs             # integer interval certificate for Theorem D (about 15 s)
+node k3-s-universal-two-mode.mjs --refine    # rerun with a different subdivision and precision
+node k3-s-universal-algebra-check.mjs        # floating-point comparison of expanded and unexpanded polynomials
+node k3-s-area-barrier.mjs                   # second proof for star-shaped sets (cellwise integer certificate)
+node k3-s-area-barrier.mjs --refine
+cd ..
+
+# version 2.x
 python3 checks/check_k4.py           # fourfold case: second moment 1/3, factorization, integer trapezoid sum 754644
 python3 checks/verify_gpt.py         # angular inequality, segment Hardy comparison, central-hole polynomial certificate
 python3 checks/nested_check.py       # one-dimensional problem for nested nodal domains (3c₀, 4c₀)
@@ -83,9 +92,10 @@ These checks cover the **computations** only; the logic of the theorems must be 
 
 ## Scope of trust
 
-- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-11).
+- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-12).
 - The analytic proofs of version 2.x were checked independently by both models; the two-layer cover (k3-s-two-shell-cover.mjs) uses binary64 arithmetic with directed error margins, the other certificates use exact rational arithmetic; the computer-assisted parts use exact rational arithmetic, with floating point used only to propose candidates. The certificates are only as correct as the programs.
-- Table 1 of the version 2.1 paper lists how each statement is supported.
+- For Theorem D, Claude checked the reduction, the angular bound, the two-mode identity and the derivative formulas of the barriers line by line (the derivatives also with sympy), and reran all certificates with matching results; the internals of the certificate code have not been audited line by line.
+- Table 1 of the version 3.0 paper lists how each statement is supported.
 
 ## Layout
 
