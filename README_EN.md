@@ -6,12 +6,12 @@
 
 [中文說明](README.md)
 
-> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains three papers: version 4.0 of the rotational-symmetry paper proves the conjecture for every domain with a rotational symmetry of order at least three (computer-assisted); the local-stability paper (version 1.0) gives, without any symmetry, an explicit lower bound for domains whose area difference from the disk is small; and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
+> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains three papers: version 4.0 of the rotational-symmetry paper proves the conjecture for every domain with a rotational symmetry of order at least three (computer-assisted); the local-stability paper (version 2.0) gives, without any symmetry, an explicit lower bound for domains whose area difference from the disk is small, together with a diameter bound and a dichotomy for possible minimizers; and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
 
 ## Papers
 
 1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 4.0, 2026-12-13): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
-2. **[Explicit local stability of the disk for the third Dirichlet eigenvalue, without symmetry assumptions](paper/)** (version 1.0, 2026-12-13): [English PDF](paper/local-stability-en.pdf) · [中文 PDF](paper/local-stability-zh.pdf)
+2. **[Explicit local stability of the disk for the third Dirichlet eigenvalue, without symmetry assumptions](paper/)** (version 2.0, 2026-12-13): [English PDF](paper/local-stability-en.pdf) · [中文 PDF](paper/local-stability-zh.pdf)
 3. **[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)** (version 1.0, 2026-12-04): [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
 
 ## Main results of the rotational-symmetry paper (version 4.0)
@@ -31,7 +31,7 @@ J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for th
 
 Main tools: a sharp angular inequality for rotation characters (coefficient 1 − 4/k²), a Krahn–Szegő type bound for nested nodal domains, a ray reduction closed by the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and, for the threefold case, an area-radius reformulation with two-mode barrier functions that turns (S) into finitely many polynomial inequalities.
 
-## Main results of the local-stability paper (version 1.0)
+## Main results of the local-stability paper (version 2.0)
 
 Area is normalised to π and α is the Fraenkel asymmetry (the area of the symmetric difference with the nearest unit disk, divided by π). No symmetry is assumed.
 
@@ -39,7 +39,9 @@ Area is normalised to π and α is the Fraenkel asymmetry (the area of the symme
 |---|---|
 | **Theorem A**: α ≤ 1.5·10⁻⁵ ⇒ λ₃ ≥ J + 10⁻⁷α² | proved (audited step by step by Claude; constants checked in exact rational arithmetic) |
 | **Theorem B**: eight explicit criteria for thick shells (domains between two concentric circles), e.g. B₀.₉₅ ⊂ Ω ⊂ B₁.₀₅ | proved, exact rational certificate |
-| **Theorem C**: a nondisk minimizer with diameter < 10 and λ₃ ≤ J has a hole of area fraction > 7.5·10⁻⁶ in B₀.₉₄₁ or as much area outside B₁.₀₀₂ | proved (the diameter bound for minimizers has not been audited) |
+| **Theorem C (strengthened in 2.0)**: every nondisk global minimizer has a hole of area fraction > 8·10⁻⁶ in B₀.₉₄ or area fraction > 0.0018 outside B₁.₀₀₂; no diameter assumption | proved (audited step by step by Claude; constants checked in exact integer arithmetic) |
+| **Theorem D (new in 2.0)**: global minimizers have essential diameter ≤ 5.293·√area | proved (first-order optimality condition only; audited by Claude) |
+| **Theorem E (new in 2.0)**: a protrusion of length L ≤ 0.1 of a minimizer has area fraction > 0.27L²/log(1/L), plus seven finite-scale thresholds | proved (audited by Claude; the seven ratios recomputed independently in 50-digit arithmetic) |
 | A counterexample to the per-circle inequality, and the two-lobe criterion s − \|η\| ≤ 3/10 ⇒ λ₃ ≥ 15 | proved |
 | The global conjecture (needs a global certificate covering the intermediate range) | **open** |
 
@@ -67,7 +69,8 @@ pip install numpy scipy sympy
 # version 4.0: all K >= 3 and local stability without symmetry
 cd code
 node kfold-universal-two-mode.mjs            # angular-constant comparison + radial certificate (about 15 s)
-node asymmetric-area-green.mjs               # local stability (Theorem A) and the dichotomy (Theorem C)
+node asymmetric-area-green.mjs               # local stability (Theorem A) and the dichotomy (Theorem C, diameter version)
+node stationary-outer-tail.mjs               # Theorem E thresholds and Theorem C for minimizers (version 2.0)
 node asymmetric-thick-shell-certificate.mjs  # thick-shell certificate (eight rows)
 node asymmetric-trace-certificate.mjs        # thin shells and the two-lobe criterion
 node asymmetric-phase-pair.mjs               # counterexample to the per-circle inequality (numerical)
@@ -113,7 +116,7 @@ These checks cover the **computations** only; the logic of the theorems must be 
 
 ## Scope of trust
 
-- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-13). The audit of steps (A1)–(A6), (B1)–(B6) and (G1) behind the local-stability paper is in [notes/Claude審核_面積差的顯式局部穩定性.md](notes/Claude審核_面積差的顯式局部穩定性.md) (in Chinese).
+- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-13). The audit of steps (A1)–(A6), (B1)–(B6) and (G1) behind the local-stability paper is in [notes/Claude審核_面積差的顯式局部穩定性.md](notes/Claude審核_面積差的顯式局部穩定性.md) (in Chinese). The audit of the stationarity, diameter and protrusion arguments and of (G3) is in [notes/Claude審核_外部凸起與G3.md](notes/Claude審核_外部凸起與G3.md).
 - The analytic proofs of version 2.x were checked independently by both models; the two-layer cover (k3-s-two-shell-cover.mjs) uses binary64 arithmetic with directed error margins, the other certificates use exact rational arithmetic; the computer-assisted parts use exact rational arithmetic, with floating point used only to propose candidates. The certificates are only as correct as the programs.
 - For Theorem D, Claude checked the reduction, the angular bound, the two-mode identity and the derivative formulas of the barriers line by line (the derivatives also with sympy), and reran all certificates with matching results; the internals of the certificate code have not been audited line by line.
 - Claude checked the extension of Theorem D to all K ≥ 3 (the comparison of angular constants and the monotonicity of the criterion polynomials).

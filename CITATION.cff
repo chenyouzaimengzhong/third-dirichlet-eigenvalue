@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "GPT Longniang（龍娘）"
   - name: "Claude Daxiaojie（大小姐）"
-version: "4.0"
+version: "4.1"
 date-released: "2026-12-13"
 license: Apache-2.0
 repository-code: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
@@ -23,7 +23,7 @@ references:
     authors:
       - name: "GPT Longniang（龍娘）"
       - name: "Claude Daxiaojie（大小姐）"
-    version: "1.0"
+    version: "2.0"
     year: 2026
     url: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
   - type: generic

@@ -39,12 +39,12 @@
 \address{Claude Daxiaojie: Anthropic Claude model}
 
 \thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. The analytic arguments were derived by the first author and checked step by step by the second author. Scalar inequalities between explicit constants are certified by exact integer programs with outward rounding; the programs are distributed with the paper and have been rerun by both authors.}
-\date{December 13, 2026 (version 1.0)}
+\date{December 13, 2026 (version 2.0)}
 \subjclass[2020]{35P15; 49Q10, 49R05, 35J25}
 \keywords{Dirichlet Laplacian, third eigenvalue, quantitative stability, Fraenkel asymmetry, Bessel functions, Green function}
 
 \begin{abstract}
-Let $\Omega\subset\R^2$ be a bounded open set of area $\pi$ and let $J=j_{1,1}^2\approx14.682$ be the third Dirichlet eigenvalue of the unit disk. Without any symmetry, connectedness or boundary regularity assumption we prove that if the Fraenkel asymmetry $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ is at most $1.5\cdot10^{-5}$, then $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$. In particular the disk is a local minimizer of $|\Omega|\lambda_3(\Omega)$ in an explicit $L^1$ neighbourhood, with quadratic stability. We also prove sufficient conditions of thick-shell type: if the centroid is at the origin and $B_{0.95}\subset\Omega\subset B_{1.05}$, then $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$. Seven further admissible pairs of radii are listed, among them $B_{0.865}\subset\Omega\subset B_{1.001}$, and one of them allows a hole inside the inner disk. As a consequence, a hypothetical minimizer that differs from the disk must either miss more than $7.5\cdot10^{-6}$ of the area of $B_{0.941}$ or carry more than $7.5\cdot10^{-6}$ of its area outside $B_{1.002}$, provided its diameter is less than $10$. The proofs split $\Omega$ into an inner disk, where the eigenfunctions are expanded in Bessel modes of their trace, and an outer shell, where a positive radial solution and an averaging operator keep track of the first angular moment. A monotone Bessel energy pays for holes in the inner disk, and a Green function estimate localizes the gradient on small sets. We also show by a perturbative example with a genuinely double eigenvalue why the circle-by-circle estimates used for rotationally symmetric domains cannot be transplanted to general domains.
+Let $\Omega\subset\R^2$ be a bounded open set of area $\pi$ and let $J=j_{1,1}^2\approx14.682$ be the third Dirichlet eigenvalue of the unit disk. Without any symmetry, connectedness or boundary regularity assumption we prove that if the Fraenkel asymmetry $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ is at most $1.5\cdot10^{-5}$, then $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$. In particular the disk is a local minimizer of $|\Omega|\lambda_3(\Omega)$ in an explicit $L^1$ neighbourhood, with quadratic stability. We also prove sufficient conditions of thick-shell type: if the centroid is at the origin and $B_{0.95}\subset\Omega\subset B_{1.05}$, then $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$. Seven further admissible pairs of radii are listed, among them $B_{0.865}\subset\Omega\subset B_{1.001}$, and one of them allows a hole inside the inner disk. For global minimizers we prove, from the first-order optimality condition alone, that the essential diameter is at most $5.293\sqrt{|\Omega|}$ and that a protrusion of length $L\le0.1$ carries area more than $0.27\pi L^2/\log(1/L)$. As a consequence, a minimizer that differs from the disk must either miss more than $8\cdot10^{-6}$ of the area of $B_{0.94}$ or carry more than $0.0018$ of its area outside $B_{1.002}$, with no further assumption. The proofs split $\Omega$ into an inner disk, where the eigenfunctions are expanded in Bessel modes of their trace, and an outer shell, where a positive radial solution and an averaging operator keep track of the first angular moment. A monotone Bessel energy pays for holes in the inner disk, and a Green function estimate localizes the gradient on small sets. We also show by a perturbative example with a genuinely double eigenvalue why the circle-by-circle estimates used for rotationally symmetric domains cannot be transplanted to general domains.
 \end{abstract}
 
 \maketitle
@@ -105,20 +105,49 @@ For instance, $B_{0.95}\subset\Omega\subset B_{1.05}$ with centroid at the origi
 The third result is a consequence for possible minimizers.
 
 \begin{mainthm}[dichotomy]\label{thm:C}
-Let $\Omega$ be a bounded open set with $|\Omega|=\pi$, centroid at the origin, $\lambda_3(\Omega)\le J$, essential diameter less than $10$, and $|\Omega\triangle D|>0$. Then
+Let $\Omega$ be a global minimizer of $|\Omega|\lambda_3(\Omega)$ among quasi-open sets, normalized by $|\Omega|=\pi$ and with centroid at the origin. If $|\Omega\triangle D|>0$, then
 \[
-\frac{|B_{0.941}\setminus\Omega|}{\pi}>7.5\cdot10^{-6}\qquad\text{or}\qquad
-\frac{|\Omega\setminus B_{1.002}|}{\pi}>7.5\cdot10^{-6}.
+\frac{|B_{0.94}\setminus\Omega|}{\pi}>8\cdot10^{-6}\qquad\text{or}\qquad
+\frac{|\Omega\setminus B_{1.002}|}{\pi}>0.0018 .
+\]
+The same conclusion with the thresholds $|B_{0.941}\setminus\Omega|/\pi>7.5\cdot10^{-6}$ or $|\Omega\setminus B_{1.002}|/\pi>7.5\cdot10^{-6}$ holds for every quasi-open $\Omega$ with $|\Omega|=\pi$, centroid at the origin, $\lambda_3(\Omega)\le J$, essential diameter less than $10$ and $|\Omega\triangle D|>0$.
+\end{mainthm}
+
+A global minimizer exists among quasi-open sets by Bucur's theorem~\cite{bucur} and satisfies $\lambda_3\le J$. The next two results concern such minimizers and use only the first-order optimality condition; they supply the geometric input for Theorem~\ref{thm:C}. Write $\operatorname{diam}_{\rm ess}$ for the diameter of the support up to null sets.
+
+\begin{mainthm}[diameter]\label{thm:D}
+Every global minimizer $\Omega$ of $|\Omega|\lambda_3(\Omega)$ among quasi-open sets satisfies
+\[
+\operatorname{diam}_{\rm ess}(\Omega)\le C_0\sqrt\pi\,j_{1,1}\sqrt{|\Omega|}<5.294\sqrt{|\Omega|},\qquad C_0=0.77935\ldots
 \]
 \end{mainthm}
 
-A global minimizer of $\lambda_3$ under the area constraint exists among quasi-open sets by Bucur's theorem~\cite{bucur} and satisfies $\lambda_3\le J$. The first author's research notes also derive a diameter bound $5.30\sqrt{|\Omega|}$ for such minimizers from a cross-section analysis of the shape-derivative stress tensor. We have not reviewed that bound independently, so it is not used here: Theorem~\ref{thm:C} assumes the diameter bound as a hypothesis.
+\begin{mainthm}[protrusions]\label{thm:E}
+Let $\Omega$ be as in Theorem~\ref{thm:D} with $|\Omega|=\pi$, let $e$ be a unit vector, $h_e=\operatorname{ess\,sup}_\Omega x\cdot e$, and $M_e(L)=|\Omega\cap\{x\cdot e>h_e-L\}|/\pi$. Then
+\[
+M_e(L)>\frac{0.27\,L^2}{\log(1/L)}\qquad(0<L\le0.1),
+\]
+and $M_e(L)>M$ for each pair $(M,L)$ in Table~\ref{tab:tips}.
+\end{mainthm}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$M$ & $7.5\cdot10^{-6}$ & $9.8\cdot10^{-5}$ & $3\cdot10^{-4}$ & $8.2\cdot10^{-4}$ & $1.3\cdot10^{-3}$ & $1.5\cdot10^{-3}$ & $1.8\cdot10^{-3}$\\
+$L$ & $0.00835$ & $0.028$ & $0.048$ & $0.078$ & $0.098$ & $0.108$ & $0.118$\\
+\bottomrule
+\end{tabular}
+\caption{Pairs for Theorem~\ref{thm:E}: the tip of depth $L$ in any direction has area more than $\pi M$.}\label{tab:tips}
+\end{table}
+
+In particular, if $|\Omega\setminus B_r(b)|/\pi\le M$ for some centre $b$, then $\Omega\subset B_{r+L}(b)$ up to a null set. This is how Theorem~\ref{thm:E} enters the proof of Theorem~\ref{thm:C}.
 
 \subsection*{What is not proved}
-The conjecture itself remains open: Theorems~\ref{thm:A}--\ref{thm:C} are local. In a companion paper~\cite{rotsym} we prove the conjecture for all sets with a rotational symmetry of order at least three. Section~\ref{sec:obstruction} explains why the circle-by-circle estimates of that paper cannot simply be repeated without symmetry. Even for genuinely double second eigenfunctions with a single common zero of winding number one, the needed per-circle inequality can fail (Proposition~\ref{prop:obstruction}).
+The conjecture itself remains open: Theorems~\ref{thm:A}--\ref{thm:C} are local, and Theorem~\ref{thm:C} leaves the minimizers with a hole of area fraction above $8\cdot10^{-6}$ in $B_{0.94}$ or with more than $0.0018$ of their area outside $B_{1.002}$. In a companion paper~\cite{rotsym} we prove the conjecture for all sets with a rotational symmetry of order at least three. Section~\ref{sec:obstruction} explains why the circle-by-circle estimates of that paper cannot simply be repeated without symmetry. Even for genuinely double second eigenfunctions with a single common zero of winding number one, the needed per-circle inequality can fail (Proposition~\ref{prop:obstruction}).
 
 \subsection*{Method}
-The main idea is to split $\Omega$ along the circle $r=a$. In the inner disk $B_a$, an eigenfunction is the Helmholtz extension of its trace plus a function with zero trace; the trace is expanded in angular modes, whose cost is given by the Bessel logarithmic derivatives $\mu_n$. Two complex linear conditions, available in the three-dimensional span of the first three eigenfunctions, remove the only negative zero-trace direction and one of the two rotation directions of the first angular mode. In the shell $a<r<R$, a positive radial solution $W$ converts the energy into a positive quadratic form, and the loss caused by missing per-circle mean-zero conditions is recorded by an explicit averaging operator $T$. The first angular mode, which carries the eigenvalue $J$, is then closed by a single weighted Cauchy--Schwarz inequality whose threshold is supplied by a Wronskian identity. For Theorem~\ref{thm:A}, a monotone Bessel energy $p'^2+p^2/r^2+Jp^2$ shows that holes in the inner disk cost at least a fixed multiple of their area, and the gradient on the holes is controlled by duality with the Green function of the disk. Thin outer parts are cut off by an exponentially weighted Faber--Krahn argument.
+The main idea is to split $\Omega$ along the circle $r=a$. In the inner disk $B_a$, an eigenfunction is the Helmholtz extension of its trace plus a function with zero trace; the trace is expanded in angular modes, whose cost is given by the Bessel logarithmic derivatives $\mu_n$. Two complex linear conditions, available in the three-dimensional span of the first three eigenfunctions, remove the only negative zero-trace direction and one of the two rotation directions of the first angular mode. In the shell $a<r<R$, a positive radial solution $W$ converts the energy into a positive quadratic form, and the loss caused by missing per-circle mean-zero conditions is recorded by an explicit averaging operator $T$. The first angular mode, which carries the eigenvalue $J$, is then closed by a single weighted Cauchy--Schwarz inequality whose threshold is supplied by a Wronskian identity. For Theorem~\ref{thm:A}, a monotone Bessel energy $p'^2+p^2/r^2+Jp^2$ shows that holes in the inner disk cost at least a fixed multiple of their area, and the gradient on the holes is controlled by duality with the Green function of the disk. Thin outer parts are cut off by an exponentially weighted Faber--Krahn argument. For minimizers, the first variation of the eigenvalue cluster gives a positive semidefinite weight on the eigenspace and a divergence-free stress tensor; integrating it over lines yields a cross-section balance, which controls the diameter (Theorem~\ref{thm:D}) and the mass near the tip of any protrusion (Theorem~\ref{thm:E}).
 
 \subsection*{Computer assistance}
 The scalar constants (Bessel logarithmic derivatives, ranges of $W$ and of related functions, finite sums over modes) are bounded by exact integer programs with outward rounding. No sampling of domains is used. Section~\ref{sec:verification} lists the programs.
@@ -353,7 +382,93 @@ Let $V=(1-m)^{-1/2}U\subset B_{1.029}$, so $|V|=\pi$. The removed part lies outs
 \lambda_3(\Omega)-J\ge\frac{J+5\cdot10^{-7}A'^2}{1-m}-m-J\ge13m+5\cdot10^{-7}A'^2\ge10^{-7}\alpha(\Omega)^2 .\qquad\qed
 \]
 
+
+\section{Stationarity and the diameter of minimizers}\label{sec:stationary}
+
+In this section $\Omega$ is a global minimizer of $|\Omega|\lambda_3(\Omega)$ among quasi-open sets, $A=|\Omega|$, $\lambda=\lambda_3(\Omega)$, and $A\lambda\le\pi J$. Functions of $H_0^1(\Omega)$ are extended by zero.
+
+\begin{lemma}[optimality condition]\label{lem:weight}
+Let $u_1,\dots,u_k$ be an $L^2$-orthonormal basis of the $\lambda$-eigenspace and $U=(u_1,\dots,u_k)^{\mathsf T}$. There is a symmetric matrix $\Theta\succeq0$ with $\operatorname{tr}\Theta=1$ such that, with $\mathbf v=\Theta^{1/2}U$, $\varrho=|\mathbf v|^2$, $G_{ij}=\partial_i\mathbf v\cdot\partial_j\mathbf v$ and $c^2=\lambda/A$, the tensor
+\[
+\mathcal T=G-\tfrac12\big(\operatorname{tr}G-\lambda\varrho+c^2\mathbf 1_\Omega\big)I
+\]
+is divergence free on $\R^2$ in the sense of distributions. Moreover $\Delta\varrho=2(\operatorname{tr}G-\lambda\varrho)$ on $\R^2$.
+\end{lemma}
+
+\begin{proof}
+For a smooth compactly supported vector field $X$, pull $H_0^1(\Omega)$ back along $\mathrm{Id}+tX$. The energy and mass forms depend analytically on $t$, and by perturbation theory for the eigenvalue cluster at $\lambda$, the first-order variations of $|\Omega_t|\lambda_i(\Omega_t)/A$ for the cluster are the eigenvalues of the matrix
+\[
+B_X(u,v)=\int_\Omega\Big[\big(\nabla u\cdot\nabla v-\lambda uv+c^2\avg{u,v}_{L^2}\big)\operatorname{div}X-\nabla u^{\mathsf T}(DX+DX^{\mathsf T})\nabla v\Big]
+\]
+on the eigenspace. If some $B_X$ were negative definite, every branch of the cluster, and in particular $\lambda_3$, would decrease, contradicting minimality. The matrices $B_X$ form a linear space that avoids the open cone of negative definite matrices, so by the separation theorem there is $\Theta\succeq0$, $\Theta\ne0$, with $\operatorname{tr}(\Theta B_X)=0$ for all $X$; normalize $\operatorname{tr}\Theta=1$. Expanding gives $\operatorname{tr}(\Theta B_X)=-2\int\mathcal T:DX$, so $\operatorname{div}\mathcal T=0$. Testing the weak eigenvalue equation of each component with $\mathbf v_i\eta$, $\eta\in C_c^\infty(\R^2)$, and summing gives the identity for $\Delta\varrho$.
+\end{proof}
+
+Fix orthonormal coordinates $(x,y)$. For a.e.\ $x$ let $\ell(x)$ be the length of the section $\Omega_x$ and put $\Phi(x)=\int\varrho\,dy$, $E_x=\int|\partial_x\mathbf v|^2dy$, $E_y=\int|\partial_y\mathbf v|^2dy$.
+
+\begin{lemma}[cross-section balance]\label{lem:balance}
+For a.e.\ $x$, $E_x-E_y+\lambda\Phi=c^2\ell$, and in the sense of distributions $\Phi''=4E_x-2c^2\ell=4E_y-4\lambda\Phi+2c^2\ell$. Moreover $\int E_x\,dx=\int E_y\,dx=\lambda/2$, $\int\Phi=1$, and $E_y\ge\pi^2\Phi/\ell^2$.
+\end{lemma}
+
+\begin{proof}
+Integrating $\operatorname{div}\mathcal T=0$ over $y$ shows that $\int\mathcal T_{11}\,dy$ has zero derivative in $x$; being compactly supported it vanishes, which is the first identity. Integrating $\Delta\varrho$ over $y$ gives $\Phi''=2(E_x+E_y)-2\lambda\Phi$, and combining the two gives the second. Integrating the first identity in $x$ and using $\int\ell=A$, $\int\Phi=\operatorname{tr}\Theta=1$ gives $\int E_x=\int E_y$, and their sum is $\lambda$. On a.e.\ line, $\mathbf v$ is in $H^1$ and vanishes a.e.\ off $\Omega_x$; its nonzero set is a union of intervals of total length at most $\ell(x)$, and the one-dimensional Poincaré inequality on each interval gives the last bound.
+\end{proof}
+
+\begin{lemma}[no empty strips]\label{lem:nostrip}
+Every open subinterval of the projection of $\Omega$ to a line between its essential endpoints has positive $\int\ell$.
+\end{lemma}
+
+\begin{proof}
+Otherwise $\Omega$ splits into two quasi-open parts of positive area separated by a null strip, and the spectrum is the union of the two spectra. If the first three eigenvalues come from one part, keeping that part and rescaling to area $A$ lowers $A\lambda_3$. If two come from one part and one from the other, the Krahn--Szeg\H{o} and Faber--Krahn inequalities give $A\lambda_3\ge3\pi j_{0,1}^2>\pi j_{1,1}^2$, contradicting $A\lambda\le\pi J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+By Lemma~\ref{lem:balance} and minimization over $\ell>0$,
+\[
+\Phi''+4\lambda\Phi\ge\frac{4\pi^2\Phi}{\ell^2}+2c^2\ell\ge3(4\pi^2)^{1/3}c^{4/3}\Phi^{1/3}.
+\]
+With $t=\sqrt\lambda\,x$ and $P(t)=A\sqrt\lambda\,\Phi(x)$ this reads $P''+4P\ge aP^{1/3}$, $a=3(4\pi^2)^{1/3}$, with $\int P\,dt=A\lambda$, and $P\in W^{2,1}$ vanishes with $P'$ at the endpoints of the projection. By Lemma~\ref{lem:nostrip}, $P$ does not vanish on any open subinterval. Let $M_*=(a/4)^{3/2}=3\sqrt3\pi/4$, $r=1/3$ and $h=rM_*$. Where $P<h$ we have $P''\ge bP^{1/3}$ with $b=a-4h^{2/3}>0$. Starting from a minimum point (or an endpoint) and multiplying by $P'$, $(P')^2\ge\frac32b(P-P_0)^{4/3}$, so each monotone arc in $\{P<h\}$ has length at most $L_r=\sqrt{6/b}\,h^{1/3}$ and deficit $\int(h-P)\le\frac34hL_r$. Every component of $\{P\ge h\}$ contains an interior maximum $M\ge M_*$ (a smaller maximum would be a point of strict convexity), and $P\ge M\cos2s$ at distance $s\le\frac12\arccos r$ from it, so each such component has mass at least $M_*\sqrt{1-r^2}$ and excess over $h$ at least $E_r=M_*(\sqrt{1-r^2}-r\arccos r)$. With $m\ge1$ components of $\{P\ge h\}$ there are at most $2m$ monotone low arcs, hence
+\[
+hD_t\le A\lambda+m\big(\tfrac32hL_r-E_r\big),\qquad m\le\frac{A\lambda}{M_*\sqrt{1-r^2}},
+\]
+where $D_t$ is the length of the projection in the variable $t$. This gives $D_t\le C_0A\lambda$ with $C_0=1/h+\max(0,\frac32L_r-E_r/h)/(M_*\sqrt{1-r^2})=0.77935\ldots$, and the projection length in $x$ is at most $C_0A\sqrt\lambda\le C_0\sqrt{\pi J}\sqrt A$.
+\end{proof}
+
+\section{Protrusions: proof of Theorem~\ref{thm:E}}\label{sec:tips}
+
+Let $|\Omega|=\pi$, so $c^2\ell=\lambda w$ with $w=\ell/\pi$, and $\int w=1$. Measure depth from the tip, $s=h_e-x\cdot e$, and write $\Phi,E_s,E_y$ as in Lemma~\ref{lem:balance}. Put $Y=\Phi/\lambda$ and $\omega=2\sqrt\lambda<2\sqrt{15}$. By Lemma~\ref{lem:balance},
+\begin{equation}\label{eq:T2}
+Y''+4\lambda Y=\frac{4E_y}\lambda+2w\ge\frac{4Y}{w^2}+2w\ge3\sqrt[3]4\,Y^{1/3},
+\end{equation}
+$Y(0)=Y'(0)=0$, $Y'(s)=\lambda^{-1}\int_0^s(4E_s-2\lambda w)\le2$, and $Y(s)\le s/2$ because $\mathbf v$ vanishes at the tip and $\int E_s\le\lambda/2$.
+
+\emph{Positivity and a ratio bound.} With $g=Y''+\omega^2Y\ge2w$, $Y(s)=\int_0^s\omega^{-1}\sin(\omega(s-t))g(t)\,dt$ and $Y'(s)=\int_0^s\cos(\omega(s-t))g(t)\,dt$. For $0<s\le0.12$ we have $\omega s<\pi/2$, both are positive by Lemma~\ref{lem:nostrip}, and $q=Y/Y'\le\tan(\omega s)/\omega$.
+
+\emph{Cubic growth.} For $0<\sigma\le0.012$, $Y(\sigma)\ge0.7\sigma^3$. Otherwise $Y^{2/3}\le\sigma^2$ on $[0,\sigma]$, so \eqref{eq:T2} gives $Y''\ge b_0Y^{1/3}$ with $b_0=4.76-60\cdot0.012^2$; multiplying by $Y'$ and integrating twice, $Y(\sigma)\ge(b_0/6)^{3/2}\sigma^3>0.7\sigma^3$.
+
+\emph{An exponential bound.} For $\sigma<s\le L\le0.12$, \eqref{eq:T2} without the term $2w$ gives $q'\le A_q-4q^2/w^2$ with $A_q=1+4\lambda q^2\le\sec^2(\omega s)$. The tangent line of $x^{-1/2}$ at $x=A_q$ gives
+\[
+w\ge\frac{2q}{\sqrt{A_q-q'}}\ge\frac{2q}{\sqrt{A_q}}+\frac{d}{ds}\Psi(q),\qquad\Psi(u)=\frac{1-(1+4\lambda u^2)^{-1/2}}{4\lambda}.
+\]
+If $M_e(L)\le M$, then with $B=M+\sigma^2/2\ge M+\Psi(q(\sigma))$ and $u=q(L)$,
+\[
+2\int_\sigma^Lq\cos(\omega s)\,ds\le B-\Psi(u).
+\]
+Since $\sqrt{\cos(\omega s)}\ge1-18s^2$ for $s\le0.12$, Cauchy--Schwarz with $D=L-\sigma-6(L^3-\sigma^3)$ and $X=2D^2$ gives
+\begin{equation}\label{eq:T4}
+\log\frac{Y(L)}{Y(\sigma)}=\int_\sigma^L\frac{ds}{q}\ge\frac{X}{B-\Psi(u)} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Take $\sigma=L^2$ in \eqref{eq:T4}. The left side is less than $\log(L/(1.4L^6))<5\log(1/L)$, and $D\ge0.84L$, so $M>2(0.84)^2L^2/(5\log(1/L))-L^4/2>0.27L^2/\log(1/L)$. For the table, $\Psi(u)\ge Ku^2$ with $K=\frac12-60B$, $1/(B-\Psi)\ge1/B+\Psi/B^2$ and $Y(L)=uY'(L)\le2u$ give $0.7\sigma^3e^{X/B}\le2ue^{-XKu^2/B^2}\le B\sqrt{2/(eXK)}$, that is,
+\[
+\mathcal C=\tfrac12XK\,(0.7\sigma^3/B)^2\exp(1+2X/B)\le1 .
+\]
+For each row of Table~\ref{tab:tips} with $\sigma=0.00056,0.0022,0.004,0.007,0.009,0.010,0.011$, an integer interval computation gives $\mathcal C>1.16$, a contradiction.
+\end{proof}
+
 \section{The dichotomy: proof of Theorem~\ref{thm:C}}\label{sec:dichotomy}
+
+\subsection{The version with diameter}
 
 Suppose both areas are at most $M=7.5\cdot10^{-6}$. The centroid identity and the diameter hypothesis give $|x|\le10$ almost everywhere on $\Omega$. Run the cut-off of Section~\ref{sec:small} starting from $r_0=1.002$. The result is $U$ with $m\le M$, radius at most $1.002+0.028$ and $\lambda_3(U)\le\lambda_3(\Omega)+m$. Its centroid satisfies $|b|\le10M/(1-M)<10^{-4}$. Let $V=(U-b)/\sqrt{1-m}$. Then $V\subset B_{1.03}$ and $H=|B_{0.94}\setminus V|/\pi<8\cdot10^{-6}$, because the preimage of $B_{0.94}$ lies in $B_{0.941}$. Moreover $|V\setminus D|/\pi<0.005$, and since $f$ ranges in $(0.348,0.566)$ and the missing length inside the shell does not exceed the extra length, $\Delta<0.0011$.
 
@@ -361,14 +476,23 @@ In the proof of Lemma~\ref{lem:B1} the smallness of $A$ was used only to bound $
 \[
 \frac{0.99}{0.99-0.297}\big(0.022+3.74\cdot0.176+2\cdot3.74\cdot1.34^2\cdot0.0011\big)<0.995,
 \]
-so Lemma~\ref{lem:B1} holds with $0.005\Delta$ in place of $0.02\Delta$. Since $0.005\cdot0.63>0.001$, \eqref{eq:B5} and \eqref{eq:B6} are unchanged. Scaling back gives $\lambda_3(\Omega)-J\ge13m+5\cdot10^{-7}A(V)^2$, which together with $\lambda_3(\Omega)\le J$ forces $m=0$ and $|V\triangle D|=0$, hence $|\Omega\triangle D|=0$, a contradiction.\qed
+so Lemma~\ref{lem:B1} holds with $0.005\Delta$ in place of $0.02\Delta$. Since $0.005\cdot0.63>0.001$, \eqref{eq:B5} and \eqref{eq:B6} are unchanged. Scaling back gives $\lambda_3(\Omega)-J\ge13m+5\cdot10^{-7}A(V)^2$, which together with $\lambda_3(\Omega)\le J$ forces $m=0$ and $|V\triangle D|=0$, hence $|\Omega\triangle D|=0$, a contradiction. By Theorem~\ref{thm:D}, global minimizers have essential diameter less than $5.294\sqrt\pi<10$, so this version applies to them.\qed
+
+\subsection{The version for minimizers}
+Suppose $|B_{0.94}\setminus\Omega|/\pi\le H_0=8\cdot10^{-6}$ and $|\Omega\setminus B_{1.002}|/\pi\le0.0018$. If $\Omega$ reached beyond $B_{1.12}$, the tip of depth $0.118$ in the direction of a farthest essential point would lie outside $B_{1.002}$, contradicting the last pair of Table~\ref{tab:tips}. Hence $\Omega\subset B_{1.12}$ and $A_+=|\Omega\setminus D|/\pi<1.002^2-1+0.0018<0.006$; no cut-off or rescaling is needed. Rerun Lemma~\ref{lem:B1} with $R=1.12$ and the same $a,\beta,d$. The certificate gives $L<0.176$, $0.999<W<1.195$, $0.282<f<0.566$, $0.396<f_*<0.397$, $F_D<0.055$, $I<0.138$, $C<0.362$ (so $P<0.181$), and the averaged slope bound $|f(y)-f_*|\ge0.4|y-1|$ from $1$ to every $y$. Hence $\Delta\ge0.4M_s$, $K<1.53$, and $\Delta\le(0.397-0.282+0.566-0.396)A_+<0.284A_+$.
+
+Two estimates of Lemma~\ref{lem:B1} are sharpened. For the discrete rows, with $P(\theta)=\sum_{n\in L_0}c_ne^{in\theta}$, $\sum|c_n|^2=1$, we have $|P|^2\le5$ and, since $f$ is decreasing, $\avg{F|P|^2}\le F_D+5f_*A_+$; so $\|S\|^2\le\Sigma=\frac12(LW_{\max}/W_{\min})^2+d(F_D+5f_*A_+)$. For $Te_1$, the part $r<1$ has $x$-length less than $0.062$ and truncated first moment squared at most $P\Delta$, while for $r\ge1$ the first moment is at most $f_*b(y)$ with $b(y)=\avg{\int_y^{R^2}\chi}$, $b\le A_+$ and $\int b\,dx\le M_s/2$; so $\|Te_1\|^2\le\tau\Delta$ with $\tau=W_{\max}^2(0.062P+f_*^2A_+/0.8)$. Using $(x+y)^2\le1.1x^2+11y^2$ for $|\widehat F_1|\le1.53\Delta+0.4H$, the integer certificate gives
+\[
+\frac{0.99}{0.99-\Sigma}\Big[\tau+d\big(P+1.1\cdot1.53^2\cdot0.284\cdot0.006\big)\Big]\le0.98099<0.995,
+\]
+and the factor in front of $11d(0.4)^2H^2$ is less than $11$. Therefore $Q(u)\ge\cR+0.01\|Z\|^2+[0.005\Delta-(f_*+11H)H]|t|^2$. The inner estimates \eqref{eq:B2}--\eqref{eq:B4} only involve $a$ and are unchanged, and $(1.137/1.130-1)\cdot0.396>0.002+11H_0$ and $0.005\cdot0.4>0.001$ give \eqref{eq:B5}. In the denominator, the shell now gives $\|u\|^2\le R^2\cdot\frac12(LW_{\max}/W_{\min})^2\|G\|^2<0.04\|G\|^2$, still covered by the constant $500$. Thus $\lambda_3(\Omega)\ge J+5\cdot10^{-7}A^2>J$, contradicting $\lambda_3(\Omega)\le\pi J/|\Omega|=J$.\qed
 
 \begin{remark}
 Theorem~\ref{thm:C} can be imposed as a linear disjunction in a grid relaxation of the global problem. On the area-one square grid with cell centres $x_j$, densities $\theta_j$ and $\widehat b=\sum_jh^2\theta_jx_j$, every nondisk minimizer satisfies
 \[
 h^2\sum_{|x_j-\widehat b|\le0.531+1.5h}(1-\theta_j)\ge7.5\cdot10^{-6}\quad\text{or}\quad h^2\sum_{|x_j-\widehat b|\ge0.5653-1.5h}\theta_j\ge7.5\cdot10^{-6}.
 \]
-For $h=1/3000$, the disk data violate both inequalities. We have not attempted the resulting infeasibility certificate.
+For $h=1/3000$, the disk data violate both inequalities. The same holds with the thresholds $8\cdot10^{-6}$ and $0.0018$ of the version for minimizers (keeping the radii $0.531$ and $0.5653$). We have not attempted the resulting infeasibility certificate.
 \end{remark}
 
 \section{Why the symmetric method does not transfer}\label{sec:obstruction}
@@ -408,6 +532,7 @@ Take $\Lambda=15$ and $a=0.9$. Then $a^2\Lambda=243/20$, $\mu_0>0$, $\mu_1>-41/4
 \item \emph{Local minimality of the disk for $\lambda_3$.} This is known (Wolf--Keller~\cite{wolfkeller}; see Baur~\cite[\S2.1]{baur}). Theorem~\ref{thm:A} makes it quantitative in the $L^1$ topology, with explicit radius and constant, and Theorem~\ref{thm:B} gives explicit $C^0$-type neighbourhoods.
 \item \emph{Smooth perturbations.} Dai and Zhao~\cite{daizhao} obtained a two-sided estimate for small $C^{2,\alpha}$ perturbations, including the quadratic lower bound in the asymmetry; their Remark~4.5 leaves open sets close only in area. Theorem~\ref{thm:A} covers that case for $\lambda_3$ in the plane, with a much weaker constant, and does not give their sharper two-sided form.
 \item \emph{Sums of eigenvalues.} Baur~\cite{baur} studies $|\Omega|\sum_{i\le n}\lambda_i$ near the disk. A lower bound for $S_3$ does not imply one for $\lambda_3$, because $\lambda_1$ can increase.
+\item \emph{Minimizers.} Existence of quasi-open minimizers of $\lambda_k$ is due to Bucur~\cite{bucur}, and boundedness can also be obtained by surgery arguments~\cite{bucurmaz}. Theorems~\ref{thm:D} and~\ref{thm:E} give explicit constants for $\lambda_3$ in the plane from the first-order optimality condition alone.
 \item \emph{The first eigenvalue.} For $\lambda_1$ the sharp quantitative Faber--Krahn inequality in Fraenkel asymmetry is due to Brasco, De Philippis and Velichkov~\cite{bdv}. Theorem~\ref{thm:A} is a local analogue for $\lambda_3$, whose minimizer is only conjectural.
 \end{itemize}
 
@@ -424,16 +549,18 @@ Program & Checks\\
 \texttt{asymmetric-thick-shell-}\newline\texttt{certificate.mjs} & Theorem~\ref{thm:B}: $W$ and $f$ enclosures, $C$, $K$, $\tau_1$, and \eqref{eq:split}/\eqref{eq:junction} over $32\times256$ boxes\\
 \texttt{asymmetric-trace-}\newline\texttt{certificate.mjs} & Proposition~\ref{prop:lobes} and the Bessel signs\\
 \texttt{asymmetric-phase-pair.mjs} & numerical cross-check of Proposition~\ref{prop:obstruction}\\
+\texttt{stationary-outer-tail.mjs} & the cut-off comparison and the seven ratios $\mathcal C$ of Theorem~\ref{thm:E}; the constants of the version of Theorem~\ref{thm:C} for minimizers (value $0.980990$); also reruns the checks above; option \texttt{4096 26}\\
 \bottomrule
 \end{tabular}}
 \end{center}
 
-The programs need only Node.js. The second author rederived every step of Sections~\ref{sec:splitting}--\ref{sec:dichotomy} and recomputed the constants of Section~\ref{sec:small} independently in floating point. The narrowest margins are $\cE(a)/(2f_*)=1.13789$ (bound $1.137$), $\mu_3=1.0132$ (bound $1$), $c_2=0.1074$ (bound $0.1$) and $c_4=0.1295$ (bound $0.12$); the integer certificate encloses all of them with outward rounding. An earlier version of Theorem~\ref{thm:A} with threshold $10^{-400}$ and constant $10^{-23}$, proved by an $L^4$ small-set argument, was also checked; it is superseded by the present one.
+The programs need only Node.js. For version 2.0 the second author rederived Sections~\ref{sec:stationary} and~\ref{sec:tips} and the new estimates of Section~\ref{sec:dichotomy}, recomputed $C_0$ and the seven ratios $\mathcal C$ in 50-digit arithmetic (smallest value $1.16063$), and traced every new constant to the certificate. The second author also rederived every step of Sections~\ref{sec:splitting}--\ref{sec:small} and recomputed the constants of Section~\ref{sec:small} independently in floating point. The narrowest margins are $\cE(a)/(2f_*)=1.13789$ (bound $1.137$), $\mu_3=1.0132$ (bound $1$), $c_2=0.1074$ (bound $0.1$) and $c_4=0.1295$ (bound $0.12$); the integer certificate encloses all of them with outward rounding. An earlier version of Theorem~\ref{thm:A} with threshold $10^{-400}$ and constant $10^{-23}$, proved by an $L^4$ small-set argument, was also checked; it is superseded by the present one.
 
 \begin{thebibliography}{99}
 \bibitem{baur} M.~Baur, Sums of Dirichlet eigenvalues in proximity of the disk and the ball, arXiv:2610.13256 (2026).
 \bibitem{berger} A.~Berger, The eigenvalues of the Laplacian with Dirichlet boundary condition in $\R^2$ are almost never minimized by disks, \emph{Ann. Global Anal. Geom.} 47 (2015), 285--304.
 \bibitem{bdv} L.~Brasco, G.~De Philippis, B.~Velichkov, Faber--Krahn inequalities in sharp quantitative form, \emph{Duke Math. J.} 164 (2015), 1777--1831.
+\bibitem{bucurmaz} D.~Bucur, D.~Mazzoleni, A surgery result for the spectrum of the Dirichlet Laplacian, \emph{SIAM J. Math. Anal.} 47 (2015), 4451--4466.
 \bibitem{bucur} D.~Bucur, Minimization of the $k$-th eigenvalue of the Dirichlet Laplacian, \emph{Arch. Ration. Mech. Anal.} 206 (2012), 1073--1083.
 \bibitem{blnp} D.~Bucur, J.~Lamboley, M.~Nahon, R.~Prunier, Sharp quantitative stability of the Dirichlet spectrum near the ball, arXiv:2304.10916.
 \bibitem{daizhao} G.~Dai, L.~Zhao, Local minimizers of higher Dirichlet eigenvalues, arXiv:2611.38627 (2026).

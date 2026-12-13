@@ -78,7 +78,7 @@ function propagate(a2,R2,lambda,beta){
  }
  // Average over t in [0,1]. For s in cell k, s*t hits cell j or j-1
  // when k*t is in [j-1,j]. Weight 2(1-t) integrates exactly.
- let C=0n,Dmax=0n;
+ let C=0n,Dmax=0n,secant=100n*U;
  for(const side of [0,1]){
    const bins=side?sides[1]:sides[0].reverse();
    let sf=0n,sm=0n,weighted=0n,upper=0n,su=0n;
@@ -86,13 +86,16 @@ function propagate(a2,R2,lambda,beta){
      const [f,l,h]=bins[i],[prev,pl]=bins[Math.max(i-1,0)];
      const low=min(l,pl);
      sf+=max(f,prev);weighted+=2n*sm+low;sm+=low;
+     // sm bounds the sum of the rescaled slopes over [0,1], also for
+     // a partial last bin. This gives |f(y)-f(1)| >= secant * |y-1|.
+     secant=min(secant,floor(sm,BigInt(i+1)));
      C=max(C,ceil(2n*sf*sf,weighted));
      upper+=2n*su+h;su+=h;
    }
    const width=side?sub(R2,one):sub(one,a2);
    Dmax+=mul(sq(width),pt(ceil(upper,2n*BigInt(N)**2n)))[1];
  }
- return {inner,L,I,FD,F1,wm:pt(wm),wM:pt(wM),fm:pt(fm),fM:pt(fM),m:pt(m),C:pt(C),Dmax};
+ return {inner,L,I,FD,F1,wm:pt(wm),wM:pt(wM),fm:pt(fm),fM:pt(fM),m:pt(m),C:pt(C),Dmax,secant:pt(secant)};
 }
 function test(ai,ri,ci,ki=0){
  const a=rat(ai,1000),R=rat(ri,1000),c=rat(ci,1000),k=rat(ki,1000);

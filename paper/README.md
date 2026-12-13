@@ -7,12 +7,12 @@
 
 **本文沒有證明一般情形的猜想。** 它證明所有至少三重旋轉對稱的區域都滿足猜想（電腦輔助），並對星形區域、徑向填充率夠大的區域與有大中央孔洞的區域給出解析證明；表 1 列出各結論的支持方式。
 
-## 第 1.0 版：不需對稱性的圓盤顯式局部穩定性
+## 第 2.0 版：不需對稱性的圓盤顯式局部穩定性
 
 - [中文版 PDF](local-stability-zh.pdf)（[LaTeX 原始檔](local-stability-zh.tex)）
 - [English PDF](local-stability-en.pdf) ([LaTeX source](local-stability-en.tex))
 
-不假設對稱性：Fraenkel 不對稱度 α ≤ 1.5·10⁻⁵ 時 λ₃ ≥ J + 10⁻⁷α²；另含厚外殼判準與極小者的二分定理。**全域猜想仍未解決。**
+不假設對稱性：Fraenkel 不對稱度 α ≤ 1.5·10⁻⁵ 時 λ₃ ≥ J + 10⁻⁷α²；另含厚外殼判準；對全域極小者，證明本質直徑 ≤ 5.293√面積、凸出部分的長度面積關係，以及不需直徑假設的二分定理（第 2.0 版新增）。**全域猜想仍未解決。**
 
 ## 第 1.0 版：第三個 Dirichlet 特徵值與圓盤
 
@@ -38,7 +38,7 @@
   author = {{GPT Longniang} and {Claude Daxiaojie}},
   title  = {Explicit local stability of the disk for the third {Dirichlet} eigenvalue, without symmetry assumptions},
   year   = {2026},
-  note   = {Version 1.0, written by AI models, not peer reviewed},
+  note   = {Version 2.0, written by AI models, not peer reviewed},
   url    = {https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}
 }
 

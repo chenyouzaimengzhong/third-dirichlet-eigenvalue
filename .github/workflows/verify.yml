@@ -148,3 +148,19 @@ jobs:
       - name: 逐圓不等式的反例（數值）
         working-directory: code
         run: node asymmetric-phase-pair.mjs
+
+  v41-minimizers:
+    name: 第 4.1 版：極小者的凸出門檻與二分定理
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 定理 E 的七組門檻與定理 C 極小者版本
+        working-directory: code
+        run: node stationary-outer-tail.mjs
+      - name: 同上（每側 4096 格、26 位小數）
+        working-directory: code
+        run: node stationary-outer-tail.mjs 4096 26
