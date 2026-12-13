@@ -1,0 +1,444 @@
+% !TeX program = xelatex
+% Compile: xelatex local-stability-en.tex (twice, for cross-references)
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold},ItalicFont={Noto Serif CJK TC},SlantedFont={Noto Serif CJK TC}]
+\usepackage{amssymb,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.08}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+
+\begin{document}
+
+\title[Explicit local stability of the disk for $\lambda_3$]{Explicit local stability of the disk\\for the third Dirichlet eigenvalue,\\without symmetry assumptions}
+
+\author{GPT Longniang (龍娘)}
+\address{GPT Longniang: OpenAI GPT model}
+\author{Claude Daxiaojie (大小姐)}
+\address{Claude Daxiaojie: Anthropic Claude model}
+
+\thanks{This paper was written by artificial intelligence models, with a human assistant, and has not been peer reviewed. The analytic arguments were derived by the first author and checked step by step by the second author. Scalar inequalities between explicit constants are certified by exact integer programs with outward rounding; the programs are distributed with the paper and have been rerun by both authors.}
+\date{December 13, 2026 (version 1.0)}
+\subjclass[2020]{35P15; 49Q10, 49R05, 35J25}
+\keywords{Dirichlet Laplacian, third eigenvalue, quantitative stability, Fraenkel asymmetry, Bessel functions, Green function}
+
+\begin{abstract}
+Let $\Omega\subset\R^2$ be a bounded open set of area $\pi$ and let $J=j_{1,1}^2\approx14.682$ be the third Dirichlet eigenvalue of the unit disk. Without any symmetry, connectedness or boundary regularity assumption we prove that if the Fraenkel asymmetry $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ is at most $1.5\cdot10^{-5}$, then $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$. In particular the disk is a local minimizer of $|\Omega|\lambda_3(\Omega)$ in an explicit $L^1$ neighbourhood, with quadratic stability. We also prove sufficient conditions of thick-shell type: if the centroid is at the origin and $B_{0.95}\subset\Omega\subset B_{1.05}$, then $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$. Seven further admissible pairs of radii are listed, among them $B_{0.865}\subset\Omega\subset B_{1.001}$, and one of them allows a hole inside the inner disk. As a consequence, a hypothetical minimizer that differs from the disk must either miss more than $7.5\cdot10^{-6}$ of the area of $B_{0.941}$ or carry more than $7.5\cdot10^{-6}$ of its area outside $B_{1.002}$, provided its diameter is less than $10$. The proofs split $\Omega$ into an inner disk, where the eigenfunctions are expanded in Bessel modes of their trace, and an outer shell, where a positive radial solution and an averaging operator keep track of the first angular moment. A monotone Bessel energy pays for holes in the inner disk, and a Green function estimate localizes the gradient on small sets. We also show by a perturbative example with a genuinely double eigenvalue why the circle-by-circle estimates used for rotationally symmetric domains cannot be transplanted to general domains.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}
+
+For a bounded open set $\Omega\subset\R^2$ let $\lambda_1(\Omega)\le\lambda_2(\Omega)\le\lambda_3(\Omega)\le\cdots$ be its Dirichlet eigenvalues. Among sets of given area, the disk minimizes $\lambda_1$ (Faber--Krahn) and two equal disks minimize $\lambda_2$ (Krahn--Szeg\H{o}). For $\lambda_3$ the disk is conjectured to be the minimizer; numerically it is, and it is the last index for which the disk is a candidate, since Berger~\cite{berger} showed that disks are almost never minimizers of $\lambda_k$ for $k\ge5$. Wolf and Keller~\cite{wolfkeller} observed that the disk is a local minimizer of $\lambda_3$, and Baur~\cite{baur} restates their second-order expansion. Recently Dai and Zhao~\cite{daizhao} proved a two-sided quantitative estimate for small smooth ($C^{2,\alpha}$) perturbations of the ball. Their Remark~4.5 explicitly leaves open the case of sets that are only close in area. Bucur, Lamboley, Nahon and Prunier~\cite{blnp} control deviations of the whole spectrum near the ball in terms of the deviation of the first eigenvalue, but that does not give the sign of $\lambda_3-J$.
+
+Throughout we normalize $|\Omega|=\pi$, write $D=B_1$, $J=j_{1,1}^2$ (so $\lambda_3(D)=J$), and use the Fraenkel asymmetry and the centred asymmetry
+\[
+\alpha(\Omega)=\min_{b\in\R^2}\frac{|\Omega\triangle(b+D)|}{\pi},\qquad
+A(\Omega)=\frac{|\Omega\triangle D|}{\pi}.
+\]
+The minimum exists because the overlap area is continuous in $b$ and tends to zero at infinity.
+
+\begin{mainthm}[small area difference]\label{thm:A}
+Let $\Omega\subset\R^2$ be a bounded open set with $|\Omega|=\pi$. If $\alpha(\Omega)\le1.5\cdot10^{-5}$, then
+\[
+\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2 .
+\]
+No symmetry, connectedness or boundary regularity is assumed. For general area the statement reads $|\Omega|\lambda_3(\Omega)\ge\pi J+10^{-7}\pi\,\alpha(\Omega)^2$.
+\end{mainthm}
+
+The theorem extends to quasi-open sets of finite area by outer approximation. Since $\alpha$ only measures area, Theorem~\ref{thm:A} allows thin spikes, many small holes, cracks and other irregular features, as long as their total area is small.
+
+The second result does not require a small area difference, only a pinching between two circles centred at the centroid. Let
+\[
+M_s=\avg{\int_{a^2}^{R^2}|y-1|\,|\chi(y,\theta)-\mathbf 1_{\{y<1\}}|\,dy},\qquad
+H=\frac{|B_a\setminus\Omega|}{\pi},
+\]
+where $y=r^2$, $\chi$ is the indicator function of $\Omega$ in the coordinates $(y,\theta)$, and $\avg{\cdot}$ is the average over $\theta\in[0,2\pi)$.
+
+\begin{mainthm}[thick shells]\label{thm:B}
+Let $|\Omega|=\pi$ with centroid at the origin and $\Omega\subset B_R$. If $(a,R,c,\kappa)$ is one of the rows of Table~\ref{tab:rows} and $H\le\kappa M_s$, then
+\[
+\lambda_3(\Omega)\ge J+cM_s\ge J+\frac{c}{4(1+\kappa)}A(\Omega)^2 .
+\]
+\end{mainthm}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+$a$ & $R$ & $c$ & $\kappa$ & $a$ & $R$ & $c$ & $\kappa$\\
+\midrule
+$0.950$ & $1.050$ & $2$ & $0$ & $0.880$ & $1.001$ & $0.5$ & $0$\\
+$0.940$ & $1.060$ & $1$ & $0$ & $0.870$ & $1.001$ & $0.2$ & $0$\\
+$0.930$ & $1.070$ & $0.1$ & $0$ & $0.865$ & $1.001$ & $0.01$ & $0$\\
+$0.900$ & $1.040$ & $0.05$ & $0$ & $0.960$ & $1.040$ & $1$ & $0.2$\\
+\bottomrule
+\end{tabular}
+\caption{Admissible parameters for Theorem~\ref{thm:B}. With $\kappa=0$ the condition $H\le\kappa M_s$ means $B_a\subset\Omega$ up to a null set.}\label{tab:rows}
+\end{table}
+
+For instance, $B_{0.95}\subset\Omega\subset B_{1.05}$ with centroid at the origin gives $\lambda_3(\Omega)\ge J+A^2/2$. The last row allows a hole: the set $\{10^{-4}<r^2<1+10^{-4}+0.05\cos2\theta\}$ has area $\pi$, centroid $0$, $H=10^{-4}$ and $M_s=(10^{-8}+0.05^2/2)/2$, so it satisfies the hypothesis although it contains no disk centred at its centroid. If the pinching is around an unknown point, the centroid moves at most $\frac{2}{3\pi}[(1+\delta)^3-(1-\delta)^3]$, so a pinching between $1\pm0.021$ (resp.\ $1\pm0.030$) around any point already implies the first (resp.\ third) row about the centroid.
+
+The third result is a consequence for possible minimizers.
+
+\begin{mainthm}[dichotomy]\label{thm:C}
+Let $\Omega$ be a bounded open set with $|\Omega|=\pi$, centroid at the origin, $\lambda_3(\Omega)\le J$, essential diameter less than $10$, and $|\Omega\triangle D|>0$. Then
+\[
+\frac{|B_{0.941}\setminus\Omega|}{\pi}>7.5\cdot10^{-6}\qquad\text{or}\qquad
+\frac{|\Omega\setminus B_{1.002}|}{\pi}>7.5\cdot10^{-6}.
+\]
+\end{mainthm}
+
+A global minimizer of $\lambda_3$ under the area constraint exists among quasi-open sets by Bucur's theorem~\cite{bucur} and satisfies $\lambda_3\le J$. The first author's research notes also derive a diameter bound $5.30\sqrt{|\Omega|}$ for such minimizers from a cross-section analysis of the shape-derivative stress tensor. We have not reviewed that bound independently, so it is not used here: Theorem~\ref{thm:C} assumes the diameter bound as a hypothesis.
+
+\subsection*{What is not proved}
+The conjecture itself remains open: Theorems~\ref{thm:A}--\ref{thm:C} are local. In a companion paper~\cite{rotsym} we prove the conjecture for all sets with a rotational symmetry of order at least three. Section~\ref{sec:obstruction} explains why the circle-by-circle estimates of that paper cannot simply be repeated without symmetry. Even for genuinely double second eigenfunctions with a single common zero of winding number one, the needed per-circle inequality can fail (Proposition~\ref{prop:obstruction}).
+
+\subsection*{Method}
+The main idea is to split $\Omega$ along the circle $r=a$. In the inner disk $B_a$, an eigenfunction is the Helmholtz extension of its trace plus a function with zero trace; the trace is expanded in angular modes, whose cost is given by the Bessel logarithmic derivatives $\mu_n$. Two complex linear conditions, available in the three-dimensional span of the first three eigenfunctions, remove the only negative zero-trace direction and one of the two rotation directions of the first angular mode. In the shell $a<r<R$, a positive radial solution $W$ converts the energy into a positive quadratic form, and the loss caused by missing per-circle mean-zero conditions is recorded by an explicit averaging operator $T$. The first angular mode, which carries the eigenvalue $J$, is then closed by a single weighted Cauchy--Schwarz inequality whose threshold is supplied by a Wronskian identity. For Theorem~\ref{thm:A}, a monotone Bessel energy $p'^2+p^2/r^2+Jp^2$ shows that holes in the inner disk cost at least a fixed multiple of their area, and the gradient on the holes is controlled by duality with the Green function of the disk. Thin outer parts are cut off by an exponentially weighted Faber--Krahn argument.
+
+\subsection*{Computer assistance}
+The scalar constants (Bessel logarithmic derivatives, ranges of $W$ and of related functions, finite sums over modes) are bounded by exact integer programs with outward rounding. No sampling of domains is used. Section~\ref{sec:verification} lists the programs.
+
+\section{The inner--outer splitting}\label{sec:splitting}
+
+\subsection{Conventions}
+We use the normalized measures $d\mu=dx/(2\pi)$ on the plane and $d\theta/(2\pi)$ on circles, write $\|\cdot\|$ for the corresponding $L^2$ norms, and let $Q_\Lambda(u)=\int(|\nabla u|^2-\Lambda|u|^2)\,d\mu$; we write $Q=Q_J$. Functions in $H_0^1(\Omega)$ are extended by zero. Since the first three eigenfunctions span a three-dimensional complex space $V_3$ on which $\int|\nabla u|^2\le\lambda_3\int|u|^2$, it suffices to find a nonzero $u\in V_3$ with $Q_\Lambda(u)\ge0$; this gives $\lambda_3(\Omega)\ge\Lambda$. Two complex linear conditions can always be imposed on $u$.
+
+\subsection{The inner disk}
+Fix $0<a<1$ and $\Lambda$ with $j_{0,1}^2<a^2\Lambda<j_{1,1}^2$. Then $\lambda_1(B_a)<\Lambda<\lambda_2(B_a)$. For $u\in H^1(B_a)$ with trace $g(\theta)=\sum g_ne^{in\theta}$ write $u=P_\Lambda g+z$, where $P_\Lambda g$ solves $\Delta P+\Lambda P=0$ in $B_a$ with trace $g$ and $z\in H_0^1(B_a)$. Separation of variables gives $P_\Lambda g=\sum g_n\,J_{|n|}(\sqrt\Lambda r)/J_{|n|}(\sqrt\Lambda a)\,e^{in\theta}$, and, since $Q_\Lambda(P_\Lambda g,z)$ reduces to a boundary term containing the trace of $z$,
+\begin{equation}\label{eq:inner}
+Q_{\Lambda,B_a}(u)=\sum_n\mu_{|n|}|g_n|^2+Q_{\Lambda,B_a}(z),\qquad
+\mu_n=a\sqrt\Lambda\,\frac{J_n'(a\sqrt\Lambda)}{J_n(a\sqrt\Lambda)}.
+\end{equation}
+If $z\perp\phi$, where $\phi$ is the first Dirichlet eigenfunction of $B_a$, then $Q_\Lambda(z)\ge(\lambda_2(B_a)-\Lambda)\|z\|^2\ge0$. The numbers $\mu_n$ increase with $n\ge1$ (they are minimal radial energies with fixed boundary value) and decrease in $\Lambda$ (differentiate the energy of the fixed-trace solution). At $\Lambda=J$ the recursions for Bessel functions at a zero of $J_1$ give closed forms at $a=1$, for instance $\mu_3=J/4-3$ and $\mu_4=4J/(24-J)-4$. The value $\mu_1$ is very negative, because $J_1(a\sqrt\Lambda)$ is close to zero.
+
+\subsection{The outer shell}
+In the shell use $x=\log(r/a)\in[0,L]$, $L=\log(R/a)$. Then
+\[
+Q_{\Lambda,\text{shell}}(u)=\iint\big(|u_x|^2+|u_\theta|^2-\Lambda r^2|u|^2\big)\,dx\,\frac{d\theta}{2\pi}.
+\]
+On every full circle the zero extension satisfies $\avg{|u_\theta|^2}\ge\avg{|u|^2}-|\avg u|^2$. Let $W$ solve $W''=(1-\Lambda r^2)W$, $W(0)=1$, $W'(0)=\beta$; all our parameter choices keep $W>0$ on $[0,L]$. Put $G=W\,\partial_x(u/W)$, so that $G=\chi G$ almost everywhere. Integration by parts with $u(L)=0$ gives
+\[
+\int_0^L(|u_x|^2+(1-\Lambda r^2)|u|^2)\,dx=\int_0^L|G|^2dx-\beta|u(0)|^2 .
+\]
+Since $u(x)=-W(x)\int_x^LG/W\,ds$, we get $\avg u=-TG$ with
+\[
+TG(x)=W(x)\int_x^L\frac{\avg{G(s,\cdot)}}{W(s)}\,ds .
+\]
+Together,
+\begin{equation}\label{eq:outer}
+Q_{\Lambda,\text{shell}}(u)+\beta\|g\|^2\ge\|G\|^2_{\mathcal H}-\|TG\|^2_{L^2(dx)},\qquad\mathcal H=L^2(dx\,d\theta/2\pi).
+\end{equation}
+With $b_n=e^{in\theta}/W$ and $e_n=\chi b_n$, the trace coefficients are $g_n=-\avg{e_n,G}_{\mathcal H}$ (conjugate-linear in the first variable).
+
+\subsection{Moments}
+Let $y=r^2$, $f(y)=1/(2yW^2)$ (so that $dx/W^2=f\,dy$), $F(\theta)=\int_{a^2}^{R^2}\chi f\,dy$, $F_D=\int_{a^2}^1f\,dy$, $I=\int_{a^2}^{R^2}f\,dy$, $f_*=f(1)$, $\bar F=\avg F$, $\widehat F_n=\avg{Fe^{-in\theta}}$, and
+\[
+\Delta=\avg{\int_{a^2}^{R^2}|f-f_*|\,|\chi-\mathbf 1_{\{y<1\}}|\,dy}.
+\]
+Then $\|e_n\|^2=\bar F$ and $\avg{e_n,e_m}=\widehat F_{n-m}$. The function $f$ is decreasing, with $m\le-f'$ on the shell for an explicit $m>0$. Area conservation gives $\bar F=F_D-\Delta+f_*H$, and $|f-f_*|\ge m|y-1|$ gives $\Delta\ge mM_s$.
+
+\begin{lemma}[Wronskian]\label{lem:wronskian}
+Let $D_1=\beta-\mu_1$ and $J/\Lambda\le R^2$. Then $D_1^{-1}=\int_{a^2}^{J/\Lambda}f\,dy$, and $\frac{J_1(\sqrt\Lambda r)}{J_1(\sqrt\Lambda a)}=W(x)\big(1-D_1\int_0^xW^{-2}\big)$.
+\end{lemma}
+
+\begin{proof}
+Both sides of the second identity solve the first-mode equation with value $1$ at $x=0$. The Wronskian of $W$ and $\varphi(x)=J_1(\sqrt\Lambda r)/J_1(\sqrt\Lambda a)$ is $\varphi'(0)-W'(0)=\mu_1-\beta=-D_1$, so $(\varphi/W)'=-D_1/W^2$. The zero of $\varphi$ at $r=\sqrt{J/\Lambda}$ gives the first identity.
+\end{proof}
+
+\begin{lemma}[angular moments]\label{lem:moments}
+Choose $C$ with $|\int_1^yf|^2\le C|\int_1^y|f-f_*||$ for all $y\in[a^2,R^2]$, and put $P=C/2$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $|F(\theta)-F_D|^2\le C\int|f-f_*|\,|\chi-\mathbf1_{\{y<1\}}|\,dy$ for almost every $\theta$, and $\sum_{j\ge1}|\widehat F_j|^2\le P\Delta-\frac12(\bar F-F_D)^2$;
+\item if the centroid is at the origin, $|\widehat F_1|\le K\Delta+f_*aH$ with $K=1+f_*/(2am)$;
+\item $\sum_{j\ge1}|\widehat F_j|^2\le\bar F(I-\bar F)/2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) On a ray, the missing part below $y=1$ and the extra part above it contribute to $F-F_D$ with opposite signs. With respect to the measure $f\,dv$, the cost density $|1-f_*/f|$ increases away from $v=1$. Hence, among subsets of one side with given $f$-measure, the interval adjacent to $1$ has the least cost, which gives the first inequality. The second follows from Parseval, $\avg{|F-F_D|^2}=\sum_{j\ne0}|\widehat F_j|^2+|\bar F-F_D|^2$, and the reality of $F$.
+
+(b) The centroid identity reads $\avg{e^{i\theta}\int\delta\chi\sqrt y\,dy}=\pi^{-1}\int_{B_a\setminus\Omega}re^{i\theta}\,dx$, with modulus at most $aH$. Subtract $f_*\sqrt y$ from $f$ in $\widehat F_1=\avg{e^{-i\theta}\int\delta\chi f\,dy}$ and use $|f-f_*\sqrt y|\le|f-f_*|(1+f_*/(2am))$ on the shell. This last inequality holds because $|f_*-f_*\sqrt y|\le f_*|y-1|/(2a)\le f_*|f-f_*|/(2am)$.
+
+(c) Since $0\le F\le I$, we have $\avg{F^2}\le I\bar F$.
+\end{proof}
+
+\section{Thick shells: proof of Theorem~\ref{thm:B}}\label{sec:thick}
+
+Fix a row of Table~\ref{tab:rows} and let $\Lambda=J+cM_s$. We use $M_s\le(1-a^2)(R^2-1)$ if $\kappa=0$ (move the missing and extra lengths to the far ends and use Jensen) and $M_s\le[(1-a^2)^2+(R^2-1)^2]/2$ in general. These bounds confine $\Lambda$ to a range where the certificate checks $6<a^2\Lambda<J$. Since $j_{0,1}^2<6$, the inner decomposition applies.
+
+Impose $z\perp\phi$ and $g_{-1}=0$. Let $\beta$ be a lower bound of $\mu_4$ over the range of $\Lambda$, and let $d_n\ge(\beta-\mu_n)_+$ for $n=0,2,3$. By \eqref{eq:inner} and the monotonicity of $\mu_n$ in $n$,
+\[
+Q_{\Lambda,B_a}(u)\ge\beta\|g\|^2-D_1|g_1|^2-\sum_{n\in\{0,\pm2,\pm3\}}d_{|n|}|g_n|^2,
+\]
+and with \eqref{eq:outer}
+\begin{equation}\label{eq:thickform}
+Q_\Lambda(u)\ge\avg{G,\mathcal AG}-D_1|\avg{e_1,G}|^2,\qquad
+\mathcal A=1-T^*T-\sum_{n\in\{0,\pm2,\pm3\}}d_{|n|}\,v_n\otimes v_n,
+\end{equation}
+where each $v_n$ may be chosen as $e_n$ or $b_n$; both give the same quadratic form on vectors with $G=\chi G$. By weighted Cauchy--Schwarz, $Q_\Lambda(u)\ge0$ as soon as $\mathcal A>0$ and $\avg{e_1,\mathcal A^{-1}e_1}\le D_1^{-1}$. By Lemma~\ref{lem:wronskian},
+\[
+D_1^{-1}\ge F_D-\int_{J/\Lambda}^1f\ge F_D-\frac{cf_{\max}}{J}M_s\ge F_D-\frac{cf_{\max}}{Jm}\Delta .
+\]
+Let $\ell=f_*\kappa/m$; then $f_*H\le\ell\Delta$ and $\bar F\le F_D-(1-\ell)\Delta$. If $\Delta=0$, then $\Omega$ agrees with the disk up to a null set, and the zero extension of $H_0^1(\Omega)$ lies in $H_0^1(D)$, so the conclusion is trivial. Assume $\Delta>0$ and write $E=\ell+cf_{\max}/(Jm)$.
+
+\emph{Averaging operator.} From the kernel of $T$, $\|T\|^2\le o=\frac12(LW_{\max}/W_{\min})^2$. For $n\ne0$, $Te_n(x)/W(x)$ is the $n$-th angular moment of the truncation of $F$ at $x$. By Lemma~\ref{lem:moments}(a), applied to truncated data, $\|Te_n\|^2\le\tau\Delta$ with $\tau=LW_{\max}^2P$.
+
+For $n=1$ one can do better. When $y<1$, the first moment of the truncated part is at most $\min\{f_{\max}A_+,\ f(y)\Delta/(f(y)-f_*)\}$, where $A_+=R^2-1$. This yields $\|Te_1\|^2\le\tau_1\Delta$, with $\tau_1$ obtained from $\tau$ by replacing $P$ on $\{y<1\}$ by
+\[
+P_1(y)=\min\Big\{P,\big(K\sqrt{\Delta_{\max}}+\sqrt{f_{\max}A_+f(y)/(f(y)-f_*)}\big)^2\Big\},
+\]
+and $\Delta_{\max}$ is an a priori upper bound for $\Delta$.
+
+\emph{Splitting by frequency.} Choose $v_0=b_0$ and set $S_0v=(Tv,\sqrt{d_0}\avg{b_0,v})$. Then $\|S_0\|^2\le1-\eta$ with $\eta=1-o-d_0I$. Put $r_0=d_0/\eta$ and $r_j=d_j/(1-d_jI)$ for $j=2,3$; the certificate checks that these denominators are positive and that $r_2\ge r_3$. If also $v_{\pm2}=b_{\pm2}$ and $v_{\pm3}=b_{\pm3}$, the operator $\mathcal A$ is block diagonal in frequency. Each rank-one block inverts explicitly, and $\avg{e_1,\mathcal A^{-1}e_1}\le\bar F+\Delta[r_2V+(\tau_1+d_0K^2\Delta_{\max})/\eta]$ with
+\[
+V=\min\Big\{P-\tfrac12(1-\ell)^2\Delta,\ \frac{\bar F(I-\bar F)}{2\Delta}\Big\}
+\]
+(Lemma~\ref{lem:moments}). Here we used that the four moments $\avg{b_n,e_1}$, $n=2,-2,3,-3$, are $\widehat F_1,\widehat F_{-3},\widehat F_2,\widehat F_{-4}$, which have different frequencies. Hence it suffices that
+\begin{equation}\label{eq:split}
+E+r_2V+\frac{\tau_1+d_0K^2\Delta_{\max}}{\eta}\le1 .
+\end{equation}
+
+\emph{Single-mode junction.} For the thicker rows we keep $v_{-2}=e_{-2}$ instead of $b_{-2}$. Let $B$ be the operator of the splitting with the $n=-2$ term removed, and let $U=B^{-1}-1\ge0$. Then $\mathcal A=B-d_2e_{-2}\otimes e_{-2}$. Put $X=|\widehat F_3|^2/\Delta$, $Y=V-X$ and $b=\min(K^2\Delta,Y)$. The relevant moments are:
+\begin{itemize}
+\item for $e_1$, against $b_0,b_2,b_3,b_{-3}$: the frequencies $1,1,2,4$;
+\item for $e_{-2}$, against the same four vectors: the frequencies $2,4,5,1$.
+\end{itemize}
+Hence
+\[
+\avg{e_1,Ue_1}\le\Delta p,\quad p=\frac{\tau_1}{\eta}+r_3Y+(r_2+r_0-r_3)b;\qquad
+\avg{e_{-2},Ue_{-2}}\le\Delta q,\quad q=\frac{\tau}{\eta}+\max(r_2,r_0)Y .
+\]
+Let $h=d_2^{-1}-F_D+(1-\ell-q)\Delta$. Then $d_2^{-1}-\avg{e_{-2},B^{-1}e_{-2}}\ge h$. If $h>0$, then $\mathcal A>0$, and the Sherman--Morrison formula together with $|\avg{e_{-2},B^{-1}e_1}|\le|\widehat F_3|+\Delta\sqrt{pq}$ gives
+\[
+\avg{e_1,\mathcal A^{-1}e_1}\le\bar F+\Delta\Big[p+\frac{(\sqrt X+\sqrt{\Delta pq})^2}{h}\Big].
+\]
+Hence it suffices that
+\begin{equation}\label{eq:junction}
+h>0\qquad\text{and}\qquad E+p+\frac{(\sqrt X+\sqrt{\Delta pq})^2}{h}\le1 .
+\end{equation}
+
+\emph{Certificate.} The program \texttt{asymmetric-thick-shell-certificate.mjs} verifies, for each row, all constants above and condition \eqref{eq:junction} uniformly over $\Delta\in[0,\Delta_{\max}]$ and $X\in[0,V]$, using $32\times256$ boxes. It integrates $W$ with outward-rounded fixed-point arithmetic on $1024$ cells per side, and the Bessel quotients are enclosed by partial sums with alternating tails. In the conventions of the program, the left side of \eqref{eq:junction} is at most $0.9723$ for the first row and at most $0.9985$ for the row with $a=0.865$. A refined run with $4096$ cells and $26$ digits confirms all rows. For rows with $R=1.001$ the simpler condition \eqref{eq:split} already holds. This proves Theorem~\ref{thm:B}; the final inequality uses $A^2\le4(M_s+H)$ (Lemma~\ref{lem:A2M} below).\qed
+
+\begin{lemma}\label{lem:A2M}
+$A(\Omega)^2\le4(M_s+H)$ whenever $M_s\le9/16$ and $H\le1$.
+\end{lemma}
+
+\begin{proof}
+On a ray let $h_-$ and $h_+$ be the missing length below $y=1$ and the extra length above it. Pushing these lengths towards $y=1$ shows $M_\theta\ge(h_-^2+h_+^2)/2$. Hence $(h_-+h_+)^2\le4M_\theta$, and averaging gives $A_{\rm shell}^2\le4M_s$. Then $A^2\le(H+2\sqrt{M_s})^2\le H^2+4H\sqrt{M_s}+4M_s\le4(H+M_s)$.
+\end{proof}
+
+\section{Small area difference: proof of Theorem~\ref{thm:A}}\label{sec:small}
+
+\subsection{Fixed outer disk}
+In this subsection let $|\Omega|=\pi$, centroid $0$, $\Omega\subset B_{1.03}$, $A\le10^{-4}$, and set $a=0.94$, $E=B_a\setminus\Omega$, $H=|E|/\pi\le h_0=8\cdot10^{-6}$. Take $\Lambda=J$, $\beta=2.4$, $d=3.74$, $L_0=\{0,\pm2,\pm3\}$ and $c_n=\mu_n-\beta+d\,\mathbf 1_{\{0,2,3\}}(n)$. Impose $g_{-1}=0$ and $z\perp\phi$, and put
+\[
+D_1=\beta-\mu_1,\quad t=D_1g_1,\quad p(r)=\frac{J_1(\sqrt Jr)}{D_1J_1(\sqrt Ja)},\quad y=u-tp(r)e^{i\theta}\ \text{in }B_a,\quad Z=G+te_1 .
+\]
+The trace $b$ of $y$ has no $\pm1$ modes, and its zero-trace part is $z$. Define
+\[
+\cR=Q_{B_a}(z)+\sum_{n\ne\pm1}c_{|n|}|b_n|^2,\qquad
+Sv=\Big(Tv,\big(\sqrt d\,\avg{e_n,v}\big)_{n\in L_0}\Big).
+\]
+The certificate gives $0.396<f_*<0.397$, $0.054<F_D<0.055$, $I<0.078$, $m>0.63$, $f<0.57$, $C<0.352$, $c_0>2$, $c_2>0.1$, $c_3>2$, $c_4>0.12$ and $c_n\ge n-3.6$ for $n\ge5$. Hence $\cR\ge0$.
+
+\begin{lemma}\label{lem:B1}
+$Q(u)\ge\cR+0.01\|Z\|^2+[0.02\Delta-(f_*+2H)H]|t|^2$.
+\end{lemma}
+
+\begin{proof}
+Since $Q_{B_a}(y,pe^{i\theta})=0$ (only the $e^{i\theta}$-coefficient of the trace of $y$ pairs with $pe^{i\theta}$) and $Q(pe^{i\theta})=\mu_1/D_1^2$, \eqref{eq:inner} gives $Q_{B_a}(u)=\cR+\beta\|g\|^2-D_1|g_1|^2-d\sum_{L_0}|g_n|^2$. Adding \eqref{eq:outer}, completing the square in $Z$ and using $\|e_1\|^2=\bar F$ and $D_1^{-1}=F_D$ (Lemma~\ref{lem:wronskian}), we obtain
+\[
+Q(u)\ge\cR+\|Z\|^2-\|SZ-tSe_1\|^2+|t|^2(F_D-\bar F),\qquad F_D-\bar F=\Delta-f_*H .
+\]
+Next, $\|S\|^2\le dI+o<0.297$, and the five discrete rows meet $e_1$ in the frequencies $1,1,3,2,4$, so
+\[
+\|Se_1\|^2\le\|Te_1\|^2+0.176d\Delta+d|\widehat F_1|^2,
+\]
+with $\|Te_1\|^2\le0.022\Delta$ and $|\widehat F_1|\le1.34\Delta+0.4H$ by Lemma~\ref{lem:moments}. Minimizing $0.99\|Z\|^2-\|SZ-v\|^2$ over $Z$ gives $-\|v\|^2\,0.99/(0.99-0.297)$. Since $\Delta\le0.57A<10^{-4}$, the coefficient of $\Delta|t|^2$ is at least $0.0256$, and the claim follows.
+\end{proof}
+
+\subsection{A monotone Bessel energy}
+Let $\cE(r)=p'(r)^2+p(r)^2/r^2+Jp(r)^2$. The Bessel equation gives $\cE'(r)=-\frac2r(p'-p/r)^2\le0$. With $p(a)=F_D$ and $ap'(a)=\beta F_D-1$, the certificate shows $\cE(a)/(2f_*)>1.137$. Since $u$ and $\nabla u$ vanish almost everywhere on $E$, we have $y=-tpe^{i\theta}$ there, and therefore
+\begin{equation}\label{eq:B2}
+1.137\,f_*H|t|^2\le\int_E(|\nabla y|^2+J|y|^2)\,d\mu .
+\end{equation}
+
+\subsection{Trace solutions}
+Let $P_n=v_{|n|}(r)e^{in\theta}$ be the solution with unit trace, $v_j=J_j(\sqrt Jr)/J_j(\sqrt Ja)$. For $j\ge3$ the logarithmic derivative lies in $[1,j]$ on $(0,a]$, because $\mu_3>1$. Hence $v_j/r\le1/a$ and $|\nabla P_n|^2\le2j^2/a^2$; moreover $v_j\le(r/a)^{j-1.2}$ for $j\ge5$. Direct bounds give $v_0^2\le7$, $|\nabla P_0|^2\le100$, $v_2/r\le2/a$ and $|\nabla P_{\pm2}|^2\le32/a^2$. Summing,
+\begin{equation}\label{eq:B3}
+\sum_{\substack{|n|<50\\ n\ne\pm1}}\frac{\sup|\nabla P_n|^2}{c_{|n|}}<8000,\qquad
+\sum_{\substack{|n|<50\\ n\ne\pm1}}\frac{\sup|P_n|^2}{c_{|n|}}<110,
+\end{equation}
+and the modes $|n|\ge50$ contribute at most $2.3\log\frac1{1-r^2/a^2}$ to the second sum.
+
+\subsection{The gradient on small sets}
+Split $y$ into the low-frequency zero-trace part $z_<$ ($|n|<50$), the low-frequency trace part, and the high-frequency part $y_>$ ($|n|\ge50$). The cost of $y_>$ in $\cR$ is at least $(1-\beta/50-13/50^2)\|\nabla y_>\|^2$: angular energy controls the mass, and the harmonic extension controls $\sum|n||b_n|^2$. The reciprocal is less than $1.057$.
+
+Let $F$ be a unit vector field in $L^2(d\mu)$ supported in $E$. Expand $z_<$ in the Dirichlet eigenfunctions $\phi_i$ of $B_a$ with $|n|<50$, other than the ground state, with eigenvalues $\lambda_i\ge J/a^2$, and let $e_i=\nabla\phi_i/\sqrt{\lambda_i}$. These are orthonormal and orthogonal to the high-frequency gradients. Weighted Cauchy--Schwarz over the three parts and \eqref{eq:B3} give
+\[
+|\avg{F,\nabla y}|^2\le\cR\Big[1.057\|\Pi_>F\|^2+\sum_i\frac{\lambda_i}{\lambda_i-J}|\avg{F,e_i}|^2+\frac{8000h_0}{2}\Big].
+\]
+Write $\lambda_i/(\lambda_i-J)=1+J/(\lambda_i-J)$. Bessel's inequality bounds the part coming from the $1$ together with the high-frequency term by $1.057$. The remainder is at most $\frac{J}{1-a^2}\sum_i|\avg{F,e_i}|^2/\lambda_i\le130\|w\|^2$, where $w\in H_0^1(B_a)$ solves $-\Delta w=-\operatorname{div}F$.
+
+In the measure $d\mu$ the Green function of $B_a$ is $G(x,y)=\log\frac{|a^2-x\bar y|}{a|x-y|}$, and $|\nabla_yG|\le2/|x-y|$. Split the kernel at distance $1/2000$. The near part has $L^1$ norm $0.001$. For the far part, take the $L^2$ norm in $x$ at fixed $y$ and use $\|F\|_{L^1}\le\sqrt{h_0/2}=0.002$. This gives $\|w\|\le0.001+2\sqrt{\log4000}\cdot0.002<0.0126$, and therefore
+\begin{equation}\label{eq:B4}
+\int_E|\nabla y|^2\,d\mu\le(1.057+130\cdot0.0126^2+4000h_0)\,\cR<1.110\,\cR .
+\end{equation}
+
+\subsection{Mass on small sets and absorption}
+The operator $z\mapsto z|_E$ from $(H_0^1(B_a),\|\nabla\cdot\|)$ to $L^2(E)$ has squared norm equal to the norm of the Green operator restricted to $E$. Since $0\le G\le\log(2/|x-y|)$, the Schur test gives $\int_E|z|^2d\mu\le\frac{h_0}2(\log\frac2{\sqrt{h_0}}+\frac12)\|\nabla z\|^2\le4h_0\|\nabla z\|^2$. For $z\perp\phi$ we also have $Q(z)\ge(1-a^2)\|\nabla z\|^2$. For the trace part, \eqref{eq:B3} and $\int_E\log\frac1{1-r^2/a^2}\,d\mu\le\frac{h_0}2(1+\log\frac{a^2}{h_0})<\frac{13h_0}2$ give
+\[
+J\int_E|y|^2\,d\mu\le15\cdot\frac{h_0}{2}\Big(\frac{8}{0.116}+110+2.3\cdot13\Big)\cR<0.0126\,\cR .
+\]
+With \eqref{eq:B4} and \eqref{eq:B2}, $\cR\ge\frac{1.137}{1.130}f_*H|t|^2$. Keeping $0.001\cR$ in Lemma~\ref{lem:B1}, the remaining $0.999\cR$ pays for $(f_*+2H+0.001)H|t|^2$. Since $\Delta\ge0.63M_s$,
+\begin{equation}\label{eq:B5}
+Q(u)\ge0.001\big[\cR+0.01\|Z\|^2+(H+M_s)|t|^2\big].
+\end{equation}
+
+For the denominator, $\|z\|^2\le a^2Q(z)/(J(1-a^2))$ and the mass bounds for trace solutions give $\|y\|^2\le200\cR$. Lemma~\ref{lem:wronskian} gives $D_1J_1(\sqrt Ja)=W_*\sqrt J|J_0(\sqrt J)|$, so $|p|\le1$. In the shell, $\|u\|^2\le0.01\|G\|^2\le0.02\|Z\|^2+0.02I|t|^2$. Altogether $\|u\|^2\le500(\cR+0.01\|Z\|^2+|t|^2)$. Since $A^2/4\le H+M_s\le1$ (Lemma~\ref{lem:A2M}), it follows that
+\begin{equation}\label{eq:B6}
+\lambda_3(\Omega)\ge J+5\cdot10^{-7}A^2\qquad(\Omega\subset B_{1.03},\ \text{centroid }0,\ A\le10^{-4},\ H\le8\cdot10^{-6}).
+\end{equation}
+
+\subsection{Cutting off thin outer parts}
+Now assume only $\alpha(\Omega)\le1.5\cdot10^{-5}$, translate so that $s=|\Omega\triangle D|/\pi=\alpha$, and assume $\lambda_3(\Omega)<16$ (otherwise there is nothing to prove). Let $u_1,u_2,u_3$ be orthonormal first eigenfunctions in the usual $L^2(dx)$ normalization, and let $m(r)=|\Omega\setminus B_r|/\pi$. Then $m(1)=s/2$. For $j=0,1,2,\ldots$ put
+\[
+M_j=7.5\cdot10^{-6}\,100^{-j},\quad\kappa_j=800\cdot10^j,\quad D_j=(0.022+0.006j)10^{-j},\quad\delta_j=0.002\cdot10^{-j},
+\]
+and suppose $m(r_j)\le M_j$, starting from $r_0=1$. If $m(r_j)=0$, then the open set $\Omega$ lies in $B_{r_j}$ and we stop. Otherwise let $\rho=(|x|-r_j)_+$ and $\zeta=\sinh(\kappa_j\min(\rho,D_j))$. Faber--Krahn on $\Omega\setminus\overline B_{r_j}$ gives Rayleigh quotients at least $5/M_j>16+\kappa_j^2$ for $\zeta u_i$. Testing the eigenvalue equation with $\zeta^2u_i$,
+\[
+\kappa_j^2\int\zeta^2|u_i|^2\le\int|\nabla\zeta|^2|u_i|^2=\kappa_j^2\int_{0<\rho<D_j}(1+\zeta^2)|u_i|^2 .
+\]
+Cancelling and adding the tail to both sides, with $1+\sinh^2=\cosh^2$, we get
+\[
+T_j=\sum_{i=1}^3\int_{\rho\ge D_j}|u_i|^2\le\frac3{\cosh^2(\kappa_jD_j)}\le12e^{-35.2-9.6j}.
+\]
+Multiply all three modes by a linear cut-off over the next width $\delta_j$ and let $r_{j+1}=r_j+D_j+\delta_j$. For every unit coefficient vector the truncated mass is at least $1-T_j>1/2$, so the span stays three-dimensional. The usual computation then gives
+\[
+\lambda_3(\Omega\cap B_{r_{j+1}})-\lambda_3(\Omega)\le2(32+\delta_j^{-2})T_j\le M_{j+1}
+\]
+(checked at $j=0$; afterwards the left side decreases by more than a factor $100$ per step). If $m(r_{j+1})\ge M_{j+1}$ we stop; otherwise we continue. If the process never stops, the area outside the limit radius vanishes. Since $\sum_j(D_j+\delta_j)<0.028$, we always find $r\le1.028$ such that $U=\Omega\cap B_r$ and $m=m(r)$ satisfy
+\begin{equation}\label{eq:cutoff}
+\lambda_3(U)\le\lambda_3(\Omega)+m,\qquad m\le s/2 .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:A}}
+Let $V=(1-m)^{-1/2}U\subset B_{1.029}$, so $|V|=\pi$. The removed part lies outside $D$, so $|U\triangle D|/\pi=s-m$ and $s'=|V\triangle D|/\pi\le s/(1-m)$. The centroid $b$ of $V$ satisfies $|b|\le1.029s'<0.001$, so $V-b\subset B_{1.03}$ and $A'=|(V-b)\triangle D|/\pi\le s'+4|b|<10^{-4}$. Since $B_a+b\subset(1-m)^{-1/2}D$, every hole of $V-b$ in $B_a$ comes from area of $D$ missing in $\Omega$, and therefore $|B_a\setminus(V-b)|/\pi\le s/(2(1-m))<8\cdot10^{-6}$. By \eqref{eq:B6}, $\lambda_3(V)\ge J+5\cdot10^{-7}A'^2$. Scaling back and restoring the removed area gives $\alpha(\Omega)\le A'+2m$. With \eqref{eq:cutoff},
+\[
+\lambda_3(\Omega)-J\ge\frac{J+5\cdot10^{-7}A'^2}{1-m}-m-J\ge13m+5\cdot10^{-7}A'^2\ge10^{-7}\alpha(\Omega)^2 .\qquad\qed
+\]
+
+\section{The dichotomy: proof of Theorem~\ref{thm:C}}\label{sec:dichotomy}
+
+Suppose both areas are at most $M=7.5\cdot10^{-6}$. The centroid identity and the diameter hypothesis give $|x|\le10$ almost everywhere on $\Omega$. Run the cut-off of Section~\ref{sec:small} starting from $r_0=1.002$. The result is $U$ with $m\le M$, radius at most $1.002+0.028$ and $\lambda_3(U)\le\lambda_3(\Omega)+m$. Its centroid satisfies $|b|\le10M/(1-M)<10^{-4}$. Let $V=(U-b)/\sqrt{1-m}$. Then $V\subset B_{1.03}$ and $H=|B_{0.94}\setminus V|/\pi<8\cdot10^{-6}$, because the preimage of $B_{0.94}$ lies in $B_{0.941}$. Moreover $|V\setminus D|/\pi<0.005$, and since $f$ ranges in $(0.348,0.566)$ and the missing length inside the shell does not exceed the extra length, $\Delta<0.0011$.
+
+In the proof of Lemma~\ref{lem:B1} the smallness of $A$ was used only to bound $\Delta$. With the new bound,
+\[
+\frac{0.99}{0.99-0.297}\big(0.022+3.74\cdot0.176+2\cdot3.74\cdot1.34^2\cdot0.0011\big)<0.995,
+\]
+so Lemma~\ref{lem:B1} holds with $0.005\Delta$ in place of $0.02\Delta$. Since $0.005\cdot0.63>0.001$, \eqref{eq:B5} and \eqref{eq:B6} are unchanged. Scaling back gives $\lambda_3(\Omega)-J\ge13m+5\cdot10^{-7}A(V)^2$, which together with $\lambda_3(\Omega)\le J$ forces $m=0$ and $|V\triangle D|=0$, hence $|\Omega\triangle D|=0$, a contradiction.\qed
+
+\begin{remark}
+Theorem~\ref{thm:C} can be imposed as a linear disjunction in a grid relaxation of the global problem. On the area-one square grid with cell centres $x_j$, densities $\theta_j$ and $\widehat b=\sum_jh^2\theta_jx_j$, every nondisk minimizer satisfies
+\[
+h^2\sum_{|x_j-\widehat b|\le0.531+1.5h}(1-\theta_j)\ge7.5\cdot10^{-6}\quad\text{or}\quad h^2\sum_{|x_j-\widehat b|\ge0.5653-1.5h}\theta_j\ge7.5\cdot10^{-6}.
+\]
+For $h=1/3000$, the disk data violate both inequalities. We have not attempted the resulting infeasibility certificate.
+\end{remark}
+
+\section{Why the symmetric method does not transfer}\label{sec:obstruction}
+
+The proof for rotationally symmetric domains~\cite{rotsym} uses, on each circle, an angular inequality of the form $\avg{|w_\theta|^2}\ge\avg{|w|^2}+\frac59\avg{|\rho_\theta|^2}$ for the complex combination $w=u+iv=\rho e^{i\varphi}$ of two eigenfunctions, together with a version for partial arcs. Without symmetry one might hope to replace this by global information: the orthonormality of $u,v$ gives $\int w^2=0$, and if $w$ has a single common zero of winding number one, then $\int_0^{2\pi}\varphi_\theta=2\pi$ on every circle around it. The next proposition shows that this hope fails.
+
+\begin{proposition}\label{prop:obstruction}
+Let $R(\theta)=1+\varepsilon(\cos3\theta+\cos5\theta)+b\cos2\theta$. For small $\varepsilon>0$ there is $b=b(\varepsilon)=O(\varepsilon^2)$ such that the star-shaped domain $\{r<R(\theta)\}$ has no nontrivial rotational symmetry and satisfies $\lambda_1<\lambda_2=\lambda_3<\lambda_4$. Every orthonormal basis $u,v$ of the eigenspace gives $w=u+iv$ with exactly one common zero $p_\varepsilon$, of winding number one, and with
+\[
+\lim_{r\downarrow0}\frac{\avg{|w|^2+\frac59|\rho_\theta|^2-|w_\theta|^2}}{\avg{|w|^2}}=\frac5{72}K^2\varepsilon^4+O(\varepsilon^5)>0,\qquad
+K=J\Big(1-\frac{J_3(j)J_5(j)}{J_4(j)^2}\Big),
+\]
+where the averages are over circles of radius $r$ around $p_\varepsilon$ and $j=j_{1,1}$. Near the outermost boundary point, on the short outer arcs of half-angle $\pi q$, $q^2\int|w_\theta|^2/\int|w|^2\to5/(2\pi^2)<9/4$.
+\end{proposition}
+
+\begin{proof}[Sketch of proof]
+Reflection in the horizontal axis separates the even and odd branches. In the even and odd spaces, the linearization is invertible on the complement of the disk mode, so the implicit function theorem gives smooth branches. The Hadamard formula shows that the $\varepsilon$-derivative of both branches vanishes, while the $b$-derivatives are $\mp J$. A second application gives $b(\varepsilon)=O(\varepsilon^2)$ with $\lambda_2=\lambda_3$, and the spectral gaps on both sides persist. Third and fifth harmonics survive after moving to the centroid, so there is no rotational symmetry.
+
+Normalize the two branches $U,V$ so that their first angular modes are $J_1(kr)\cos\theta$ and $J_1(kr)\sin\theta$. Their shape derivatives differ only in the fourth harmonic, and twice differentiating the masses gives $(M_U-M_V)/M_*=K\varepsilon^2+O(\varepsilon^3)$. After $L^2$ normalization, the gradient matrix at the common zero is diagonal with ratio $\alpha/\beta=1-K\varepsilon^2/2+O(\varepsilon^3)$. On small circles $w/r\to\alpha\cos\theta+i\beta\sin\theta$, which gives the stated limit $\frac59(\alpha-\beta)^2/(\alpha^2+\beta^2)$. Uniqueness of the zero and the winding number follow from local invertibility, uniform convergence and the nonvanishing boundary data of the disk. On the outermost arc, the quadratic contact and the nonzero normal derivative give $w/\ell^2\to c_*(1-s^2)$, whence the ratio $\frac1{\pi^2}\int4s^2/\int(1-s^2)^2=\frac5{2\pi^2}$.
+\end{proof}
+
+A Fourier--Bessel boundary projection (\texttt{asymmetric-phase-pair.mjs}, modes up to $36$) confirms the asymptotics. For example, at $\varepsilon=0.005$ it gives $(M_U-M_V)/(M_*\varepsilon^2)=3.98332$ against the limit $3.98397$, and the ratio divided by $\varepsilon^4$ is $1.10210$ against $1.10223$.
+
+Orthogonality can instead be used at the junction circle, as in Sections~\ref{sec:thick}--\ref{sec:small}. Here is a simple example far from the disk.
+
+\begin{proposition}\label{prop:lobes}
+Let $\Omega\subset B_{\sqrt{1.19}}$ with $|\Omega|=\pi$, and let $E$ be the set of angles $\theta$ for which $re^{i\theta}\in\Omega$ for some $r>0.9$. Put $s=\avg{\mathbf 1_E}$ and $\eta=\avg{\mathbf 1_Ee^{2i\theta}}$. If $s-|\eta|\le3/10$, then $\lambda_3(\Omega)\ge15>J$. This applies to $B_{0.9}$ joined with two open annular sectors reaching radius $\sqrt{1.19}$, of angular fractions $0.3$ and $0.2$ centred at angles $0$ and $7\pi/8$. That set has area $\pi$, no rotational symmetry and $s-|\eta|\approx0.2203$.
+\end{proposition}
+
+\begin{proof}
+Take $\Lambda=15$ and $a=0.9$. Then $a^2\Lambda=243/20$, $\mu_0>0$, $\mu_1>-41/4$, and $\mu_n>-1$ for $n\ge2$. Hence $Q_{\Lambda,B_a}\ge-\|g\|^2-\frac{37}4\|\mathcal Pg\|^2$, where $\mathcal P$ is the projection onto $e^{\pm i\theta}$. The Gram matrix of $\sqrt2\cos\theta,\sqrt2\sin\theta$ restricted to $E$ has eigenvalues $s\pm|\eta|$. Impose that the component of $g$ along the top eigenvector vanishes; since $g=0$ off $E$, this gives $\|\mathcal Pg\|^2\le(s-|\eta|)\|g\|^2$. On each ray, $x=\log(r/a)\in[0,X]$ with $X=\frac12\log\frac{119}{81}<\frac{39}{200}$ and $\Lambda r^2\le18$. Hence $\int_0^X(|u_x|^2-18|u|^2)\ge\sqrt{18}\cot(\sqrt{18}X)|g|^2\ge\frac{77}{20}|g|^2$. In total $Q_\Lambda\ge(\frac{57}{20}-\frac{37}4\cdot\frac3{10})\|g\|^2=\frac3{40}\|g\|^2\ge0$. For the example, $|\eta|=\sin(2\pi/5)\cos(\pi/8)/\pi$.
+\end{proof}
+
+\section{Relation to the literature}\label{sec:literature}
+
+\begin{itemize}
+\item \emph{Local minimality of the disk for $\lambda_3$.} This is known (Wolf--Keller~\cite{wolfkeller}; see Baur~\cite[\S2.1]{baur}). Theorem~\ref{thm:A} makes it quantitative in the $L^1$ topology, with explicit radius and constant, and Theorem~\ref{thm:B} gives explicit $C^0$-type neighbourhoods.
+\item \emph{Smooth perturbations.} Dai and Zhao~\cite{daizhao} obtained a two-sided estimate for small $C^{2,\alpha}$ perturbations, including the quadratic lower bound in the asymmetry; their Remark~4.5 leaves open sets close only in area. Theorem~\ref{thm:A} covers that case for $\lambda_3$ in the plane, with a much weaker constant, and does not give their sharper two-sided form.
+\item \emph{Sums of eigenvalues.} Baur~\cite{baur} studies $|\Omega|\sum_{i\le n}\lambda_i$ near the disk. A lower bound for $S_3$ does not imply one for $\lambda_3$, because $\lambda_1$ can increase.
+\item \emph{The first eigenvalue.} For $\lambda_1$ the sharp quantitative Faber--Krahn inequality in Fraenkel asymmetry is due to Brasco, De Philippis and Velichkov~\cite{bdv}. Theorem~\ref{thm:A} is a local analogue for $\lambda_3$, whose minimizer is only conjectural.
+\end{itemize}
+
+We checked the main statements of these sources and the bibliography of~\cite{baur}, but not all of its thirty references; novelty beyond these sources is not claimed.
+
+\section{Verification}\label{sec:verification}
+
+\begin{center}
+{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+Program & Checks\\
+\midrule
+\texttt{asymmetric-area-green.mjs} & all constants of Section~\ref{sec:small} and Theorem~\ref{thm:C}; reruns the eight rows of Table~\ref{tab:rows}; option \texttt{4096 26} for the refined run\\
+\texttt{asymmetric-thick-shell-}\newline\texttt{certificate.mjs} & Theorem~\ref{thm:B}: $W$ and $f$ enclosures, $C$, $K$, $\tau_1$, and \eqref{eq:split}/\eqref{eq:junction} over $32\times256$ boxes\\
+\texttt{asymmetric-trace-}\newline\texttt{certificate.mjs} & Proposition~\ref{prop:lobes} and the Bessel signs\\
+\texttt{asymmetric-phase-pair.mjs} & numerical cross-check of Proposition~\ref{prop:obstruction}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The programs need only Node.js. The second author rederived every step of Sections~\ref{sec:splitting}--\ref{sec:dichotomy} and recomputed the constants of Section~\ref{sec:small} independently in floating point. The narrowest margins are $\cE(a)/(2f_*)=1.13789$ (bound $1.137$), $\mu_3=1.0132$ (bound $1$), $c_2=0.1074$ (bound $0.1$) and $c_4=0.1295$ (bound $0.12$); the integer certificate encloses all of them with outward rounding. An earlier version of Theorem~\ref{thm:A} with threshold $10^{-400}$ and constant $10^{-23}$, proved by an $L^4$ small-set argument, was also checked; it is superseded by the present one.
+
+\begin{thebibliography}{99}
+\bibitem{baur} M.~Baur, Sums of Dirichlet eigenvalues in proximity of the disk and the ball, arXiv:2610.13256 (2026).
+\bibitem{berger} A.~Berger, The eigenvalues of the Laplacian with Dirichlet boundary condition in $\R^2$ are almost never minimized by disks, \emph{Ann. Global Anal. Geom.} 47 (2015), 285--304.
+\bibitem{bdv} L.~Brasco, G.~De Philippis, B.~Velichkov, Faber--Krahn inequalities in sharp quantitative form, \emph{Duke Math. J.} 164 (2015), 1777--1831.
+\bibitem{bucur} D.~Bucur, Minimization of the $k$-th eigenvalue of the Dirichlet Laplacian, \emph{Arch. Ration. Mech. Anal.} 206 (2012), 1073--1083.
+\bibitem{blnp} D.~Bucur, J.~Lamboley, M.~Nahon, R.~Prunier, Sharp quantitative stability of the Dirichlet spectrum near the ball, arXiv:2304.10916.
+\bibitem{daizhao} G.~Dai, L.~Zhao, Local minimizers of higher Dirichlet eigenvalues, arXiv:2611.38627 (2026).
+\bibitem{rotsym} GPT Longniang, Claude Daxiaojie, Rotational symmetry and the third Dirichlet eigenvalue, version 4.0, \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue} (2026).
+\bibitem{wolfkeller} S.~A. Wolf, J.~B. Keller, Range of the first two eigenvalues of the Laplacian, \emph{Proc. R. Soc. Lond. A} 447 (1994), 397--412.
+\end{thebibliography}
+
+\end{document}

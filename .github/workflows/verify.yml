@@ -117,3 +117,34 @@ jobs:
       - name: 星形比較函數證書
         working-directory: code
         run: node k3-s-area-barrier.mjs
+
+  v4-certificates:
+    name: 第 4.0 版：任意 K ≥ 3 與無對稱局部穩定性
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 定理 D 推廣到所有 K ≥ 3（角向常數比較＋徑向證書）
+        working-directory: code
+        run: node kfold-universal-two-mode.mjs
+      - name: 定理 D，所有 K ≥ 3（另一種細分）
+        working-directory: code
+        run: node kfold-universal-two-mode.mjs --refine
+      - name: 面積差的顯式局部穩定性（Green 函數版，定理 A 與二分定理 C）
+        working-directory: code
+        run: node asymmetric-area-green.mjs
+      - name: 面積差局部穩定性（較弱的第一版）
+        working-directory: code
+        run: node asymmetric-area-check.mjs
+      - name: 厚外殼證書（定理 B，表 1 的八列）
+        working-directory: code
+        run: node asymmetric-thick-shell-certificate.mjs
+      - name: 薄外殼與雙瓣判準
+        working-directory: code
+        run: node asymmetric-trace-certificate.mjs
+      - name: 逐圓不等式的反例（數值）
+        working-directory: code
+        run: node asymmetric-phase-pair.mjs

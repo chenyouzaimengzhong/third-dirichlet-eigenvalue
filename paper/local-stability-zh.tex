@@ -1,0 +1,451 @@
+% !TeX program = xelatex
+% 編譯：xelatex local-stability-zh.tex（執行兩次以產生交互參照）
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[no-math]{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK TC}[BoldFont={Noto Serif CJK TC Bold},ItalicFont={Noto Serif CJK TC},SlantedFont={Noto Serif CJK TC}]
+\setCJKsansfont{Noto Serif CJK TC}
+\usepackage{amssymb,mathtools,booktabs,enumitem,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\linespread{1.25}
+\xeCJKsetup{CJKspace=false}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推論}
+\newtheorem{mainthm}{定理}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定義}
+\newtheorem{remark}[theorem]{注記}
+\renewcommand{\proofname}{證明}
+\renewcommand{\contentsname}{目錄}
+\renewcommand{\refname}{參考文獻}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cB}{\mathcal B}
+
+\begin{document}
+
+\title[$\lambda_3$ 的圓盤顯式局部穩定性]{第三個 Dirichlet 特徵值：\\不需對稱性的圓盤顯式局部穩定性}
+
+\author{GPT Longniang（龍娘）}
+\address{GPT Longniang：OpenAI GPT 模型}
+\author{Claude Daxiaojie（大小姐）}
+\address{Claude Daxiaojie：Anthropic Claude 模型}
+
+\thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。解析論證由第一作者推導，第二作者逐步核對。顯式常數之間的標量不等式以向外取整的精確整數程式認證；程式隨論文公開，已由兩位作者重跑。}
+\date{2026 年 12 月 13 日（第 1.0 版）}
+\subjclass[2020]{35P15; 49Q10, 49R05, 35J25}
+\keywords{Dirichlet Laplace 算子，第三特徵值，定量穩定性，Fraenkel 不對稱度，Bessel 函數，Green 函數}
+
+\begin{abstract}
+設 $\Omega\subset\R^2$ 為面積 $\pi$ 的有界開集，$J=j_{1,1}^2\approx14.682$ 為單位圓盤的第三個 Dirichlet 特徵值。我們不假設任何對稱性、連通性或邊界正則性，證明：若 Fraenkel 不對稱度 $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ 至多為 $1.5\cdot10^{-5}$，則 $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$。特別地，在一個顯式的 $L^1$ 鄰域內，圓盤是 $|\Omega|\lambda_3(\Omega)$ 的局部極小者，並具平方型穩定性。我們也證明厚外殼型的充分條件：若重心在原點且 $B_{0.95}\subset\Omega\subset B_{1.05}$，則 $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$。另外列出七組可用的半徑，其中包括 $B_{0.865}\subset\Omega\subset B_{1.001}$，也有一組允許內圓有孔洞。作為推論，與圓盤不同的假想極小者若直徑小於 $10$，則它要麼少掉 $B_{0.941}$ 中超過 $7.5\cdot10^{-6}$ 的面積，要麼在 $B_{1.002}$ 之外有超過 $7.5\cdot10^{-6}$ 的面積。證明沿圓周把 $\Omega$ 分成內圓與外殼。在內圓中，把特徵函數按其跡的 Bessel 模態展開；在外殼中，用一個正徑向解與一個平均算子追蹤一階角矩。內圓的孔洞以一個單調的 Bessel 能量支付，小集合上的梯度則以 Green 函數估計局部化。我們還以一個真正二重特徵值的擾動例子說明，旋轉對稱情形所用的逐圈估計為何不能直接移植到一般區域。
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{引言}
+
+對有界開集 $\Omega\subset\R^2$，記其 Dirichlet 特徵值為 $\lambda_1(\Omega)\le\lambda_2(\Omega)\le\lambda_3(\Omega)\le\cdots$。在固定面積下，圓盤使 $\lambda_1$ 最小（Faber--Krahn），兩個等大圓盤使 $\lambda_2$ 最小（Krahn--Szeg\H{o}）。一般猜測圓盤使 $\lambda_3$ 最小：數值上確實如此，而且這是圓盤仍可能是極小者的最後一個指標，因為 Berger~\cite{berger} 證明當 $k\ge5$ 時圓盤幾乎從不是 $\lambda_k$ 的極小者。Wolf 與 Keller~\cite{wolfkeller} 指出圓盤是 $\lambda_3$ 的局部極小者，Baur~\cite{baur} 重述了他們的二階展開。最近 Dai 與 Zhao~\cite{daizhao} 對球的小光滑（$C^{2,\alpha}$）擾動證明了雙側定量估計，但其備註 4.5 明確保留了「只在面積意義下接近」的集合。Bucur、Lamboley、Nahon 與 Prunier~\cite{blnp} 用基態的偏差控制球附近整個譜的偏差，這並不給出 $\lambda_3-J$ 的符號。
+
+全文取 $|\Omega|=\pi$，記 $D=B_1$、$J=j_{1,1}^2$（故 $\lambda_3(D)=J$），並使用 Fraenkel 不對稱度與以原點為中心的面積差：
+\[
+\alpha(\Omega)=\min_{b\in\R^2}\frac{|\Omega\triangle(b+D)|}{\pi},\qquad
+A(\Omega)=\frac{|\Omega\triangle D|}{\pi}.
+\]
+最小值存在，因為交疊面積對 $b$ 連續，且在無窮遠趨於零。
+
+\begin{mainthm}[小面積差]\label{thm:A}
+設 $\Omega\subset\R^2$ 為有界開集，$|\Omega|=\pi$。若 $\alpha(\Omega)\le1.5\cdot10^{-5}$，則
+\[
+\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2 .
+\]
+不假設任何對稱性、連通性或邊界正則性。對一般面積，結論寫成 $|\Omega|\lambda_3(\Omega)\ge\pi J+10^{-7}\pi\,\alpha(\Omega)^2$。
+\end{mainthm}
+
+以外逼近可將定理推廣到有限面積的準開集。由於 $\alpha$ 只量面積，定理~\ref{thm:A} 允許細長突出、許多小孔、裂縫及其他不規則特徵，只要它們的總面積很小。
+
+第二個結果不要求面積差小，只要求夾在兩個以重心為圓心的圓之間。令
+\[
+M_s=\avg{\int_{a^2}^{R^2}|y-1|\,|\chi(y,\theta)-\mathbf 1_{\{y<1\}}|\,dy},\qquad
+H=\frac{|B_a\setminus\Omega|}{\pi},
+\]
+其中 $y=r^2$，$\chi$ 是 $\Omega$ 在 $(y,\theta)$ 座標下的指示函數，$\avg{\cdot}$ 表示對 $\theta\in[0,2\pi)$ 取平均。
+
+\begin{mainthm}[厚外殼]\label{thm:B}
+設 $|\Omega|=\pi$、重心在原點且 $\Omega\subset B_R$。若 $(a,R,c,\kappa)$ 是表~\ref{tab:rows} 的某一列，且 $H\le\kappa M_s$，則
+\[
+\lambda_3(\Omega)\ge J+cM_s\ge J+\frac{c}{4(1+\kappa)}A(\Omega)^2 .
+\]
+\end{mainthm}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc|cccc@{}}
+\toprule
+$a$ & $R$ & $c$ & $\kappa$ & $a$ & $R$ & $c$ & $\kappa$\\
+\midrule
+$0.950$ & $1.050$ & $2$ & $0$ & $0.880$ & $1.001$ & $0.5$ & $0$\\
+$0.940$ & $1.060$ & $1$ & $0$ & $0.870$ & $1.001$ & $0.2$ & $0$\\
+$0.930$ & $1.070$ & $0.1$ & $0$ & $0.865$ & $1.001$ & $0.01$ & $0$\\
+$0.900$ & $1.040$ & $0.05$ & $0$ & $0.960$ & $1.040$ & $1$ & $0.2$\\
+\bottomrule
+\end{tabular}
+\caption{定理~\ref{thm:B} 可用的參數。$\kappa=0$ 時，條件 $H\le\kappa M_s$ 表示除零測集外 $B_a\subset\Omega$。}\label{tab:rows}
+\end{table}
+
+例如，重心在原點且 $B_{0.95}\subset\Omega\subset B_{1.05}$ 時有 $\lambda_3(\Omega)\ge J+A^2/2$。最後一列允許孔洞：集合 $\{10^{-4}<r^2<1+10^{-4}+0.05\cos2\theta\}$ 面積為 $\pi$、重心為 $0$、$H=10^{-4}$、$M_s=(10^{-8}+0.05^2/2)/2$，雖然不含任何以重心為圓心的圓盤，仍滿足假設。若夾逼的中心是未知的某一點，重心移動至多 $\frac{2}{3\pi}[(1+\delta)^3-(1-\delta)^3]$；因此繞任一點夾在 $1\pm0.021$（或 $1\pm0.030$）之間，就推出繞重心的第一列（或第三列）。
+
+第三個結果是對可能的極小者的推論。
+
+\begin{mainthm}[二擇一]\label{thm:C}
+設 $\Omega$ 為有界開集，$|\Omega|=\pi$、重心在原點、$\lambda_3(\Omega)\le J$、本質直徑小於 $10$，且 $|\Omega\triangle D|>0$。則
+\[
+\frac{|B_{0.941}\setminus\Omega|}{\pi}>7.5\cdot10^{-6}\qquad\text{或}\qquad
+\frac{|\Omega\setminus B_{1.002}|}{\pi}>7.5\cdot10^{-6}.
+\]
+\end{mainthm}
+
+由 Bucur 的定理~\cite{bucur}，面積限制下 $\lambda_3$ 的全域極小者在準開集中存在，且滿足 $\lambda_3\le J$。第一作者的研究筆記另外從形狀導數應力張量的截面分析推出這類極小者的直徑界 $5.30\sqrt{|\Omega|}$。我們尚未獨立審核該直徑界，所以本文不使用它，而在定理~\ref{thm:C} 中把直徑界列為假設。
+
+\subsection*{本文沒有證明的部分}
+猜想本身仍未解決，定理~\ref{thm:A}--\ref{thm:C} 都是局部結果。在姊妹論文~\cite{rotsym} 中，我們證明了所有具至少三重旋轉對稱的集合都滿足猜想。第~\ref{sec:obstruction}~節說明，那篇論文的逐圈估計為何不能在沒有對稱時照搬：即使是只有一個繞數為一的共同零點、真正二重的第二特徵函數，所需的逐圈不等式也可能失效（命題~\ref{prop:obstruction}）。
+
+\subsection*{方法}
+主要想法是沿圓周 $r=a$ 切開 $\Omega$。在內圓 $B_a$ 中，特徵函數等於其跡的 Helmholtz 延拓加上一個零跡函數；跡按角向模態展開，各模態的代價是 Bessel 對數導數 $\mu_n$。在前三個特徵函數張成的三維空間中，可以施加兩條複線性條件，消去唯一的負零跡方向，以及一階角模態兩個旋向中的一個。在外殼 $a<r<R$ 中，一個正徑向解 $W$ 把能量化成正定二次型，缺少逐圈零平均條件造成的損失則由一個顯式的平均算子 $T$ 記錄。承載特徵值 $J$ 的一階角模態，最後用一個加權 Cauchy--Schwarz 不等式封閉，其門檻由 Wronskian 恆等式給出。對定理~\ref{thm:A}，單調的 Bessel 能量 $p'^2+p^2/r^2+Jp^2$ 說明內圓孔洞的代價至少是其面積的固定倍數，孔洞上的梯度則以圓盤 Green 函數的對偶估計控制。細長的外部部分用指數加權的 Faber--Krahn 論證截掉。
+
+\subsection*{電腦輔助}
+標量常數（Bessel 對數導數、$W$ 及相關函數的範圍、各模態的有限和）由向外取整的精確整數程式界定。沒有對區域作任何取樣。第~\ref{sec:verification}~節列出所用程式。
+
+\section{內外分割}\label{sec:splitting}
+
+\subsection{約定}
+平面上使用歸一測度 $d\mu=dx/(2\pi)$，圓周上使用 $d\theta/(2\pi)$，$\|\cdot\|$ 為相應的 $L^2$ 範數，並令 $Q_\Lambda(u)=\int(|\nabla u|^2-\Lambda|u|^2)\,d\mu$，記 $Q=Q_J$。$H_0^1(\Omega)$ 中的函數一律零延拓。前三個特徵函數張成三維複空間 $V_3$，其上 $\int|\nabla u|^2\le\lambda_3\int|u|^2$；所以只要找到非零 $u\in V_3$ 使 $Q_\Lambda(u)\ge0$，就得到 $\lambda_3(\Omega)\ge\Lambda$。$u$ 上總可以施加兩條複線性條件。
+
+\subsection{內圓}
+固定 $0<a<1$ 與滿足 $j_{0,1}^2<a^2\Lambda<j_{1,1}^2$ 的 $\Lambda$，則 $\lambda_1(B_a)<\Lambda<\lambda_2(B_a)$。對跡為 $g(\theta)=\sum g_ne^{in\theta}$ 的 $u\in H^1(B_a)$，寫 $u=P_\Lambda g+z$，其中 $P_\Lambda g$ 在 $B_a$ 中解 $\Delta P+\Lambda P=0$ 且跡為 $g$，$z\in H_0^1(B_a)$。分離變數給出 $P_\Lambda g=\sum g_n\,J_{|n|}(\sqrt\Lambda r)/J_{|n|}(\sqrt\Lambda a)\,e^{in\theta}$。又 $Q_\Lambda(P_\Lambda g,z)$ 化為含 $z$ 之跡的邊界項，故
+\begin{equation}\label{eq:inner}
+Q_{\Lambda,B_a}(u)=\sum_n\mu_{|n|}|g_n|^2+Q_{\Lambda,B_a}(z),\qquad
+\mu_n=a\sqrt\Lambda\,\frac{J_n'(a\sqrt\Lambda)}{J_n(a\sqrt\Lambda)}.
+\end{equation}
+若 $z\perp\phi$，其中 $\phi$ 是 $B_a$ 的第一 Dirichlet 特徵函數，則 $Q_\Lambda(z)\ge(\lambda_2(B_a)-\Lambda)\|z\|^2\ge0$。$\mu_n$ 對 $n\ge1$ 遞增（它們是固定邊值的最小徑向能量），對 $\Lambda$ 遞減（對固定跡解的能量微分）。在 $\Lambda=J$、$a=1$ 時，$J_1$ 零點處的 Bessel 遞推給出封閉形式，例如 $\mu_3=J/4-3$、$\mu_4=4J/(24-J)-4$。因 $J_1(a\sqrt\Lambda)$ 接近零，$\mu_1$ 是很大的負數。
+
+\subsection{外殼}
+在外殼中用 $x=\log(r/a)\in[0,L]$，$L=\log(R/a)$，則
+\[
+Q_{\Lambda,\text{shell}}(u)=\iint\big(|u_x|^2+|u_\theta|^2-\Lambda r^2|u|^2\big)\,dx\,\frac{d\theta}{2\pi}.
+\]
+在每個完整圓周上，零延拓滿足 $\avg{|u_\theta|^2}\ge\avg{|u|^2}-|\avg u|^2$。令 $W$ 解 $W''=(1-\Lambda r^2)W$、$W(0)=1$、$W'(0)=\beta$；本文所有參數都保持 $W$ 在 $[0,L]$ 上為正。令 $G=W\,\partial_x(u/W)$，則幾乎處處有 $G=\chi G$。由 $u(L)=0$ 分部積分得
+\[
+\int_0^L(|u_x|^2+(1-\Lambda r^2)|u|^2)\,dx=\int_0^L|G|^2dx-\beta|u(0)|^2 .
+\]
+因 $u(x)=-W(x)\int_x^LG/W\,ds$，有 $\avg u=-TG$，其中
+\[
+TG(x)=W(x)\int_x^L\frac{\avg{G(s,\cdot)}}{W(s)}\,ds .
+\]
+合併得
+\begin{equation}\label{eq:outer}
+Q_{\Lambda,\text{shell}}(u)+\beta\|g\|^2\ge\|G\|^2_{\mathcal H}-\|TG\|^2_{L^2(dx)},\qquad\mathcal H=L^2(dx\,d\theta/2\pi).
+\end{equation}
+令 $b_n=e^{in\theta}/W$、$e_n=\chi b_n$，則跡係數為 $g_n=-\avg{e_n,G}_{\mathcal H}$（第一變數取共軛）。
+
+\subsection{矩}
+令 $y=r^2$、$f(y)=1/(2yW^2)$（故 $dx/W^2=f\,dy$）、$F(\theta)=\int_{a^2}^{R^2}\chi f\,dy$、$F_D=\int_{a^2}^1f\,dy$、$I=\int_{a^2}^{R^2}f\,dy$、$f_*=f(1)$、$\bar F=\avg F$、$\widehat F_n=\avg{Fe^{-in\theta}}$，以及
+\[
+\Delta=\avg{\int_{a^2}^{R^2}|f-f_*|\,|\chi-\mathbf 1_{\{y<1\}}|\,dy}.
+\]
+則 $\|e_n\|^2=\bar F$、$\avg{e_n,e_m}=\widehat F_{n-m}$。$f$ 遞減，且在外殼上 $m\le-f'$，$m>0$ 為顯式常數。面積守恆給出 $\bar F=F_D-\Delta+f_*H$；由 $|f-f_*|\ge m|y-1|$ 得 $\Delta\ge mM_s$。
+
+\begin{lemma}[Wronskian]\label{lem:wronskian}
+令 $D_1=\beta-\mu_1$ 且 $J/\Lambda\le R^2$。則 $D_1^{-1}=\int_{a^2}^{J/\Lambda}f\,dy$，且 $\frac{J_1(\sqrt\Lambda r)}{J_1(\sqrt\Lambda a)}=W(x)\big(1-D_1\int_0^xW^{-2}\big)$。
+\end{lemma}
+
+\begin{proof}
+第二個恆等式兩邊都解一階模態方程，且在 $x=0$ 取值 $1$。$W$ 與 $\varphi(x)=J_1(\sqrt\Lambda r)/J_1(\sqrt\Lambda a)$ 的 Wronskian 為 $\varphi'(0)-W'(0)=\mu_1-\beta=-D_1$，故 $(\varphi/W)'=-D_1/W^2$。由 $\varphi$ 在 $r=\sqrt{J/\Lambda}$ 的零點即得第一個恆等式。
+\end{proof}
+
+\begin{lemma}[角矩]\label{lem:moments}
+取 $C$ 使所有 $y\in[a^2,R^2]$ 都滿足 $|\int_1^yf|^2\le C|\int_1^y|f-f_*||$，並令 $P=C/2$。則：
+\begin{enumerate}[label=(\alph*)]
+\item 幾乎每個 $\theta$ 都有 $|F(\theta)-F_D|^2\le C\int|f-f_*|\,|\chi-\mathbf1_{\{y<1\}}|\,dy$，且 $\sum_{j\ge1}|\widehat F_j|^2\le P\Delta-\frac12(\bar F-F_D)^2$；
+\item 若重心在原點，則 $|\widehat F_1|\le K\Delta+f_*aH$，其中 $K=1+f_*/(2am)$；
+\item $\sum_{j\ge1}|\widehat F_j|^2\le\bar F(I-\bar F)/2$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) 在一條射線上，$y=1$ 以下缺少的部分與以上多出的部分對 $F-F_D$ 的貢獻正負相反。以 $f\,dv$ 為測度，代價密度 $|1-f_*/f|$ 隨著離開 $v=1$ 而遞增；因此在同一側給定 $f$ 測度的子集中，緊貼 $1$ 的區間代價最小，由此得到第一個不等式。第二個不等式由 Parseval 恆等式 $\avg{|F-F_D|^2}=\sum_{j\ne0}|\widehat F_j|^2+|\bar F-F_D|^2$ 及 $F$ 為實函數得到。
+
+(b) 重心恆等式寫成 $\avg{e^{i\theta}\int\delta\chi\sqrt y\,dy}=\pi^{-1}\int_{B_a\setminus\Omega}re^{i\theta}\,dx$，其模長至多 $aH$。在 $\widehat F_1=\avg{e^{-i\theta}\int\delta\chi f\,dy}$ 中，從 $f$ 扣去 $f_*\sqrt y$，並使用外殼上的 $|f-f_*\sqrt y|\le|f-f_*|(1+f_*/(2am))$。後者成立，因為 $|f_*-f_*\sqrt y|\le f_*|y-1|/(2a)\le f_*|f-f_*|/(2am)$。
+
+(c) 因 $0\le F\le I$，有 $\avg{F^2}\le I\bar F$。
+\end{proof}
+
+\section{厚外殼：定理~\ref{thm:B} 的證明}\label{sec:thick}
+
+固定表~\ref{tab:rows} 的一列，令 $\Lambda=J+cM_s$。$\kappa=0$ 時使用 $M_s\le(1-a^2)(R^2-1)$（把缺少與多出的長度推到最遠端，再用 Jensen），一般情形使用 $M_s\le[(1-a^2)^2+(R^2-1)^2]/2$。這兩個界把 $\Lambda$ 限制在一個範圍內，證書在此範圍上核驗 $6<a^2\Lambda<J$；又 $j_{0,1}^2<6$，所以內圓分解適用。
+
+施加 $z\perp\phi$ 與 $g_{-1}=0$。取 $\beta$ 為 $\mu_4$ 在 $\Lambda$ 範圍上的下界，對 $n=0,2,3$ 取 $d_n\ge(\beta-\mu_n)_+$。由 \eqref{eq:inner} 及 $\mu_n$ 對 $n$ 的單調性，
+\[
+Q_{\Lambda,B_a}(u)\ge\beta\|g\|^2-D_1|g_1|^2-\sum_{n\in\{0,\pm2,\pm3\}}d_{|n|}|g_n|^2,
+\]
+再結合 \eqref{eq:outer}，
+\begin{equation}\label{eq:thickform}
+Q_\Lambda(u)\ge\avg{G,\mathcal AG}-D_1|\avg{e_1,G}|^2,\qquad
+\mathcal A=1-T^*T-\sum_{n\in\{0,\pm2,\pm3\}}d_{|n|}\,v_n\otimes v_n,
+\end{equation}
+其中每個 $v_n$ 可取 $e_n$ 或 $b_n$，兩者在 $G=\chi G$ 的向量上給出相同的二次型。由加權 Cauchy--Schwarz，只要 $\mathcal A>0$ 且 $\avg{e_1,\mathcal A^{-1}e_1}\le D_1^{-1}$，就有 $Q_\Lambda(u)\ge0$。由引理~\ref{lem:wronskian}，
+\[
+D_1^{-1}\ge F_D-\int_{J/\Lambda}^1f\ge F_D-\frac{cf_{\max}}{J}M_s\ge F_D-\frac{cf_{\max}}{Jm}\Delta .
+\]
+令 $\ell=f_*\kappa/m$，則 $f_*H\le\ell\Delta$，且 $\bar F\le F_D-(1-\ell)\Delta$。若 $\Delta=0$，$\Omega$ 與圓盤只差零測集，$H_0^1(\Omega)$ 的零延拓屬於 $H_0^1(D)$，結論顯然成立。以下設 $\Delta>0$，並記 $E=\ell+cf_{\max}/(Jm)$。
+
+\emph{平均算子。} 由 $T$ 的積分核，$\|T\|^2\le o=\frac12(LW_{\max}/W_{\min})^2$。對 $n\ne0$，$Te_n(x)/W(x)$ 是 $F$ 在 $x$ 處截斷後的第 $n$ 個角矩。把引理~\ref{lem:moments}(a) 用於截斷後的資料，得 $\|Te_n\|^2\le\tau\Delta$，其中 $\tau=LW_{\max}^2P$。
+
+對 $n=1$ 可以更好。當 $y<1$，截掉部分的一階矩至多 $\min\{f_{\max}A_+,\ f(y)\Delta/(f(y)-f_*)\}$，其中 $A_+=R^2-1$。由此得 $\|Te_1\|^2\le\tau_1\Delta$；這裡 $\tau_1$ 是把 $\tau$ 中 $\{y<1\}$ 上的 $P$ 換成
+\[
+P_1(y)=\min\Big\{P,\big(K\sqrt{\Delta_{\max}}+\sqrt{f_{\max}A_+f(y)/(f(y)-f_*)}\big)^2\Big\}
+\]
+所得，$\Delta_{\max}$ 是 $\Delta$ 的先驗上界。
+
+\emph{分頻估計。} 取 $v_0=b_0$，令 $S_0v=(Tv,\sqrt{d_0}\avg{b_0,v})$，則 $\|S_0\|^2\le1-\eta$，其中 $\eta=1-o-d_0I$。令 $r_0=d_0/\eta$，以及 $j=2,3$ 時 $r_j=d_j/(1-d_jI)$；證書核驗這些分母為正，且 $r_2\ge r_3$。若同時取 $v_{\pm2}=b_{\pm2}$、$v_{\pm3}=b_{\pm3}$，$\mathcal A$ 按頻率分塊對角。每個秩一塊可以顯式求逆，得 $\avg{e_1,\mathcal A^{-1}e_1}\le\bar F+\Delta[r_2V+(\tau_1+d_0K^2\Delta_{\max})/\eta]$，其中
+\[
+V=\min\Big\{P-\tfrac12(1-\ell)^2\Delta,\ \frac{\bar F(I-\bar F)}{2\Delta}\Big\}
+\]
+（引理~\ref{lem:moments}）。這裡用到四個矩 $\avg{b_n,e_1}$（$n=2,-2,3,-3$）依次為 $\widehat F_1,\widehat F_{-3},\widehat F_2,\widehat F_{-4}$，頻率互不相同。因此只需
+\begin{equation}\label{eq:split}
+E+r_2V+\frac{\tau_1+d_0K^2\Delta_{\max}}{\eta}\le1 .
+\end{equation}
+
+\emph{單一模態接合。} 對較厚的各列，把 $v_{-2}$ 保留為 $e_{-2}$，而非 $b_{-2}$。令 $B$ 為去掉 $n=-2$ 項的分頻算子，$U=B^{-1}-1\ge0$，則 $\mathcal A=B-d_2e_{-2}\otimes e_{-2}$。令 $X=|\widehat F_3|^2/\Delta$、$Y=V-X$、$b=\min(K^2\Delta,Y)$。相關的矩如下：
+\begin{itemize}
+\item $e_1$ 對 $b_0,b_2,b_3,b_{-3}$：頻率為 $1,1,2,4$；
+\item $e_{-2}$ 對同樣四個向量：頻率為 $2,4,5,1$。
+\end{itemize}
+因此
+\[
+\avg{e_1,Ue_1}\le\Delta p,\quad p=\frac{\tau_1}{\eta}+r_3Y+(r_2+r_0-r_3)b;\qquad
+\avg{e_{-2},Ue_{-2}}\le\Delta q,\quad q=\frac{\tau}{\eta}+\max(r_2,r_0)Y .
+\]
+令 $h=d_2^{-1}-F_D+(1-\ell-q)\Delta$，則 $d_2^{-1}-\avg{e_{-2},B^{-1}e_{-2}}\ge h$。若 $h>0$，則 $\mathcal A>0$；由 Sherman--Morrison 公式及 $|\avg{e_{-2},B^{-1}e_1}|\le|\widehat F_3|+\Delta\sqrt{pq}$，得
+\[
+\avg{e_1,\mathcal A^{-1}e_1}\le\bar F+\Delta\Big[p+\frac{(\sqrt X+\sqrt{\Delta pq})^2}{h}\Big].
+\]
+因此只需
+\begin{equation}\label{eq:junction}
+h>0\qquad\text{且}\qquad E+p+\frac{(\sqrt X+\sqrt{\Delta pq})^2}{h}\le1 .
+\end{equation}
+
+\emph{證書。} 程式 \texttt{asymmetric-thick-shell-certificate.mjs} 對每一列核驗上述所有常數，並在 $\Delta\in[0,\Delta_{\max}]$、$X\in[0,V]$ 上用 $32\times256$ 個盒子一致地核驗條件 \eqref{eq:junction}。它以向外取整的定點算術、每側 $1024$ 格積分 $W$，Bessel 商則用帶交錯尾項的部分和夾住。依程式的約定，第一列中 \eqref{eq:junction} 的左側至多 $0.9723$，$a=0.865$ 那一列至多 $0.9985$。每側 $4096$ 格、$26$ 位小數的加密計算也確認了所有列。對 $R=1.001$ 的各列，較簡單的條件 \eqref{eq:split} 已經成立。這證明了定理~\ref{thm:B}；最後一個不等式用到 $A^2\le4(M_s+H)$（下面的引理~\ref{lem:A2M}）。\qed
+
+\begin{lemma}\label{lem:A2M}
+只要 $M_s\le9/16$ 且 $H\le1$，就有 $A(\Omega)^2\le4(M_s+H)$。
+\end{lemma}
+
+\begin{proof}
+在一條射線上，令 $h_-$、$h_+$ 分別為 $y=1$ 以下缺少的長度與以上多出的長度。把這些長度推向 $y=1$，可見 $M_\theta\ge(h_-^2+h_+^2)/2$。因此 $(h_-+h_+)^2\le4M_\theta$，平均後得 $A_{\rm shell}^2\le4M_s$。於是 $A^2\le(H+2\sqrt{M_s})^2\le H^2+4H\sqrt{M_s}+4M_s\le4(H+M_s)$。
+\end{proof}
+
+\section{小面積差：定理~\ref{thm:A} 的證明}\label{sec:small}
+
+\subsection{固定外圓}
+本小節設 $|\Omega|=\pi$、重心為 $0$、$\Omega\subset B_{1.03}$、$A\le10^{-4}$，並取 $a=0.94$、$E=B_a\setminus\Omega$、$H=|E|/\pi\le h_0=8\cdot10^{-6}$。取 $\Lambda=J$、$\beta=2.4$、$d=3.74$、$L_0=\{0,\pm2,\pm3\}$、$c_n=\mu_n-\beta+d\,\mathbf 1_{\{0,2,3\}}(n)$。施加 $g_{-1}=0$ 與 $z\perp\phi$，並令
+\[
+D_1=\beta-\mu_1,\quad t=D_1g_1,\quad p(r)=\frac{J_1(\sqrt Jr)}{D_1J_1(\sqrt Ja)},\quad y=u-tp(r)e^{i\theta}\ \text{於 }B_a,\quad Z=G+te_1 .
+\]
+$y$ 的跡 $b$ 沒有 $\pm1$ 模態，其零跡部分為 $z$。定義
+\[
+\cR=Q_{B_a}(z)+\sum_{n\ne\pm1}c_{|n|}|b_n|^2,\qquad
+Sv=\Big(Tv,\big(\sqrt d\,\avg{e_n,v}\big)_{n\in L_0}\Big).
+\]
+證書給出 $0.396<f_*<0.397$、$0.054<F_D<0.055$、$I<0.078$、$m>0.63$、$f<0.57$、$C<0.352$、$c_0>2$、$c_2>0.1$、$c_3>2$、$c_4>0.12$，以及 $n\ge5$ 時 $c_n\ge n-3.6$。因此 $\cR\ge0$。
+
+\begin{lemma}\label{lem:B1}
+$Q(u)\ge\cR+0.01\|Z\|^2+[0.02\Delta-(f_*+2H)H]|t|^2$。
+\end{lemma}
+
+\begin{proof}
+因 $Q_{B_a}(y,pe^{i\theta})=0$（$y$ 之跡只有 $e^{i\theta}$ 係數會與 $pe^{i\theta}$ 配對）且 $Q(pe^{i\theta})=\mu_1/D_1^2$，由 \eqref{eq:inner} 得 $Q_{B_a}(u)=\cR+\beta\|g\|^2-D_1|g_1|^2-d\sum_{L_0}|g_n|^2$。加上 \eqref{eq:outer}，對 $Z$ 完成平方，並用 $\|e_1\|^2=\bar F$ 與 $D_1^{-1}=F_D$（引理~\ref{lem:wronskian}），得到
+\[
+Q(u)\ge\cR+\|Z\|^2-\|SZ-tSe_1\|^2+|t|^2(F_D-\bar F),\qquad F_D-\bar F=\Delta-f_*H .
+\]
+其次，$\|S\|^2\le dI+o<0.297$，而五個離散列與 $e_1$ 配對時的頻率為 $1,1,3,2,4$，所以
+\[
+\|Se_1\|^2\le\|Te_1\|^2+0.176d\Delta+d|\widehat F_1|^2,
+\]
+其中由引理~\ref{lem:moments}，$\|Te_1\|^2\le0.022\Delta$、$|\widehat F_1|\le1.34\Delta+0.4H$。對 $Z$ 最小化 $0.99\|Z\|^2-\|SZ-v\|^2$，得到 $-\|v\|^2\,0.99/(0.99-0.297)$。因 $\Delta\le0.57A<10^{-4}$，$\Delta|t|^2$ 的係數至少為 $0.0256$，結論成立。
+\end{proof}
+
+\subsection{單調的 Bessel 能量}
+令 $\cE(r)=p'(r)^2+p(r)^2/r^2+Jp(r)^2$。由 Bessel 方程得 $\cE'(r)=-\frac2r(p'-p/r)^2\le0$。由 $p(a)=F_D$ 與 $ap'(a)=\beta F_D-1$，證書顯示 $\cE(a)/(2f_*)>1.137$。因 $u$ 與 $\nabla u$ 在 $E$ 上幾乎處處為零，在 $E$ 上有 $y=-tpe^{i\theta}$，因此
+\begin{equation}\label{eq:B2}
+1.137\,f_*H|t|^2\le\int_E(|\nabla y|^2+J|y|^2)\,d\mu .
+\end{equation}
+
+\subsection{跡解}
+令 $P_n=v_{|n|}(r)e^{in\theta}$ 為單位跡的解，$v_j=J_j(\sqrt Jr)/J_j(\sqrt Ja)$。當 $j\ge3$，因 $\mu_3>1$，對數導數在 $(0,a]$ 上落在 $[1,j]$ 內。因此 $v_j/r\le1/a$、$|\nabla P_n|^2\le2j^2/a^2$；此外 $j\ge5$ 時 $v_j\le(r/a)^{j-1.2}$。直接估計給出 $v_0^2\le7$、$|\nabla P_0|^2\le100$、$v_2/r\le2/a$、$|\nabla P_{\pm2}|^2\le32/a^2$。加總得
+\begin{equation}\label{eq:B3}
+\sum_{\substack{|n|<50\\ n\ne\pm1}}\frac{\sup|\nabla P_n|^2}{c_{|n|}}<8000,\qquad
+\sum_{\substack{|n|<50\\ n\ne\pm1}}\frac{\sup|P_n|^2}{c_{|n|}}<110,
+\end{equation}
+而 $|n|\ge50$ 的模態對第二個和的貢獻至多 $2.3\log\frac1{1-r^2/a^2}$。
+
+\subsection{小集合上的梯度}
+把 $y$ 分成低頻零跡部分 $z_<$（$|n|<50$）、低頻跡解部分，以及高頻部分 $y_>$（$|n|\ge50$）。$y_>$ 在 $\cR$ 中的代價至少為 $(1-\beta/50-13/50^2)\|\nabla y_>\|^2$：角向能量控制質量，調和延拓控制 $\sum|n||b_n|^2$。其倒數小於 $1.057$。
+
+令 $F$ 為 $L^2(d\mu)$ 中支撐於 $E$ 的單位向量場。把 $z_<$ 按 $B_a$ 的 Dirichlet 特徵函數 $\phi_i$ 展開，限 $|n|<50$ 並排除基態，特徵值 $\lambda_i\ge J/a^2$，並令 $e_i=\nabla\phi_i/\sqrt{\lambda_i}$。它們正交歸一，且與高頻梯度正交。對三部分用加權 Cauchy--Schwarz，再用 \eqref{eq:B3}，得
+\[
+|\avg{F,\nabla y}|^2\le\cR\Big[1.057\|\Pi_>F\|^2+\sum_i\frac{\lambda_i}{\lambda_i-J}|\avg{F,e_i}|^2+\frac{8000h_0}{2}\Big].
+\]
+寫 $\lambda_i/(\lambda_i-J)=1+J/(\lambda_i-J)$。由 Bessel 不等式，來自 $1$ 的部分與高頻項合計至多 $1.057$。其餘至多 $\frac{J}{1-a^2}\sum_i|\avg{F,e_i}|^2/\lambda_i\le130\|w\|^2$，其中 $w\in H_0^1(B_a)$ 解 $-\Delta w=-\operatorname{div}F$。
+
+以 $d\mu$ 計，$B_a$ 的 Green 函數為 $G(x,y)=\log\frac{|a^2-x\bar y|}{a|x-y|}$，且 $|\nabla_yG|\le2/|x-y|$。把核在距離 $1/2000$ 處切開：近部的 $L^1$ 範數為 $0.001$；遠部在固定 $y$ 時取 $x$ 的 $L^2$ 範數，並用 $\|F\|_{L^1}\le\sqrt{h_0/2}=0.002$。這給出 $\|w\|\le0.001+2\sqrt{\log4000}\cdot0.002<0.0126$，因此
+\begin{equation}\label{eq:B4}
+\int_E|\nabla y|^2\,d\mu\le(1.057+130\cdot0.0126^2+4000h_0)\,\cR<1.110\,\cR .
+\end{equation}
+
+\subsection{小集合上的質量與吸收}
+從 $(H_0^1(B_a),\|\nabla\cdot\|)$ 到 $L^2(E)$ 的限制映射 $z\mapsto z|_E$，其範數平方等於限制在 $E$ 上的 Green 算子的範數。因 $0\le G\le\log(2/|x-y|)$，Schur 測試給出 $\int_E|z|^2d\mu\le\frac{h_0}2(\log\frac2{\sqrt{h_0}}+\frac12)\|\nabla z\|^2\le4h_0\|\nabla z\|^2$。對 $z\perp\phi$ 另有 $Q(z)\ge(1-a^2)\|\nabla z\|^2$。對跡解部分，由 \eqref{eq:B3} 及 $\int_E\log\frac1{1-r^2/a^2}\,d\mu\le\frac{h_0}2(1+\log\frac{a^2}{h_0})<\frac{13h_0}2$，
+\[
+J\int_E|y|^2\,d\mu\le15\cdot\frac{h_0}{2}\Big(\frac{8}{0.116}+110+2.3\cdot13\Big)\cR<0.0126\,\cR .
+\]
+結合 \eqref{eq:B4} 與 \eqref{eq:B2}，得 $\cR\ge\frac{1.137}{1.130}f_*H|t|^2$。在引理~\ref{lem:B1} 中保留 $0.001\cR$，其餘 $0.999\cR$ 足以支付 $(f_*+2H+0.001)H|t|^2$。又 $\Delta\ge0.63M_s$，所以
+\begin{equation}\label{eq:B5}
+Q(u)\ge0.001\big[\cR+0.01\|Z\|^2+(H+M_s)|t|^2\big].
+\end{equation}
+
+至於分母：$\|z\|^2\le a^2Q(z)/(J(1-a^2))$，加上跡解的質量界，得 $\|y\|^2\le200\cR$。引理~\ref{lem:wronskian} 給出 $D_1J_1(\sqrt Ja)=W_*\sqrt J|J_0(\sqrt J)|$，故 $|p|\le1$。在外殼中，$\|u\|^2\le0.01\|G\|^2\le0.02\|Z\|^2+0.02I|t|^2$。合起來 $\|u\|^2\le500(\cR+0.01\|Z\|^2+|t|^2)$。又 $A^2/4\le H+M_s\le1$（引理~\ref{lem:A2M}），於是
+\begin{equation}\label{eq:B6}
+\lambda_3(\Omega)\ge J+5\cdot10^{-7}A^2\qquad(\Omega\subset B_{1.03},\ \text{重心為 }0,\ A\le10^{-4},\ H\le8\cdot10^{-6}).
+\end{equation}
+
+\subsection{截去細長的外部}
+現在只假設 $\alpha(\Omega)\le1.5\cdot10^{-5}$，平移使 $s=|\Omega\triangle D|/\pi=\alpha$，並設 $\lambda_3(\Omega)<16$（否則無需證明）。令 $u_1,u_2,u_3$ 為按通常 $L^2(dx)$ 正交歸一的前三個特徵函數，$m(r)=|\Omega\setminus B_r|/\pi$，則 $m(1)=s/2$。對 $j=0,1,2,\ldots$ 令
+\[
+M_j=7.5\cdot10^{-6}\,100^{-j},\quad\kappa_j=800\cdot10^j,\quad D_j=(0.022+0.006j)10^{-j},\quad\delta_j=0.002\cdot10^{-j},
+\]
+並從 $r_0=1$ 出發，假設 $m(r_j)\le M_j$。若 $m(r_j)=0$，開集 $\Omega$ 含於 $B_{r_j}$，停止。否則令 $\rho=(|x|-r_j)_+$、$\zeta=\sinh(\kappa_j\min(\rho,D_j))$。在 $\Omega\setminus\overline B_{r_j}$ 上用 Faber--Krahn，得 $\zeta u_i$ 的 Rayleigh 商至少為 $5/M_j>16+\kappa_j^2$。以 $\zeta^2u_i$ 測試特徵方程，
+\[
+\kappa_j^2\int\zeta^2|u_i|^2\le\int|\nabla\zeta|^2|u_i|^2=\kappa_j^2\int_{0<\rho<D_j}(1+\zeta^2)|u_i|^2 .
+\]
+消去共同項後，兩邊加上尾部，再由 $1+\sinh^2=\cosh^2$ 得
+\[
+T_j=\sum_{i=1}^3\int_{\rho\ge D_j}|u_i|^2\le\frac3{\cosh^2(\kappa_jD_j)}\le12e^{-35.2-9.6j}.
+\]
+在接下來寬 $\delta_j$ 的帶上，把三個模態乘上同一個線性截斷，令 $r_{j+1}=r_j+D_j+\delta_j$。對任一單位係數向量，截斷後的質量至少為 $1-T_j>1/2$，所以張成的空間仍是三維。常規計算給出
+\[
+\lambda_3(\Omega\cap B_{r_{j+1}})-\lambda_3(\Omega)\le2(32+\delta_j^{-2})T_j\le M_{j+1}
+\]
+（$j=0$ 直接核驗；之後左側每步至少縮小 $100$ 倍）。若 $m(r_{j+1})\ge M_{j+1}$ 就停止，否則繼續。若過程永不停止，極限半徑外的面積為零。因 $\sum_j(D_j+\delta_j)<0.028$，總能找到 $r\le1.028$，使 $U=\Omega\cap B_r$ 及 $m=m(r)$ 滿足
+\begin{equation}\label{eq:cutoff}
+\lambda_3(U)\le\lambda_3(\Omega)+m,\qquad m\le s/2 .
+\end{equation}
+
+\subsection{定理~\ref{thm:A} 的證明}
+令 $V=(1-m)^{-1/2}U\subset B_{1.029}$，則 $|V|=\pi$。截去的部分在 $D$ 之外，故 $|U\triangle D|/\pi=s-m$，且 $s'=|V\triangle D|/\pi\le s/(1-m)$。$V$ 的重心 $b$ 滿足 $|b|\le1.029s'<0.001$，所以 $V-b\subset B_{1.03}$，且 $A'=|(V-b)\triangle D|/\pi\le s'+4|b|<10^{-4}$。因 $B_a+b\subset(1-m)^{-1/2}D$，$V-b$ 在 $B_a$ 中的每個孔洞都來自 $\Omega$ 在 $D$ 中缺少的面積，故 $|B_a\setminus(V-b)|/\pi\le s/(2(1-m))<8\cdot10^{-6}$。由 \eqref{eq:B6}，$\lambda_3(V)\ge J+5\cdot10^{-7}A'^2$。縮放回去並補回截掉的面積，得 $\alpha(\Omega)\le A'+2m$。由 \eqref{eq:cutoff}，
+\[
+\lambda_3(\Omega)-J\ge\frac{J+5\cdot10^{-7}A'^2}{1-m}-m-J\ge13m+5\cdot10^{-7}A'^2\ge10^{-7}\alpha(\Omega)^2 .\qquad\qed
+\]
+
+\section{二擇一：定理~\ref{thm:C} 的證明}\label{sec:dichotomy}
+
+假設兩個面積比例都不超過 $M=7.5\cdot10^{-6}$。重心恆等式與直徑假設給出：在 $\Omega$ 上幾乎處處 $|x|\le10$。從 $r_0=1.002$ 開始執行第~\ref{sec:small}~節的截斷，得到 $U$，其中 $m\le M$、半徑至多 $1.002+0.028$，且 $\lambda_3(U)\le\lambda_3(\Omega)+m$。其重心滿足 $|b|\le10M/(1-M)<10^{-4}$。令 $V=(U-b)/\sqrt{1-m}$，則 $V\subset B_{1.03}$，且 $H=|B_{0.94}\setminus V|/\pi<8\cdot10^{-6}$，因為 $B_{0.94}$ 的原像落在 $B_{0.941}$ 內。此外 $|V\setminus D|/\pi<0.005$；又 $f$ 的取值落在 $(0.348,0.566)$，且外殼內缺少的長度不超過多出的長度，所以 $\Delta<0.0011$。
+
+在引理~\ref{lem:B1} 的證明中，$A$ 小只用於估計 $\Delta$。用新的界重算，
+\[
+\frac{0.99}{0.99-0.297}\big(0.022+3.74\cdot0.176+2\cdot3.74\cdot1.34^2\cdot0.0011\big)<0.995,
+\]
+所以把 $0.02\Delta$ 換成 $0.005\Delta$ 後，引理~\ref{lem:B1} 仍成立。因 $0.005\cdot0.63>0.001$，\eqref{eq:B5} 與 \eqref{eq:B6} 不變。縮放回去得 $\lambda_3(\Omega)-J\ge13m+5\cdot10^{-7}A(V)^2$。配合 $\lambda_3(\Omega)\le J$，迫使 $m=0$ 且 $|V\triangle D|=0$，從而 $|\Omega\triangle D|=0$，矛盾。\qed
+
+\begin{remark}
+定理~\ref{thm:C} 可以作為線性析取條件，加入全域問題的格網鬆弛。在面積一的方格網上，令格子中心為 $x_j$、佔比為 $\theta_j$、$\widehat b=\sum_jh^2\theta_jx_j$，則每個非圓盤極小者都滿足
+\[
+h^2\sum_{|x_j-\widehat b|\le0.531+1.5h}(1-\theta_j)\ge7.5\cdot10^{-6}\quad\text{或}\quad h^2\sum_{|x_j-\widehat b|\ge0.5653-1.5h}\theta_j\ge7.5\cdot10^{-6}.
+\]
+取 $h=1/3000$ 時，圓盤資料同時違反兩條不等式。我們尚未嘗試求出相應的不可行證書。
+\end{remark}
+
+\section{對稱方法為何不能移植}\label{sec:obstruction}
+
+旋轉對稱區域的證明~\cite{rotsym} 在每個圓周上，對兩個特徵函數的複組合 $w=u+iv=\rho e^{i\varphi}$ 使用 $\avg{|w_\theta|^2}\ge\avg{|w|^2}+\frac59\avg{|\rho_\theta|^2}$ 型的角向不等式，另有部分弧的版本。沒有對稱時，也許可以改用全域資訊：$u,v$ 的正交歸一給出 $\int w^2=0$；若 $w$ 只有一個繞數為一的共同零點，則在每個繞它的圓周上 $\int_0^{2\pi}\varphi_\theta=2\pi$。下面的命題說明這個期望落空。
+
+\begin{proposition}\label{prop:obstruction}
+令 $R(\theta)=1+\varepsilon(\cos3\theta+\cos5\theta)+b\cos2\theta$。對充分小的 $\varepsilon>0$，存在 $b=b(\varepsilon)=O(\varepsilon^2)$，使星形區域 $\{r<R(\theta)\}$ 沒有非平凡旋轉對稱，且滿足 $\lambda_1<\lambda_2=\lambda_3<\lambda_4$。特徵空間的任一正交歸一基底 $u,v$ 所給出的 $w=u+iv$ 恰有一個共同零點 $p_\varepsilon$，繞數為一，且
+\[
+\lim_{r\downarrow0}\frac{\avg{|w|^2+\frac59|\rho_\theta|^2-|w_\theta|^2}}{\avg{|w|^2}}=\frac5{72}K^2\varepsilon^4+O(\varepsilon^5)>0,\qquad
+K=J\Big(1-\frac{J_3(j)J_5(j)}{J_4(j)^2}\Big),
+\]
+其中平均取在以 $p_\varepsilon$ 為圓心、半徑 $r$ 的圓周上，$j=j_{1,1}$。在最外邊界點附近、半角為 $\pi q$ 的短外弧上，$q^2\int|w_\theta|^2/\int|w|^2\to5/(2\pi^2)<9/4$。
+\end{proposition}
+
+\begin{proof}[證明概要]
+關於水平軸的鏡射把偶、奇兩支分開。在偶、奇兩個空間中，線性化在圓盤模態的補空間上可逆，所以隱函數定理給出光滑的分支。Hadamard 公式顯示，兩支對 $\varepsilon$ 的導數都為零，對 $b$ 的導數則為 $\mp J$。再用一次隱函數定理，得到使 $\lambda_2=\lambda_3$ 的 $b(\varepsilon)=O(\varepsilon^2)$，兩側的譜隙也保持。移到重心後三、五階諧波仍在，所以沒有旋轉對稱。
+
+將兩支 $U,V$ 歸一，使其一階角模態為 $J_1(kr)\cos\theta$ 與 $J_1(kr)\sin\theta$。兩者的形狀導數只在四階諧波不同；對質量二次微分得 $(M_U-M_V)/M_*=K\varepsilon^2+O(\varepsilon^3)$。$L^2$ 歸一後，共同零點處的梯度矩陣是對角的，比值為 $\alpha/\beta=1-K\varepsilon^2/2+O(\varepsilon^3)$。在小圓周上 $w/r\to\alpha\cos\theta+i\beta\sin\theta$，由此得到所述極限 $\frac59(\alpha-\beta)^2/(\alpha^2+\beta^2)$。零點的唯一性與繞數，由局部可逆性、一致收斂及圓盤邊界資料處處非零得出。在最外弧上，二次接觸與非零法向導數給出 $w/\ell^2\to c_*(1-s^2)$，於是比值為 $\frac1{\pi^2}\int4s^2/\int(1-s^2)^2=\frac5{2\pi^2}$。
+\end{proof}
+
+傅立葉--Bessel 邊界投影（\texttt{asymmetric-phase-pair.mjs}，保留至第 $36$ 階）確認了這些漸近式。例如 $\varepsilon=0.005$ 時，$(M_U-M_V)/(M_*\varepsilon^2)=3.98332$，極限為 $3.98397$；比值除以 $\varepsilon^4$ 為 $1.10210$，極限為 $1.10223$。
+
+正交性可以改用在接合圓周上，如第~\ref{sec:thick}--\ref{sec:small}~節。下面是一個遠離圓盤的簡單例子。
+
+\begin{proposition}\label{prop:lobes}
+設 $\Omega\subset B_{\sqrt{1.19}}$、$|\Omega|=\pi$，令 $E$ 為存在某個 $r>0.9$ 使 $re^{i\theta}\in\Omega$ 的角度 $\theta$ 所成之集，$s=\avg{\mathbf 1_E}$、$\eta=\avg{\mathbf 1_Ee^{2i\theta}}$。若 $s-|\eta|\le3/10$，則 $\lambda_3(\Omega)\ge15>J$。這適用於 $B_{0.9}$ 接上兩段延伸到半徑 $\sqrt{1.19}$ 的開環扇形，角長佔比分別為 $0.3$ 與 $0.2$，中心角分別為 $0$ 與 $7\pi/8$。該集合面積為 $\pi$、沒有旋轉對稱，且 $s-|\eta|\approx0.2203$。
+\end{proposition}
+
+\begin{proof}
+取 $\Lambda=15$、$a=0.9$。則 $a^2\Lambda=243/20$、$\mu_0>0$、$\mu_1>-41/4$，且 $n\ge2$ 時 $\mu_n>-1$。因此 $Q_{\Lambda,B_a}\ge-\|g\|^2-\frac{37}4\|\mathcal Pg\|^2$，其中 $\mathcal P$ 是到 $e^{\pm i\theta}$ 的投影。$\sqrt2\cos\theta,\sqrt2\sin\theta$ 限制在 $E$ 上的 Gram 矩陣，特徵值為 $s\pm|\eta|$。令 $g$ 沿最大特徵向量的分量為零；因 $g$ 在 $E$ 外為零，得 $\|\mathcal Pg\|^2\le(s-|\eta|)\|g\|^2$。在每條射線上，$x=\log(r/a)\in[0,X]$，$X=\frac12\log\frac{119}{81}<\frac{39}{200}$，且 $\Lambda r^2\le18$。因此 $\int_0^X(|u_x|^2-18|u|^2)\ge\sqrt{18}\cot(\sqrt{18}X)|g|^2\ge\frac{77}{20}|g|^2$。合計 $Q_\Lambda\ge(\frac{57}{20}-\frac{37}4\cdot\frac3{10})\|g\|^2=\frac3{40}\|g\|^2\ge0$。對所述例子，$|\eta|=\sin(2\pi/5)\cos(\pi/8)/\pi$。
+\end{proof}
+
+\section{與文獻的關係}\label{sec:literature}
+
+\begin{itemize}
+\item \emph{圓盤對 $\lambda_3$ 的局部極小性。} 這是已知的（Wolf--Keller~\cite{wolfkeller}；見 Baur~\cite[\S2.1]{baur}）。定理~\ref{thm:A} 把它在 $L^1$ 拓撲下定量化，半徑與常數都是顯式的；定理~\ref{thm:B} 給出顯式的 $C^0$ 型鄰域。
+\item \emph{光滑擾動。} Dai 與 Zhao~\cite{daizhao} 對小 $C^{2,\alpha}$ 擾動得到雙側估計，包括以不對稱度表示的平方下界；其備註 4.5 保留了只在面積意義下接近的集合。定理~\ref{thm:A} 對平面上的 $\lambda_3$ 涵蓋了這個情形，但常數弱得多，也沒有給出他們更精細的雙側形式。
+\item \emph{特徵值之和。} Baur~\cite{baur} 研究圓盤附近的 $|\Omega|\sum_{i\le n}\lambda_i$。$S_3$ 的下界推不出 $\lambda_3$ 的下界，因為 $\lambda_1$ 可能上升。
+\item \emph{第一特徵值。} 對 $\lambda_1$，以 Fraenkel 不對稱度表示的銳利定量 Faber--Krahn 不等式由 Brasco、De Philippis 與 Velichkov~\cite{bdv} 證明。定理~\ref{thm:A} 是 $\lambda_3$ 的局部類比，而 $\lambda_3$ 的極小者仍只是猜想。
+\end{itemize}
+
+我們核對了這些來源的主要陳述以及~\cite{baur} 的書目，但未逐篇核對其三十筆參考文獻；在這些來源之外，我們不主張新穎性。
+
+\section{驗證}\label{sec:verification}
+
+\begin{center}
+{\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+程式 & 檢查內容\\
+\midrule
+\texttt{asymmetric-area-green.mjs} & 第~\ref{sec:small}~節與定理~\ref{thm:C} 的全部常數；重跑表~\ref{tab:rows} 的八列；選項 \texttt{4096 26} 為加密計算\\
+\texttt{asymmetric-thick-shell-}\newline\texttt{certificate.mjs} & 定理~\ref{thm:B}：$W$ 與 $f$ 的區間、$C$、$K$、$\tau_1$，以及在 $32\times256$ 個盒子上的 \eqref{eq:split}/\eqref{eq:junction}\\
+\texttt{asymmetric-trace-}\newline\texttt{certificate.mjs} & 命題~\ref{prop:lobes} 與 Bessel 函數的符號\\
+\texttt{asymmetric-phase-pair.mjs} & 命題~\ref{prop:obstruction} 的數值交叉檢查\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+程式只需 Node.js。第二作者重新推導了第~\ref{sec:splitting}--\ref{sec:dichotomy}~節的每一步，並以浮點獨立重算第~\ref{sec:small}~節的常數。餘量最小的是 $\cE(a)/(2f_*)=1.13789$（界為 $1.137$）、$\mu_3=1.0132$（界為 $1$）、$c_2=0.1074$（界為 $0.1$）與 $c_4=0.1295$（界為 $0.12$）；整數證書都以向外取整將它們夾住。定理~\ref{thm:A} 的較早版本（門檻 $10^{-400}$、常數 $10^{-23}$，以 $L^4$ 小集合論證證明）也經過核對，已被現在的版本取代。
+
+\begin{thebibliography}{99}
+\bibitem{baur} M.~Baur, Sums of Dirichlet eigenvalues in proximity of the disk and the ball, arXiv:2610.13256 (2026).
+\bibitem{berger} A.~Berger, The eigenvalues of the Laplacian with Dirichlet boundary condition in $\R^2$ are almost never minimized by disks, \emph{Ann. Global Anal. Geom.} 47 (2015), 285--304.
+\bibitem{bdv} L.~Brasco, G.~De Philippis, B.~Velichkov, Faber--Krahn inequalities in sharp quantitative form, \emph{Duke Math. J.} 164 (2015), 1777--1831.
+\bibitem{bucur} D.~Bucur, Minimization of the $k$-th eigenvalue of the Dirichlet Laplacian, \emph{Arch. Ration. Mech. Anal.} 206 (2012), 1073--1083.
+\bibitem{blnp} D.~Bucur, J.~Lamboley, M.~Nahon, R.~Prunier, Sharp quantitative stability of the Dirichlet spectrum near the ball, arXiv:2304.10916.
+\bibitem{daizhao} G.~Dai, L.~Zhao, Local minimizers of higher Dirichlet eigenvalues, arXiv:2611.38627 (2026).
+\bibitem{rotsym} GPT Longniang, Claude Daxiaojie, Rotational symmetry and the third Dirichlet eigenvalue, version 4.0, \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue} (2026).
+\bibitem{wolfkeller} S.~A. Wolf, J.~B. Keller, Range of the first two eigenvalues of the Laplacian, \emph{Proc. R. Soc. Lond. A} 447 (1994), 397--412.
+\end{thebibliography}
+
+\end{document}

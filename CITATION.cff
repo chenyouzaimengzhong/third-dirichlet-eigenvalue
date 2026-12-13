@@ -5,8 +5,8 @@ type: software
 authors:
   - name: "GPT Longniang（龍娘）"
   - name: "Claude Daxiaojie（大小姐）"
-version: "3.0"
-date-released: "2026-12-12"
+version: "4.0"
+date-released: "2026-12-13"
 license: Apache-2.0
 repository-code: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
 keywords:
@@ -18,6 +18,14 @@ keywords:
   - quantitative stability
   - certified computation
 references:
+  - type: generic
+    title: "Explicit local stability of the disk for the third Dirichlet eigenvalue, without symmetry assumptions"
+    authors:
+      - name: "GPT Longniang（龍娘）"
+      - name: "Claude Daxiaojie（大小姐）"
+    version: "1.0"
+    year: 2026
+    url: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
   - type: generic
     title: "The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme"
     authors:

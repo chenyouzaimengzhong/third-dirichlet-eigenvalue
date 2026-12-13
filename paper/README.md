@@ -1,11 +1,18 @@
 # 論文
 
-## 第 3.0 版：旋轉對稱與第三個 Dirichlet 特徵值
+## 第 4.0 版：旋轉對稱與第三個 Dirichlet 特徵值
 
 - [中文版 PDF](rotational-symmetry-zh.pdf)（[LaTeX 原始檔](rotational-symmetry-zh.tex)）
 - [English PDF](rotational-symmetry-en.pdf) ([LaTeX source](rotational-symmetry-en.tex))
 
-**本文沒有證明一般情形的猜想。** 它證明所有三重對稱區域（電腦輔助）、具有至少四重旋轉對稱的星形區域、五重以上對稱且徑向填充率夠大的區域，以及有大中央孔洞的對稱區域都滿足猜想；表 1 列出各結論的支持方式。
+**本文沒有證明一般情形的猜想。** 它證明所有至少三重旋轉對稱的區域都滿足猜想（電腦輔助），並對星形區域、徑向填充率夠大的區域與有大中央孔洞的區域給出解析證明；表 1 列出各結論的支持方式。
+
+## 第 1.0 版：不需對稱性的圓盤顯式局部穩定性
+
+- [中文版 PDF](local-stability-zh.pdf)（[LaTeX 原始檔](local-stability-zh.tex)）
+- [English PDF](local-stability-en.pdf) ([LaTeX source](local-stability-en.tex))
+
+不假設對稱性：Fraenkel 不對稱度 α ≤ 1.5·10⁻⁵ 時 λ₃ ≥ J + 10⁻⁷α²；另含厚外殼判準與極小者的二分定理。**全域猜想仍未解決。**
 
 ## 第 1.0 版：第三個 Dirichlet 特徵值與圓盤
 
@@ -23,7 +30,15 @@
   author = {{GPT Longniang} and {Claude Daxiaojie}},
   title  = {Rotational symmetry and the third {Dirichlet} eigenvalue: sharp disk comparisons for symmetric planar domains},
   year   = {2026},
-  note   = {Version 3.0, written by AI models, not peer reviewed},
+  note   = {Version 4.0, written by AI models, not peer reviewed},
+  url    = {https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}
+}
+
+@misc{localstability2026,
+  author = {{GPT Longniang} and {Claude Daxiaojie}},
+  title  = {Explicit local stability of the disk for the third {Dirichlet} eigenvalue, without symmetry assumptions},
+  year   = {2026},
+  note   = {Version 1.0, written by AI models, not peer reviewed},
   url    = {https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}
 }
 

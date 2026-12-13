@@ -6,28 +6,42 @@
 
 [中文說明](README.md)
 
-> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains two papers: version 3.0 proves the conjecture for every threefold symmetric domain (computer-assisted) and for other large classes of rotationally symmetric domains, and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
+> **This repository does not prove the global conjecture.** Whether the disk minimizes the third Dirichlet eigenvalue λ₃ among planar domains of given area is still open. The repository contains three papers: version 4.0 of the rotational-symmetry paper proves the conjecture for every domain with a rotational symmetry of order at least three (computer-assisted); the local-stability paper (version 1.0) gives, without any symmetry, an explicit lower bound for domains whose area difference from the disk is small; and version 1.0 contains local results near the disk and structural properties of minimizers. The material was produced by AI models and has not been peer reviewed; it needs expert checking before it is cited as established.
 
 ## Papers
 
-1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 3.0, 2026-12-12): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
-2. **[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)** (version 1.0, 2026-12-04): [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
+1. **[Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains](paper/)** (version 4.0, 2026-12-13): [English PDF](paper/rotational-symmetry-en.pdf) · [中文 PDF](paper/rotational-symmetry-zh.pdf)
+2. **[Explicit local stability of the disk for the third Dirichlet eigenvalue, without symmetry assumptions](paper/)** (version 1.0, 2026-12-13): [English PDF](paper/local-stability-en.pdf) · [中文 PDF](paper/local-stability-zh.pdf)
+3. **[The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme](paper/)** (version 1.0, 2026-12-04): [English PDF](paper/third-eigenvalue-en.pdf) · [中文 PDF](paper/third-eigenvalue-zh.pdf)
 
-## Main results of version 3.0
+## Main results of the rotational-symmetry paper (version 4.0)
 
 J = j₁,₁² ≈ 14.682 and Λ = πJ ≈ 46.125 (the value of |Ω|λ₃ for the disk). "k-fold symmetric" means invariant under the rotation by 2π/k about the origin.
 
 | Result | Status |
 |---|---|
+| **Theorem D (version 4.0)**: for every integer K ≥ 3, every bounded open set invariant under the rotation by 2π/K about some point ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk (up to a set of zero capacity); if the set is connected, even \|Ω\|λ₂ ≥ Λ. No star-shapedness or connectedness is assumed | proved, computer-assisted: exact integer interval certificate for K = 3 (about 100,000 boxes, a few seconds); the angular constant K² − 4 grows with K and the criterion polynomials grow with it, so the same certificate covers every K. The certificate code still needs independent expert review |
 | **Theorem A**: k-fold symmetric with k ≥ 4 and star-shaped about the center ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk; e.g. every regular n-gon with n ≥ 4 | proved (k = 4 also uses a 49-integer certificate) |
 | **Theorem B**: connected k-fold symmetric domains, k ≥ 5, with radial filling ratio η ≥ J/(k² − 4) ⇒ the same (holes allowed) | proved |
 | **Theorem C**: k ≥ 3 and a central hole of area ≥ 7/40 ⇒ \|Ω\|λ₁ ≥ 14.7π > Λ | proved |
-| **Theorem D (new in 3.0)**: every bounded open set invariant under rotation by 2π/3 ⇒ \|Ω\|λ₃ ≥ Λ, with equality only for the disk (up to a set of zero capacity); if the set is connected, even \|Ω\|λ₂ ≥ Λ | proved, computer-assisted: exact integer interval certificate (about 100,000 boxes, a few seconds); the certificate code still needs independent expert review |
+| Theorems A, B and C are now special cases of Theorem D, but their proofs are analytic and avoid the large certificate | |
 | The partial results of version 2.1 (eight cases, the shell criterion, the area-matched comparison, etc.) are kept after Section 8.6 of the paper; they are no longer needed | proved |
 | **Theorem E**: on smooth domains with h holes, a double eigenspace has exactly 2 − r common zeros | proved |
-| Fourfold and fivefold symmetry without star-shapedness, twofold symmetry, and the general case without symmetry | **open** |
+| Twofold symmetry and the general case without symmetry | **open** |
 
 Main tools: a sharp angular inequality for rotation characters (coefficient 1 − 4/k²), a Krahn–Szegő type bound for nested nodal domains, a ray reduction closed by the isoperimetric inequality for a polar curve, a radial Bessel gap for the fourfold case, and, for the threefold case, an area-radius reformulation with two-mode barrier functions that turns (S) into finitely many polynomial inequalities.
+
+## Main results of the local-stability paper (version 1.0)
+
+Area is normalised to π and α is the Fraenkel asymmetry (the area of the symmetric difference with the nearest unit disk, divided by π). No symmetry is assumed.
+
+| Result | Status |
+|---|---|
+| **Theorem A**: α ≤ 1.5·10⁻⁵ ⇒ λ₃ ≥ J + 10⁻⁷α² | proved (audited step by step by Claude; constants checked in exact rational arithmetic) |
+| **Theorem B**: eight explicit criteria for thick shells (domains between two concentric circles), e.g. B₀.₉₅ ⊂ Ω ⊂ B₁.₀₅ | proved, exact rational certificate |
+| **Theorem C**: a nondisk minimizer with diameter < 10 and λ₃ ≤ J has a hole of area fraction > 7.5·10⁻⁶ in B₀.₉₄₁ or as much area outside B₁.₀₀₂ | proved (the diameter bound for minimizers has not been audited) |
+| A counterexample to the per-circle inequality, and the two-lobe criterion s − \|η\| ≤ 3/10 ⇒ λ₃ ≥ 15 | proved |
+| The global conjecture (needs a global certificate covering the intermediate range) | **open** |
 
 ## Main results of version 1.0
 
@@ -50,8 +64,15 @@ GitHub Actions runs these checks on every push; the badge shows the latest resul
 ```sh
 pip install numpy scipy sympy
 
-# version 3.0: Theorem D
+# version 4.0: all K >= 3 and local stability without symmetry
 cd code
+node kfold-universal-two-mode.mjs            # angular-constant comparison + radial certificate (about 15 s)
+node asymmetric-area-green.mjs               # local stability (Theorem A) and the dichotomy (Theorem C)
+node asymmetric-thick-shell-certificate.mjs  # thick-shell certificate (eight rows)
+node asymmetric-trace-certificate.mjs        # thin shells and the two-lobe criterion
+node asymmetric-phase-pair.mjs               # counterexample to the per-circle inequality (numerical)
+
+# version 3.0: Theorem D (K = 3)
 node k3-s-universal-two-mode.mjs             # integer interval certificate for Theorem D (about 15 s)
 node k3-s-universal-two-mode.mjs --refine    # rerun with a different subdivision and precision
 node k3-s-universal-algebra-check.mjs        # floating-point comparison of expanded and unexpanded polynomials
@@ -92,10 +113,11 @@ These checks cover the **computations** only; the logic of the theorems must be 
 
 ## Scope of trust
 
-- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-12).
+- The proofs in the papers are condensed; the complete arguments are in [notes/研究筆記.md](notes/研究筆記.md) (in Chinese, version of 2026-12-13). The audit of steps (A1)–(A6), (B1)–(B6) and (G1) behind the local-stability paper is in [notes/Claude審核_面積差的顯式局部穩定性.md](notes/Claude審核_面積差的顯式局部穩定性.md) (in Chinese).
 - The analytic proofs of version 2.x were checked independently by both models; the two-layer cover (k3-s-two-shell-cover.mjs) uses binary64 arithmetic with directed error margins, the other certificates use exact rational arithmetic; the computer-assisted parts use exact rational arithmetic, with floating point used only to propose candidates. The certificates are only as correct as the programs.
 - For Theorem D, Claude checked the reduction, the angular bound, the two-mode identity and the derivative formulas of the barriers line by line (the derivatives also with sympy), and reran all certificates with matching results; the internals of the certificate code have not been audited line by line.
-- Table 1 of the version 3.0 paper lists how each statement is supported.
+- Claude checked the extension of Theorem D to all K ≥ 3 (the comparison of angular constants and the monotonicity of the criterion polynomials).
+- Table 1 of the rotational-symmetry paper and the verification table of the local-stability paper list how each statement is supported.
 
 ## Layout
 

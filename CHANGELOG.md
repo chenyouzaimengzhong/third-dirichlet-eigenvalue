@@ -1,5 +1,13 @@
 # 版本紀錄
 
+## v4.0（2026-12-13）
+
+- 論文〈旋轉對稱與第三個 Dirichlet 特徵值〉更新為第 4.0 版：定理 D 推廣為「對任何整數 K ≥ 3，在旋轉 2π/K 下不變的有界開集都滿足 |Ω|λ₃ ≥ Λ，連通時 |Ω|λ₂ ≥ Λ」。新增第 8.6 節：角向常數 K² − 4 與 c_K(n) ≥ c_3(n)（轉折點 n = 3/4），判準多項式隨角向常數遞增，所以 K = 3 的證書涵蓋所有 K；不連通情形的軌道長度只能是 1 或 K。定理 A、B 成為特例（保留其解析證明）；改寫摘要、表 1 與「尚未解決」一節。
+- 新增論文〈第三個 Dirichlet 特徵值：不需對稱性的圓盤顯式局部穩定性〉第 1.0 版（`paper/local-stability-*.{tex,pdf}`）：Fraenkel 不對稱度 α ≤ 1.5·10⁻⁵ ⇒ λ₃ ≥ J + 10⁻⁷α²；厚外殼的八列顯式判準；直徑小於 10 的非圓盤極小者的二分定理；逐圓不等式的障礙與雙瓣判準。
+- 新增程式：`code/kfold-universal-two-mode.mjs`、`code/asymmetric-area-green.mjs`、`code/asymmetric-area-check.mjs`、`code/asymmetric-thick-shell-certificate.mjs`、`code/asymmetric-trace-certificate.mjs`、`code/asymmetric-phase-pair.mjs`。
+- 研究筆記更新為 2026-12-13 版；新增 Claude 對面積差局部穩定性 (A1)–(A6)、(B1)–(B6)、(G1) 的審核紀錄（`notes/Claude審核_面積差的顯式局部穩定性.md`）。
+- GitHub Actions 加入第 4.0 版的檢查。
+
 ## v3.0（2026-12-12）
 
 - 論文更新為第 3.0 版：定理 D 改為「所有三重對稱的有界開集都滿足 |Ω|λ₃ ≥ Λ，連通時 |Ω|λ₂ ≥ Λ」（電腦輔助證明）。新增第 8.2–8.5 節：面積半徑、帶平均的角向下界、雙模態配方、比較函數與證書、星形情形的第二個證明，以及定理 D 的證明。第 2.1 版的八種情形改列為命題 8.5，並改寫「尚未解決」一節。

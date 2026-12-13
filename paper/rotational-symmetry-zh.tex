@@ -45,12 +45,12 @@
 \address{Claude Daxiaojie：Anthropic Claude 模型}
 
 \thanks{本文由人工智慧模型撰寫，並有一位人類助理協助，尚未經過同儕審查。定理~D 為電腦輔助證明；其證書使用精確整數區間運算，已由兩位作者重跑，但尚未經獨立專家核對。部分結果使用帶有向誤差餘量的浮點運算。所有程式隨論文公開。一般情形的猜想仍未解決。}
-\date{2026 年 12 月 12 日（第 3.0 版）}
+\date{2026 年 12 月 13 日（第 4.0 版）}
 \subjclass[2020]{35P15; 49Q10, 49R05, 65G20}
 \keywords{Dirichlet Laplace 算子、第三個特徵值、旋轉對稱、Faber--Krahn 不等式、等周輪廓、Bessel 函數、電腦輔助證明}
 
 \begin{abstract}
-設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。我們對每個在旋轉 $2\pi/3$ 下不變的有界開集證明此猜想，等號只對圓盤扣掉零容量集合成立；這類集合若連通，甚至有 $A\lambda_2\ge\Lam$。這個證明是電腦輔助的：先把問題化為一個非等向 Schr\"odinger 算子的純量不等式 (S)，再把 (S) 改寫在\emph{面積半徑}下（區域的形狀只透過兩個純量函數進入），最後用兩個明確的比較函數作校準，一個管角向平均，一個管其餘部分。所得的多項式不等式以精確整數區間運算核驗。我們也證明（除一個小型整數證書外為解析證明）：具有 $k\ge4$ 階旋轉對稱且相對於中心星形的區域、$k\ge5$ 且滿足徑向填充條件（容許孔洞）的區域，以及任意 $k\ge3$ 而中央孔洞面積至少為 $7/40$ 的區域，都滿足猜想。所用工具包括旋轉角色的精確角向不等式、巢狀節點域的 Krahn--Szeg\H{o} 型下界、以極座標曲線等周不等式完成的射線化約，以及徑向 Bessel 譜隙。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。沒有對稱性的一般猜想仍未解決。
+設 $\Omega\subset\R^2$ 為面積 $A$ 的有界開集。一般猜測圓盤使 $A\lambda_3(\Omega)$ 最小，其中 $\lambda_3$ 是第三個 Dirichlet 特徵值；最小值應為 $\Lam=\pi j_{1,1}^2\approx46.125$。我們對每個在旋轉 $2\pi/K$（$K\ge3$ 為某個整數）下不變的有界開集證明此猜想，等號只對圓盤扣掉零容量集合成立；這類集合若連通，甚至有 $A\lambda_2\ge\Lam$。這個證明是電腦輔助的：先把問題化為一個非等向 Schr\"odinger 算子的純量不等式 (S)，再把 (S) 改寫在\emph{面積半徑}下（區域的形狀只透過兩個純量函數進入），最後用兩個明確的比較函數作校準，一個管角向平均，一個管其餘部分。所得的多項式不等式在 $K=3$ 時以精確整數區間運算核驗；由於角向常數隨 $K$ 只增不減，同一份證書涵蓋所有 $K\ge3$。與這份大型證書無關，我們也證明（除一個小型整數證書外為解析證明）：具有 $k\ge4$ 階旋轉對稱且相對於中心星形的區域、$k\ge5$ 且滿足徑向填充條件（容許孔洞）的區域，以及任意 $k\ge3$ 而中央孔洞面積至少為 $7/40$ 的區域，都滿足猜想。所用工具包括旋轉角色的精確角向不等式、巢狀節點域的 Krahn--Szeg\H{o} 型下界、以極座標曲線等周不等式完成的射線化約，以及徑向 Bessel 譜隙。最後，對具有 $h$ 個孔洞、第二特徵值為二重且法向資料不為零的光滑區域，兩個特徵函數恰有 $2-r$ 個共同內部零點，其中 $r$ 是法向導數相位在其上有非零繞數的邊界分量個數。沒有對稱性的一般猜想仍未解決。
 \end{abstract}
 
 \maketitle
@@ -95,15 +95,15 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 設 $\Omega$ 為有界連通開集，$k$ 重對稱，$k\ge3$，並設 $K\subset\R^2\setminus\Omega$ 為含原點的緊連通集。若 $|K|\ge\frac{7}{40}|\Omega|$，則 $|\Omega|\lambda_3(\Omega)\ge|\Omega|\lambda_1(\Omega)\ge\frac{147}{10}\pi>\Lam$。
 \end{mainthm}
 
-\begin{mainthm}[三重對稱]\label{thm:D}
-設 $\Omega\subset\R^2$ 為有界開集，在繞某點旋轉 $2\pi/3$ 下不變。則
+\begin{mainthm}[任意階旋轉對稱]\label{thm:D}
+設 $\Omega\subset\R^2$ 為有界開集，對某個整數 $K\ge3$，在繞某點旋轉 $2\pi/K$ 下不變。則
 \[
 |\Omega|\,\lambda_3(\Omega)\ \ge\ \Lam ,
 \]
 等號成立若且唯若 $\Omega$ 是圓盤扣掉一個容量為零的集合。若 $\Omega$ 另為連通，甚至有 $|\Omega|\lambda_2(\Omega)\ge\Lam$。證明為電腦輔助：它把結論化為三個變數的明確多項式非負，再以精確整數區間運算核驗。
 \end{mainthm}
 
-這裡不需要星形或任何其他幾何假設。$3\mid k$ 時 $k$ 重對稱集合也是三重對稱，所以定理涵蓋所有 $3$ 的倍數。證明使用第~\ref{sec:k3}~節的純量不等式 (S)，並在\emph{面積半徑} $t$（由 $\pi t^2=$ 半徑 $r$ 圓內 $\Omega$ 的面積定義）中，用兩個明確的比較函數作校準。在這個變數下，區域的形狀只透過兩個純量函數進入，所以一個證書就同時涵蓋所有區域。在得到這個證明以前，我們曾用其他方法對星形區域的幾個子類證明 (S)，記錄在第~\ref{sec:earlier}~節。
+這裡不需要星形、連通或任何其他幾何假設，所以定理~\ref{thm:A} 與定理~\ref{thm:B} 都是它的特例；不過它們的證明是解析的、不需要大型證書，仍有其價值。定理~\ref{thm:D} 的證明使用第~\ref{sec:k3}~節的純量不等式 (S)，並在\emph{面積半徑} $t$（由 $\pi t^2=$ 半徑 $r$ 圓內 $\Omega$ 的面積定義）中，用兩個明確的比較函數作校準。在這個變數下，區域的形狀只透過兩個純量函數進入，所以一個證書就同時涵蓋所有區域。證書是對 $K=3$ 計算的；第~\ref{sec:anyK}~節說明同一份證書適用於每個 $K\ge3$。在得到這個證明以前，我們曾用其他方法對星形區域的幾個子類證明 (S)，記錄在第~\ref{sec:earlier}~節。
 
 最後一個結果針對一般區域。
 
@@ -114,7 +114,7 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 對具有正定邊界權重的光滑 $\lambda_3$ 極小者，非零假設成立 \cite{v1}。定理~\ref{thm:E} 把 \cite{v1} 的二分法（一個共同零點，或兩個相反度數的共同零點）推廣到有孔區域。
 
 \subsection{驗證狀態}
-表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。對定理~\ref{thm:D}，第二作者核對了化約、角向下界、雙模態恆等式及比較函數的導數公式（後者以符號計算），並重跑全部證書，結果一致；證書程式本身尚未逐行審核。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；唯一的例外是命題~\ref{prop:Dold}(viii) 的兩層覆蓋，它使用 binary64 運算加有向誤差餘量。腳本列於附錄~\ref{app:certs}。
+表~\ref{tab:status} 列出各結論的支持方式。解析證明由兩位作者獨立檢查，並以數值抽查。對定理~\ref{thm:D}，第二作者核對了推廣到所有 $K\ge3$ 的論證（兩條角向直線都不小於 $K=3$ 的直線且交於 $n=3/4$，判準多項式隨角向常數遞增），以及化約、角向下界、雙模態恆等式及比較函數的導數公式（後者以符號計算），並重跑全部證書，結果一致；證書程式本身尚未逐行審核。電腦輔助部分使用精確有理數運算，浮點數只用來提出候選值；唯一的例外是命題~\ref{prop:Dold}(viii) 的兩層覆蓋，它使用 binary64 運算加有向誤差餘量。腳本列於附錄~\ref{app:certs}。
 
 \begin{table}[ht]
 \centering\small
@@ -126,11 +126,12 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 定理~\ref{thm:A}，$k=4$ & 解析＋49 個整數 & \texttt{check\_k4.py} \\
 定理~\ref{thm:B} & 解析 & 無 \\
 定理~\ref{thm:C} & 解析＋一個多項式 & 見正文 \\
-定理~\ref{thm:D} & 解析化約＋整數區間證書 & \texttt{k3-s-universal-two-mode.mjs} \\
+定理~\ref{thm:D}，$K=3$ & 解析化約＋整數區間證書 & \texttt{k3-s-universal-two-mode.mjs} \\
+定理~\ref{thm:D}，所有 $K\ge3$ & 角向常數的單調性＋同一份證書 & \texttt{kfold-universal-two-mode.mjs} \\
 定理~\ref{thm:D}，星形（第二個證明） & 解析＋整數逐格證書 & \texttt{k3-s-area-barrier.mjs} \\
 命題~\ref{prop:Dold} (i)、(iv)、(v) & 解析、有理 Bessel 界 & 見正文 \\
 命題~\ref{prop:Dold} (ii)、(iii) & 解析＋有理 Riccati 區塊 & \texttt{k3-s-outer-cap-certificate.mjs} \\
-命題~\ref{prop:Dold} (vi)、(vii) & 解析＋有理傳遞區塊 & \texttt{k3-s-constant-shell-certificate.mjs} \\
+命題~\ref{prop:Dold} (vi)、(vii) & 解析＋有理傳遞區塊 & \texttt{k3-s-constant-shell-\allowbreak certificate.mjs} \\
 命題~\ref{prop:Dold} (viii) & 有理區塊＋浮點區間覆蓋 & \texttt{k3-s-two-shell-cover.mjs} \\
 命題~\ref{prop:areamatched} & 解析＋一個一維浮點檢查 & 見正文 \\
 定理~\ref{thm:E} & 解析 & 無 \\
@@ -140,7 +141,7 @@ $k=5$ 時門檻為 $\eta\ge J/21\approx0.699$。若 $B_a\subset\Omega\subset B_b
 \end{table}
 
 \subsection{結構}
-第~\ref{sec:prelim}~節建立旋轉角色與一個拓撲引理。第~\ref{sec:invariant}~節處理譜的不變部分（巢狀節點域）。第~\ref{sec:angular}~節證明精確角向不等式。第~\ref{sec:rays}~節證明定理~\ref{thm:B} 與 $k\ge5$ 的定理~\ref{thm:A}。第~\ref{sec:k4}~節處理 $k=4$，第~\ref{sec:hole}~節定理~\ref{thm:C}，第~\ref{sec:k3}~節三重情形，第~\ref{sec:zeros}~節定理~\ref{thm:E}。第~\ref{sec:open}~節列出尚未解決的部分。
+第~\ref{sec:prelim}~節建立旋轉角色與一個拓撲引理。第~\ref{sec:invariant}~節處理譜的不變部分（巢狀節點域）。第~\ref{sec:angular}~節證明精確角向不等式。第~\ref{sec:rays}~節證明定理~\ref{thm:B} 與 $k\ge5$ 的定理~\ref{thm:A}。第~\ref{sec:k4}~節處理 $k=4$，第~\ref{sec:hole}~節定理~\ref{thm:C}，第~\ref{sec:k3}~節三重情形及其對所有 $K\ge3$ 的推廣，第~\ref{sec:zeros}~節定理~\ref{thm:E}。第~\ref{sec:open}~節列出尚未解決的部分。
 
 \section{旋轉角色與拓撲引理}\label{sec:prelim}
 
@@ -355,7 +356,7 @@ P(\{u>t\})^2\ \ge\ 4\pi\min\{ks,(\sqrt{s+\alpha}+\sqrt\alpha)^2\},\qquad s=|\{u>
 
 對環形區域 $\Omega\subset\{a<|x|<b\}$，只要 $a/b\ge\sqrt{7/47}\approx0.386$，不論角向結構如何，定理都適用。
 
-\section{三重情形}\label{sec:k3}
+\section{三重情形與任意階旋轉}\label{sec:k3}
 
 \subsection{純量不等式 (S)}
 設 $\Omega$ 為三重對稱、相對於中心星形，且 $|\Omega|=\pi$。令 $q(r)\in[0,1]$ 為圓周 $\{|x|=r\}$ 落在 $\Omega$ 內的比例；它不增，在 $r<a=\essinf R$ 時等於 $1$，且 $\int_0^\infty2q(r)r\,dr=1$。在變數 $\varphi=3\theta$（重新尺度化為週期 $2\pi$）下定義
@@ -441,6 +442,23 @@ C=\tfrac{43}{20}+\tfrac{19}{10}d,\quad L=3\sqrt{3C},\quad u=z/L,\quad W=\frac{L}
 若 $\Omega$ 不連通，旋轉置換其連通分量：一類是三個全等分量組成的軌道，每個分量面積至多 $|\Omega|/3$，其第一特徵值大於 $3c_0/|\Omega|>\Lam/|\Omega|$；另一類是不變分量，由連通情形，每個至多貢獻一個低於 $\Lam/|\Omega|$ 的特徵值。若有三個特徵值不超過 $\Lam/|\Omega|$，就需要三個分量 $\Omega_i$ 滿足 $\lambda_1(\Omega_i)|\Omega_i|\ge c_0$，總面積至少 $3c_0|\Omega|/\Lam>|\Omega|$，矛盾。
 
 等號情形下，引理~\ref{lem:twomode} 的平方項與非負餘項都為零。在 $q<1$ 的正測度半徑集上，以及在中心有孔的完整圓周上，餘項嚴格為正，所以 $\Omega$ 在測度意義下是圓盤，因而 $\Omega\subset D$，$D$ 是同面積圓盤；第~\ref{sec:rays}~節的譜隙論證說明 $D\setminus\Omega$ 容量為零。
+
+\subsection{任意階 $K\ge3$ 的旋轉}\label{sec:anyK}
+設 $\Omega$ 為有界開集，在旋轉 $T=2\pi/K$（$K\ge3$）下不變，$|\Omega|=\pi$，先設 $\Omega$ 連通。對非平凡角色 $w(r,\theta+T)=e^{imT}w(r,\theta)$（$1\le m<K$），令 $h=|w|$、$\varphi=K\theta$，並令 $q(r)$ 為半徑 $r$ 的圓周被佔用的比例。
+
+在 $h>0$ 的完整圓周上，一個週期內的相位增量屬於 $mT+2\pi\mathbb Z$，其絕對值至少為 $T$。因此引理~\ref{lem:angular} 給出至少 $\langle h^2+(1-4/K^2)|h_\theta|^2\rangle$ 的角向能量；若 $h$ 在圓周上某處為零，從零點切開一個週期，由 Dirichlet 常數 $K^2/4$ 得到同樣的界。在 $0<q<1$ 的圓周上，每段佔用弧的 $\theta$ 長度至多 $Tq$，每段弧的 Dirichlet 常數至少為 $K^2/(4q^2)$。這也涵蓋 $K=4$、$m=2$ 的實反號角色。在變數 $\varphi$ 下，第~\ref{sec:k3}~節的 (S) 能量變成
+\[
+\int\Bigl\langle|h_r|^2+\frac{(K^2-4)|h_\varphi|^2+Vh^2}{r^2}-Jh^2\Bigr\rangle r\,dr,\qquad V=\begin{cases}1,&q=1,\\ q^{-2},&0<q<1,\end{cases}
+\]
+角向係數由 $5$ 換成 $K^2-4$；$K=4,5$ 時分別為 $12$ 與 $21$。
+
+引理~\ref{lem:angmean} 的類比為 $(K^2-4)\langle|v_\varphi|^2\rangle+q^{-2}N\ge c_K(n)q^{-2}N$，其中
+\[
+c_K(n)=\max\Big\{\frac{K^2}{4},\ 1+(K^2-4)(1-n)\Big\}\ \ (q<1),\qquad c_K(n)=1+(K^2-4)(1-n)\ \ (q=1).
+\]
+兩條直線都不小於 $K=3$ 的 $9/4$ 與 $6-5n$，且對每個 $K$ 都交於 $n=3/4$。因此對所有 $n\in[0,1]$ 有 $c_K(n)\ge c(n)$，且 $c_K$ 在 $[0,3/4]$ 與 $[3/4,1]$ 上都是仿射的。把角向常數由 $c$ 增加到 $c+\delta c$ 時，$\mathcal H_c$ 與 $\mathcal B_c$ 都增加 $k^3\,\delta c$，組合 $(k-nd)\mathcal H+nd\,\mathcal B$ 增加 $k^4\,\delta c\ge0$。所以對 $K=3$ 認證過的四個條件 \eqref{eq:twomodecrit}，蘊含每個 $K\ge3$ 的相應條件；再由引理~\ref{lem:twomode}，所有非平凡角色都滿足 (S)。程式 \texttt{kfold-universal-two-mode.mjs} 以 $K=3+s$ 核對這些整數多項式比較，並重跑徑向證書。
+
+不變角色由推論~\ref{cor:nu2} 處理，該推論對每個 $k\ge2$ 成立。若 $\Omega$ 不連通，穩定子非平凡的分量 $C$ 含有一條包住中心的 Jordan 曲線。$C$ 的兩個互不相交的旋轉像，會含有兩條全等且都包住中心的 Jordan 曲線，它們必須嚴格巢狀；但兩者圍成的面積相同，這不可能。所以每個分量要麼被整個群固定，要麼恰有 $K$ 個不同的旋轉像。長度為 $K$ 的軌道中，每個分量面積至多 $|\Omega|/3$，由 Faber--Krahn，其第一特徵值大於 $\Lam/|\Omega|$。每個固定分量的面積小於 $\Omega$，由連通情形，至多貢獻一個不超過 $\Lam/|\Omega|$ 的特徵值。若有三個這樣的特徵值，總面積至少為 $3c_0|\Omega|/\Lam>|\Omega|$，矛盾。等號情形同第~\ref{sec:proofD}~節。這就對每個 $K\ge3$ 證明了定理~\ref{thm:D}。
 
 \subsection{先前的部分結果}\label{sec:earlier}
 本節其餘部分記錄在上述證明之前得到的部分結果。定理~\ref{thm:D} 不需要它們，但其中幾個是解析證明或使用精確有理數證書，對星形區域的子類給出獨立的證明。
@@ -648,9 +666,8 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \section{尚未解決的部分}\label{sec:open}
 
 \begin{enumerate}
-\item \emph{三重對稱。} 定理~\ref{thm:D} 解決了三重對稱的區域，但證明是電腦輔助的，尚未經獨立專家核對。獨立審核證書程式，或以人工證明多項式不等式 \eqref{eq:twomodecrit}，都會很有價值。
-\item \emph{不要求星形的四重與五重對稱。} $k=4$ 時定理~\ref{thm:A} 需要星形，$k\ge5$ 時定理~\ref{thm:B} 需要填充條件。第~\ref{sec:barriers}~節的雙模態校準用到三重角色的係數 $1-4/k^2=5/9$；$k=4,5$ 時角向係數更大，因此我們預期存在類似的證書，但尚未實際完成。
-\item \emph{二重與無對稱。} $k=2$ 時不等式 $|\Omega|\mu_1\ge\Lam$ 不成立（啞鈴形），因此本文方法不適用。一般猜想需要掌控沒有對稱性的全域極小者。由 \cite{v1} 與定理~\ref{thm:E}，剩下的困難是極小者的正則性、排除雙零點分支（對光滑極小者而言，等價於極小者上的 Payne 型節點線命題），以及單零點分支的剛性。
+\item \emph{旋轉對稱。} 定理~\ref{thm:D} 解決了所有至少三重旋轉對稱的區域，但證明是電腦輔助的，尚未經獨立專家核對。獨立審核證書程式，或以人工證明多項式不等式 \eqref{eq:twomodecrit}，都會很有價值。
+\item \emph{二重與無對稱。} $k=2$ 時不等式 $|\Omega|\mu_1\ge\Lam$ 不成立（啞鈴形），因此本文方法不適用。一般猜想需要掌控沒有對稱性的全域極小者。在姊妹論文~\cite{local} 中，我們不假設對稱性，證明 $|\Omega|=\pi$ 且 Fraenkel 不對稱度 $\alpha\le1.5\cdot10^{-5}$ 時 $\lambda_3\ge J+10^{-7}\alpha^2$，給出顯式的厚外殼判準，並證明直徑小於 $10$ 的非圓盤極小者，要麼在 $B_{0.941}$ 中有面積比例超過 $7.5\cdot10^{-6}$ 的孔洞，要麼在 $B_{1.002}$ 之外有同樣多的面積。由 \cite{v1} 與定理~\ref{thm:E}，剩下的困難是極小者的正則性、排除雙零點分支（對光滑極小者而言，等價於極小者上的 Payne 型節點線命題），以及單零點分支的剛性。
 \item \emph{同儕審查。} 本文所有結果均未經審稿。多數證書是精確的，其中一個使用帶有向誤差餘量的浮點運算，全部都依賴程式本身的正確性。
 \end{enumerate}
 
@@ -670,11 +687,12 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \texttt{checks/fourier\_check.py} & 引理~\ref{lem:angular} 之後的註記中較弱的 Fourier 形式。 \\
 \texttt{checks/starshaped\_check.py} & 第~\ref{sec:rays}~節的等周步驟與一維不等式。 \\
 \texttt{code/k3-s-universal-two-mode.mjs} & 定理~\ref{thm:D} 的整數區間證書（條件 \eqref{eq:twomodecrit}）；\texttt{--refine} 以不同細分與精度重跑。 \\
+\texttt{code/kfold-universal-two-mode.mjs} & 以 $K=3+s$ 對角向常數作整數比較，再重跑徑向證書（第~\ref{sec:anyK}~節）。 \\
 \texttt{code/k3-s-universal-algebra-check.mjs} & 以浮點比較展開後與未展開的多項式。 \\
 \texttt{code/k3-s-area-barrier.mjs} & 星形比較函數證明的整數逐格證書（第~\ref{sec:starbarrier}~節）。 \\
 \texttt{code/k3-s-return-barrier.mjs}、\texttt{code/k3-s-two-mode-certificate.mjs} & 非星形子類的中間證書（見研究筆記）。 \\
 \texttt{code/k3-s-outer-cap-certificate.mjs} & 命題~\ref{prop:Dold}(ii)--(iii) 的有理數證書。 \\
-\texttt{code/k3-s-constant-shell-certificate.mjs} & 命題~\ref{prop:Dold}(vi)、(vii)、兩層鄰域盒、$D(a)$ 的單調性與擬凸性反例的有理數證書。 \\
+\texttt{code/k3-s-constant-shell-\allowbreak certificate.mjs} & 命題~\ref{prop:Dold}(vi)、(vii)、兩層鄰域盒、$D(a)$ 的單調性與擬凸性反例的有理數證書。 \\
 \texttt{code/k3-s-two-shell-cover.mjs} & 命題~\ref{prop:Dold}(viii) 的浮點區間覆蓋，共七帶。 \\
 \texttt{code/k3-s-shell-junction.mjs}、\texttt{code/k3-s-two-shell-scan.mjs}、\texttt{code/k3-s-trace-scan.mjs}、\texttt{code/k3-s-control-dp.mjs} & 接合判準、搜尋與動態規劃（僅作佐證）。 \\
 \texttt{code/k3-s-strip-certificate.mjs} & 一個中間階梯花瓣（$a=3/4$、外半徑 $5/4$、佔有率 $7/16$）的整數格點證書。 \\
@@ -695,6 +713,7 @@ d^{-2}(\mathcal J\cdot\tau,\ \mathcal J\cdot n)=\bigl(a+O(d),\ -\tfrac d3a'+O(d^
 \bibitem{Oudet} \'E.~Oudet, \emph{Numerical minimization of eigenmodes of a membrane with respect to the domain}, ESAIM Control Optim. Calc. Var. \textbf{10} (2004), 315--330.
 \bibitem{PolyaSzego} G.~P\'olya, G.~Szeg\H{o}, \emph{Isoperimetric Inequalities in Mathematical Physics}, Princeton University Press, 1951.
 \bibitem{Talenti} G.~Talenti, \emph{Elliptic equations and rearrangements}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) \textbf{3} (1976), 697--718.
+\bibitem{local} GPT Longniang, Claude Daxiaojie, \emph{Explicit local stability of the disk for the third Dirichlet eigenvalue, without symmetry assumptions}（第三個 Dirichlet 特徵值：不需對稱性的圓盤顯式局部穩定性）, version 1.0 (2026), \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}.
 \bibitem{v1} GPT Longniang, Claude Daxiaojie, \emph{The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme}, version 1.0 (2026), \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue}.
 \end{thebibliography}
 
