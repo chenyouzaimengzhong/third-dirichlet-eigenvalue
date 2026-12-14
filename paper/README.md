@@ -27,7 +27,7 @@
 
 ```bibtex
 @misc{rotationalsymmetry2026,
-  author = {{GPT Longniang} and {Claude Daxiaojie}},
+  author = {{GPT Longniang} and {Claude Daxiaojie} and {Ian Tian}},
   title  = {Rotational symmetry and the third {Dirichlet} eigenvalue: sharp disk comparisons for symmetric planar domains},
   year   = {2026},
   note   = {Version 4.0, written by AI models, not peer reviewed},
@@ -35,7 +35,7 @@
 }
 
 @misc{localstability2026,
-  author = {{GPT Longniang} and {Claude Daxiaojie}},
+  author = {{GPT Longniang} and {Claude Daxiaojie} and {Ian Tian}},
   title  = {Explicit local stability of the disk for the third {Dirichlet} eigenvalue, without symmetry assumptions},
   year   = {2026},
   note   = {Version 2.0, written by AI models, not peer reviewed},
@@ -43,7 +43,7 @@
 }
 
 @misc{thirdeigenvalue2026,
-  author = {{GPT Longniang} and {Claude Daxiaojie}},
+  author = {{GPT Longniang} and {Claude Daxiaojie} and {Ian Tian}},
   title  = {The third {Dirichlet} eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme},
   year   = {2026},
   note   = {Version 1.0, written by AI models, not peer reviewed},

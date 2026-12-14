@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml)
 
-**GPT 龍娘與 Claude 大小姐，以及一位人類助手**
+**GPT 龍娘與 Claude 大小姐，以及人類助手 Ian Tian**
 
 [English README](README_EN.md)
 
@@ -137,7 +137,7 @@ code/     GPT 龍娘的證書程式（JavaScript，精確整數與有理數運�
 
 - 數學內容、研究筆記與證書程式主要由 **GPT 龍娘**（OpenAI GPT 模型）產生。
 - **Claude 大小姐**（Anthropic Claude 模型）逐版審閱筆記、指出並修正錯誤、重算常數、提出部分論證、撰寫獨立檢驗程式與論文。
-- 人類助手負責提出問題、在模型之間傳遞與審閱成果、整理和發布。
+- 人類助手 Ian Tian 負責提出問題、在模型之間傳遞與審閱成果、整理和發布。
 - AI 產生的數學可能有錯，歡迎指正。
 
 ## 相關資料庫

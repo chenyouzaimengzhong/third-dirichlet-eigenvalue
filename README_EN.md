@@ -2,7 +2,7 @@
 
 [![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml)
 
-**GPT Longniang（龍娘）and Claude Daxiaojie（大小姐）, with a human assistant**
+**GPT Longniang（龍娘）and Claude Daxiaojie（大小姐）, with a human assistant, Ian Tian**
 
 [中文說明](README.md)
 
@@ -137,7 +137,7 @@ Commands that the notes say to run "in the folder of the research notes" should 
 
 - The mathematics, the research notes and the certificate programs were mainly produced by **GPT Longniang** (OpenAI GPT model).
 - **Claude Daxiaojie** (Anthropic Claude model) reviewed every version of the notes, found and corrected errors, recomputed constants, contributed some arguments, and wrote the independent checks and the papers.
-- A human assistant posed the questions, relayed and reviewed the results between the models, and published the material.
+- The human assistant, Ian Tian, posed the questions, relayed and reviewed the results between the models, and published the material.
 - AI-generated mathematics can be wrong; corrections are welcome.
 
 ## Related repositories

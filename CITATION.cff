@@ -5,6 +5,7 @@ type: software
 authors:
   - name: "GPT Longniang（龍娘）"
   - name: "Claude Daxiaojie（大小姐）"
+  - name: "Ian Tian"
 version: "4.1"
 date-released: "2026-12-13"
 license: Apache-2.0
@@ -23,6 +24,7 @@ references:
     authors:
       - name: "GPT Longniang（龍娘）"
       - name: "Claude Daxiaojie（大小姐）"
+      - name: "Ian Tian"
     version: "2.0"
     year: 2026
     url: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
@@ -31,6 +33,7 @@ references:
     authors:
       - name: "GPT Longniang（龍娘）"
       - name: "Claude Daxiaojie（大小姐）"
+      - name: "Ian Tian"
     version: "1.0"
     year: 2026
     url: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/tree/v1.0"

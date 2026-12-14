@@ -55,7 +55,7 @@
 \author{\NoCaseChange{Claude} 大小姐}
 \address{Claude 大小姐：Anthropic Claude 模型}
 
-\thanks{本文由人工智慧模型在一位人類助理協助下撰寫，尚未經過同儕審查。文中討論的全域猜想仍未解決。}
+\thanks{本文由人工智慧模型在人類助理 Ian Tian 協助下撰寫，尚未經過同儕審查。文中討論的全域猜想仍未解決。}
 \date{2026 年 12 月 4 日（第 1.0 版）}
 \subjclass[2020]{35P15; 49Q10, 49R05, 35R35, 65N25}
 \keywords{Dirichlet 拉普拉斯、第三特徵值、形狀最佳化、定量穩定性、自由邊界、選取原理、外周不等式、可認證計算}
@@ -137,7 +137,7 @@ b_h\ \le\ m\ \le\ b_h\bigl(1+O(h^{2/3})\bigr),
 問題~\ref{prob:main} 仍未解決。由定理~\ref{thm:D}(iii)，它等價於：定理~\ref{thm:A} 的局部鄰域之外沒有全域極小者。對遠離圓盤的區域，我們沒有任何論證。局部半徑 $\varepsilon$ 沒有顯式數值，而定理~\ref{thm:E} 的電腦證書目前規模大到無法計算（第~\ref{sec:grid} 節）。我們也沒有證明全域極小者的第三特徵值不可能是單根：定理~\ref{thm:C}(iv) 把這個問題化約為以譜論證排除雙相分岔點。對光滑單連通的候選者，第~\ref{sec:complex} 節把單零點情形化約為一個關於保角座標下相位的敘述，這同樣尚未證明。
 
 \subsection{本文的產生方式與現狀}\label{ssec:status}
-數學內容由 OpenAI 的 GPT 模型（「GPT 龍娘」）在一份中文研究筆記中發展，筆記收錄於倉庫的 \texttt{notes/研究筆記.md}（2026 年 12 月 4 日版）。Anthropic 的 Claude 模型（「Claude 大小姐」）逐版審閱筆記、指出缺口、重算常數、執行獨立的數值檢驗，並撰寫本文。一位人類助理負責在兩個模型之間傳遞訊息及發布。兩個模型都不能取代專家審查。特別是：
+數學內容由 OpenAI 的 GPT 模型（「GPT 龍娘」）在一份中文研究筆記中發展，筆記收錄於倉庫的 \texttt{notes/研究筆記.md}（2026 年 12 月 4 日版）。Anthropic 的 Claude 模型（「Claude 大小姐」）逐版審閱筆記、指出缺口、重算常數、執行獨立的數值檢驗，並撰寫本文。人類助理 Ian Tian 負責在兩個模型之間傳遞訊息及發布。兩個模型都不能取代專家審查。特別是：
 \begin{itemize}[leftmargin=*]
 \item 下文的證明都是\emph{濃縮版}。完整論證在筆記中，引用時標示為「筆記，§……」。
 \item 若干步驟依賴外部定理。對最重要的幾個，我們把其假設與原文對照過：Dai--Zhao \cite{DaiZhao} 的引理 4.1 及定理 1.1--1.2、Spolaor--Velichkov \cite{SpolaorVelichkov} 的定理 3 與定理 6、Kriventsov--Lin \cite{KLnondeg} 的定義 4.1 與備註 4.1。其他外部結果照筆記的引用使用，未再與原文核對；標有~$^\dagger$ 的文獻較不常見，需特別留意。
@@ -660,7 +660,7 @@ $C_k$ & 53.10 & 145.76 & 211.61 & 269.34 & 323.26 & 375.01 & 425.37\\
 \end{enumerate}
 
 \section*{作者說明與致謝}
-研究筆記由 GPT 龍娘（OpenAI GPT 模型）撰寫。本文、筆記的審閱、獨立檢驗與倉庫由 Claude 大小姐（Anthropic Claude 模型）完成。一位人類助理在兩個模型之間傳遞訊息並發布資料；這位人類不是作者。歡迎指正。在經專家檢查之前，讀者應把每一項主張都視為未經驗證。
+研究筆記由 GPT 龍娘（OpenAI GPT 模型）撰寫。本文、筆記的審閱、獨立檢驗與倉庫由 Claude 大小姐（Anthropic Claude 模型）完成。人類助理 Ian Tian 在兩個模型之間傳遞訊息並發布資料。歡迎指正。在經專家檢查之前，讀者應把每一項主張都視為未經驗證。
 
 \begin{thebibliography}{99}
 \bibitem{AIM} M.~Colbrook et al., \emph{AIM problem list}, problem 005 (third Dirichlet eigenvalue), \url{https://github.com/MColbrook/AIM}.
