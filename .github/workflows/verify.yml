@@ -164,3 +164,28 @@ jobs:
       - name: 同上（每側 4096 格、26 位小數）
         working-directory: code
         run: node stationary-outer-tail.mjs 4096 26
+
+  v42-envelopes:
+    name: 第 4.2 版：外包圓缺口、包絡與純角向模態
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 定理 F 的常數與共用區間函式庫
+        working-directory: code
+        run: node route-a-capped-spectrum.mjs 224
+      - name: 定理 G(i)：橢圓包絡
+        working-directory: code
+        run: node route-a-ellipse.mjs 224
+      - name: 定理 G(ii)：Fourier 包絡的三棵細分樹
+        working-directory: code
+        run: node route-a-fourier.mjs 224
+      - name: 純角向模態（命題 11.2）
+        working-directory: code
+        run: node route-a-pure.mjs 224
+      - name: 有限矩陣無法排除純模態（注記 11.3）
+        working-directory: code
+        run: node route-a-pure-cap.mjs 224

@@ -46,12 +46,12 @@
 \address{Claude Daxiaojie：Anthropic Claude 模型}
 
 \thanks{本文由人工智慧模型撰寫，並有人類助理 Ian Tian 協助，尚未經過同儕審查。解析論證由第一作者推導，第二作者逐步核對。顯式常數之間的標量不等式以向外取整的精確整數程式認證；程式隨論文公開，已由兩位作者重跑。}
-\date{2026 年 12 月 13 日（第 2.0 版）}
+\date{2026 年 12 月 16 日（第 2.1 版）}
 \subjclass[2020]{35P15; 49Q10, 49R05, 35J25}
 \keywords{Dirichlet Laplace 算子，第三特徵值，定量穩定性，Fraenkel 不對稱度，Bessel 函數，Green 函數}
 
 \begin{abstract}
-設 $\Omega\subset\R^2$ 為面積 $\pi$ 的有界開集，$J=j_{1,1}^2\approx14.682$ 為單位圓盤的第三個 Dirichlet 特徵值。我們不假設任何對稱性、連通性或邊界正則性，證明：若 Fraenkel 不對稱度 $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ 至多為 $1.5\cdot10^{-5}$，則 $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$。特別地，在一個顯式的 $L^1$ 鄰域內，圓盤是 $|\Omega|\lambda_3(\Omega)$ 的局部極小者，並具平方型穩定性。我們也證明厚外殼型的充分條件：若重心在原點且 $B_{0.95}\subset\Omega\subset B_{1.05}$，則 $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$。另外列出七組可用的半徑，其中包括 $B_{0.865}\subset\Omega\subset B_{1.001}$，也有一組允許內圓有孔洞。對全域極小者，我們只用一階最優性條件證明：本質直徑至多 $5.293\sqrt{|\Omega|}$，且長度 $L\le0.1$ 的凸出部分面積大於 $0.27\pi L^2/\log(1/L)$。作為推論，與圓盤不同的極小者要麼少掉 $B_{0.94}$ 中超過總面積 $8\cdot10^{-6}$ 的部分，要麼在 $B_{1.002}$ 之外有超過總面積 $0.0018$ 的部分，不需其他假設。證明沿圓周把 $\Omega$ 分成內圓與外殼。在內圓中，把特徵函數按其跡的 Bessel 模態展開；在外殼中，用一個正徑向解與一個平均算子追蹤一階角矩。內圓的孔洞以一個單調的 Bessel 能量支付，小集合上的梯度則以 Green 函數估計局部化。我們還以一個真正二重特徵值的擾動例子說明，旋轉對稱情形所用的逐圈估計為何不能直接移植到一般區域。
+設 $\Omega\subset\R^2$ 為面積 $\pi$ 的有界開集，$J=j_{1,1}^2\approx14.682$ 為單位圓盤的第三個 Dirichlet 特徵值。我們不假設任何對稱性、連通性或邊界正則性，證明：若 Fraenkel 不對稱度 $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ 至多為 $1.5\cdot10^{-5}$，則 $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$。特別地，在一個顯式的 $L^1$ 鄰域內，圓盤是 $|\Omega|\lambda_3(\Omega)$ 的局部極小者，並具平方型穩定性。我們也證明厚外殼型的充分條件：若重心在原點且 $B_{0.95}\subset\Omega\subset B_{1.05}$，則 $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$。另外列出七組可用的半徑，其中包括 $B_{0.865}\subset\Omega\subset B_{1.001}$，也有一組允許內圓有孔洞。對全域極小者，我們只用一階最優性條件證明：本質直徑至多 $5.293\sqrt{|\Omega|}$，且長度 $L\le0.1$ 的凸出部分面積大於 $0.27\pi L^2/\log(1/L)$。作為推論，與圓盤不同的極小者要麼少掉 $B_{0.94}$ 中超過總面積 $8\cdot10^{-6}$ 的部分，要麼在 $B_{1.002}$ 之外有超過總面積 $0.0018$ 的部分，不需其他假設。我們也證明：在任何外包圓 $B_R(c)$ 中，靠近圓心的缺口必定使特徵值嚴格上升，即 $R^2\lambda_3(\Omega)\ge J(1+1.18\,|B_{0.05R}(c)\setminus\Omega|/(\pi R^2))$；而且凡是面積 $\pi$、含於半軸 $a\ge1.06$ 且 $ab\le1.0049$ 的橢圓內，或含於某些帶二至六階角向 Fourier 模態的包絡內的集合，不論孔洞如何，都有 $\lambda_3>J$。這些包絡結果使用一個結合有限個長方形模態的函數 Gram 矩陣與梯度 Gram 矩陣的判準，並以區間算術驗證。對純 $n=3,\dots,6$ 階角向的包絡，我們算出容許的多餘面積為 $C_n\varepsilon^2+O(\varepsilon^3)$，其中 $C_3\approx1.1513$。證明沿圓周把 $\Omega$ 分成內圓與外殼。在內圓中，把特徵函數按其跡的 Bessel 模態展開；在外殼中，用一個正徑向解與一個平均算子追蹤一階角矩。內圓的孔洞以一個單調的 Bessel 能量支付，小集合上的梯度則以 Green 函數估計局部化。我們還以一個真正二重特徵值的擾動例子說明，旋轉對稱情形所用的逐圈估計為何不能直接移植到一般區域。
 \end{abstract}
 
 \maketitle
@@ -150,14 +150,36 @@ $L$ & $0.00835$ & $0.028$ & $0.048$ & $0.078$ & $0.098$ & $0.108$ & $0.118$\\
 
 特別地，若對某個中心 $b$ 有 $|\Omega\setminus B_r(b)|/\pi\le M$，則除零測集外 $\Omega\subset B_{r+L}(b)$。定理~\ref{thm:E} 正是以這種方式進入定理~\ref{thm:C} 的證明。
 
+最後兩個結果與極小者無關。第一個說明，在任何外包圓中，靠近圓心的缺口都有確定的代價。
+
+\begin{mainthm}[外包圓內的缺口]\label{thm:F}
+設有界開集 $\Omega$ 除零測集外含於圓盤 $B_R(c)$，並令 $H_c=|B_{0.05R}(c)\setminus\Omega|/(\pi R^2)$。則
+\[
+R^2\lambda_3(\Omega)\ge J(1+1.18H_c).
+\]
+\end{mainthm}
+
+這裡不假設面積、重心或連通性。若 $|\Omega|=\pi$，只要 $R^2<1+1.18H_c$ 就有 $\lambda_3(\Omega)>J$。命題~\ref{prop:holematrix} 給出缺口在任意位置的版本。
+
+\begin{mainthm}[包絡]\label{thm:G}
+設 $|\Omega|=\pi$，且經過剛體運動後，$\Omega$ 除零測集外含於下列集合之一：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 半軸 $a\ge b$、$a\ge1.06$、$ab\le1.0049$ 的實心橢圓；
+\item 星形集合 $\{r<R(\theta)\}$，其中 $R(\theta)=a_0+u\cos2\theta+\sum_{n=3}^6(c_n\cos n\theta+d_n\sin n\theta)$，$0.06\le u\le0.16$，$a_0^2+\frac12\big(u^2+\sum_{n=3}^6(c_n^2+d_n^2)\big)\le1.0049$，且 $(c_n,d_n)_{n=3}^6$ 屬於第~\ref{sec:envelopes}~節 (a)--(c) 三族之一。
+\end{enumerate}
+則 $\lambda_3(\Omega)>J$。$\Omega$ 可以有任意形狀與位置的孔洞，不必連通，也不必有任何對稱性。
+\end{mainthm}
+
+定理~\ref{thm:G} 的重點在於外包集合最多可以比 $\Omega$ 大 $0.49\%$ 的面積。第~\ref{sec:pure}~節衡量純 $n\ge3$ 階角向包絡容許的多餘面積：它是 $C_n\varepsilon^2+O(\varepsilon^3)$，其中 $C_3\approx1.1513$（命題~\ref{prop:pure}），所以三階是最難的方向。
+
 \subsection*{本文沒有證明的部分}
-猜想本身仍未解決，定理~\ref{thm:A}--\ref{thm:C} 都是局部結果；定理~\ref{thm:C} 沒有處理在 $B_{0.94}$ 中缺口面積比例超過 $8\cdot10^{-6}$、或在 $B_{1.002}$ 外面積比例超過 $0.0018$ 的極小者。在姊妹論文~\cite{rotsym} 中，我們證明了所有具至少三重旋轉對稱的集合都滿足猜想。第~\ref{sec:obstruction}~節說明，那篇論文的逐圈估計為何不能在沒有對稱時照搬：即使是只有一個繞數為一的共同零點、真正二重的第二特徵函數，所需的逐圈不等式也可能失效（命題~\ref{prop:obstruction}）。
+猜想本身仍未解決，定理~\ref{thm:A}--\ref{thm:C} 都是局部結果；定理~\ref{thm:C} 沒有處理在 $B_{0.94}$ 中缺口面積比例超過 $8\cdot10^{-6}$、或在 $B_{1.002}$ 外面積比例超過 $0.0018$ 的極小者。在姊妹論文~\cite{rotsym} 中，我們證明了所有具至少三重旋轉對稱的集合都滿足猜想。第~\ref{sec:obstruction}~節說明，那篇論文的逐圈估計為何不能在沒有對稱時照搬：即使是只有一個繞數為一的共同零點、真正二重的第二特徵函數，所需的逐圈不等式也可能失效（命題~\ref{prop:obstruction}）。定理~\ref{thm:F} 與~\ref{thm:G} 是另一類充分條件。對它們而言最難的方向是純三階以上的角向包絡：其容許的多餘面積只是振幅的平方量級，中等大小的有限頻率矩陣也無法排除它們（注記~\ref{rem:pure}）。
 
 \subsection*{方法}
 主要想法是沿圓周 $r=a$ 切開 $\Omega$。在內圓 $B_a$ 中，特徵函數等於其跡的 Helmholtz 延拓加上一個零跡函數；跡按角向模態展開，各模態的代價是 Bessel 對數導數 $\mu_n$。在前三個特徵函數張成的三維空間中，可以施加兩條複線性條件，消去唯一的負零跡方向，以及一階角模態兩個旋向中的一個。在外殼 $a<r<R$ 中，一個正徑向解 $W$ 把能量化成正定二次型，缺少逐圈零平均條件造成的損失則由一個顯式的平均算子 $T$ 記錄。承載特徵值 $J$ 的一階角模態，最後用一個加權 Cauchy--Schwarz 不等式封閉，其門檻由 Wronskian 恆等式給出。對定理~\ref{thm:A}，單調的 Bessel 能量 $p'^2+p^2/r^2+Jp^2$ 說明內圓孔洞的代價至少是其面積的固定倍數，孔洞上的梯度則以圓盤 Green 函數的對偶估計控制。細長的外部部分用指數加權的 Faber--Krahn 論證截掉。對極小者，特徵值簇的一階變分給出特徵空間上的半正定權重與無散應力張量；沿直線積分得到截面平衡，從而控制直徑（定理~\ref{thm:D}）與任何凸出部分末端的質量（定理~\ref{thm:E}）。
 
 \subsection*{電腦輔助}
-標量常數（Bessel 對數導數、$W$ 及相關函數的範圍、各模態的有限和）由向外取整的精確整數程式界定。沒有對區域作任何取樣。第~\ref{sec:verification}~節列出所用程式。
+標量常數（Bessel 對數導數、$W$ 及相關函數的範圍、各模態的有限和）由向外取整的精確整數程式界定。沒有對區域作任何取樣。定理~\ref{thm:G} 對元素為包絡上精確積分的矩陣做區間 $LDL^\top$ 分解，連續的參數範圍以閉盒覆蓋。第~\ref{sec:verification}~節列出所用程式。
 
 \section{內外分割}\label{sec:splitting}
 
@@ -533,6 +555,194 @@ K=J\Big(1-\frac{J_3(j)J_5(j)}{J_4(j)^2}\Big),
 取 $\Lambda=15$、$a=0.9$。則 $a^2\Lambda=243/20$、$\mu_0>0$、$\mu_1>-41/4$，且 $n\ge2$ 時 $\mu_n>-1$。因此 $Q_{\Lambda,B_a}\ge-\|g\|^2-\frac{37}4\|\mathcal Pg\|^2$，其中 $\mathcal P$ 是到 $e^{\pm i\theta}$ 的投影。$\sqrt2\cos\theta,\sqrt2\sin\theta$ 限制在 $E$ 上的 Gram 矩陣，特徵值為 $s\pm|\eta|$。令 $g$ 沿最大特徵向量的分量為零；因 $g$ 在 $E$ 外為零，得 $\|\mathcal Pg\|^2\le(s-|\eta|)\|g\|^2$。在每條射線上，$x=\log(r/a)\in[0,X]$，$X=\frac12\log\frac{119}{81}<\frac{39}{200}$，且 $\Lambda r^2\le18$。因此 $\int_0^X(|u_x|^2-18|u|^2)\ge\sqrt{18}\cot(\sqrt{18}X)|g|^2\ge\frac{77}{20}|g|^2$。合計 $Q_\Lambda\ge(\frac{57}{20}-\frac{37}4\cdot\frac3{10})\|g\|^2=\frac3{40}\|g\|^2\ge0$。對所述例子，$|\eta|=\sin(2\pi/5)\cos(\pi/8)/\pi$。
 \end{proof}
 
+\section{外包圓內的缺口}\label{sec:holes}
+
+記 $j=j_{1,1}$，$p_0$ 為單位圓盤 $D$ 的歸一化基態，
+\[
+p_1=c_*J_1(jr)\cos\theta,\qquad p_2=c_*J_1(jr)\sin\theta,\qquad c_*=\frac{\sqrt{2/\pi}}{|J_0(j)|}
+\]
+為歸一化的一階角向模態，特徵值為 $J$。$D$ 的下一個特徵值是 $j_{2,1}^2>26$。我們會用到 $-0.41<J_0(j)<-0.39$。
+
+\begin{proof}[定理~\ref{thm:F} 的證明]
+令 $\Omega'=(\Omega-c)/R\subset D$，$q=R^2\lambda_3(\Omega)-J=\lambda_3(\Omega')-J$。因 $H_c\le1/400$，要證的是 $q\ge1.18JH_c$；若 $q\ge11$ 則顯然成立。否則把 $\Omega'$ 的前三個特徵函數零延拓。它們張成 $H_0^1(D)$ 的三維子空間，其中有單位向量 $f\perp p_0$，且 $\|\nabla f\|^2\le\lambda_3(\Omega')$。寫 $f=p+z$，其中 $p\in\operatorname{span}(p_1,p_2)$；於是 $z$ 與 $p_0,p_1,p_2$ 都正交。記 $Q(f)=\|\nabla f\|^2-J$，則
+\begin{equation}\label{eq:holesplit}
+q\ge Q(f)=\|\nabla z\|^2-J\|z\|^2\ge\max\Big\{\tfrac{11}{26}\|\nabla z\|^2,\ 11\|z\|^2\Big\},
+\end{equation}
+因為 $1-J/j_{2,1}^2>11/26$ 且 $j_{2,1}^2-J>11$。在 $F=D\setminus\Omega'$ 上幾乎處處有 $f=0$、$\nabla f=0$，所以在那裡 $z=-p$、$\nabla z=-\nabla p$。
+
+每個 $p\in\operatorname{span}(p_1,p_2)$ 都可寫成 $\|p\|c_*J_1(jr)\cos(\theta-\varphi)$。記 $x=jr$、$\psi=\theta-\varphi$，則
+\[
+|\nabla p|^2=\|p\|^2c_*^2j^2\big[J_1'(x)^2\cos^2\psi+(J_1(x)/x)^2\sin^2\psi\big].
+\]
+當 $x\le j/20$ 時，交錯級數給出 $2J_1'(x)\ge1-3x^2/8>0.98$ 與 $2J_1(x)/x\ge1-x^2/8>0.98$。因此在 $B_{0.05}$ 上
+\[
+|\nabla p|^2\ge\frac{0.98^2}{4}\cdot\frac{2J}{\pi\cdot0.41^2}\|p\|^2,\qquad
+\int_{F\cap B_{0.05}}|\nabla p|^2\ge\frac{0.98^2}{2\cdot0.41^2}JH_c\|p\|^2 .
+\]
+由 \eqref{eq:holesplit}，$q\ge\frac{11}{26}\cdot\frac{0.98^2}{2\cdot0.41^2}JH_c\|p\|^2\ge1.19JH_c\|p\|^2$，而 $\|p\|^2=1-\|z\|^2\ge1-q/11$。所以 $q\ge1.19JH_c/(1+1.19JH_c/11)\ge1.18JH_c$，最後一步用到 $H_c\le1/400$。
+\end{proof}
+
+同一論證對任意位置的缺口給出判準。
+
+\begin{proposition}\label{prop:holematrix}
+設除零測集外 $\Omega\subset B_R(c)$，$\Omega'=(\Omega-c)/R$，$F=D\setminus\Omega'$。令 $K_{ik}=\int_F\nabla p_i\cdot\nabla p_k$、$M_{ik}=\int_F p_ip_k$（$i,k=1,2$），並令 $a_*=\max\{\tfrac{11}{26}\lambda_{\max}(K),\,11\lambda_{\max}(M)\}$。則
+\[
+R^2\lambda_3(\Omega)-J\ge\frac{a_*}{1+a_*/11}.
+\]
+\end{proposition}
+
+\begin{proof}
+令 $q=R^2\lambda_3(\Omega)-J$。右端小於 $11$，故可設 $q<11$。$\Omega'$ 的前三個特徵函數張成的空間中，有與 $p_0$ 正交的二維子空間。它到 $\operatorname{span}(p_1,p_2)$ 的投影是單射，因為若某元素的 $p=0$，則 $Q(f)\ge11\|z\|^2=11$。因此投影是滿射，可以選 $f$ 使其分量 $p$ 沿著 $K$（或 $M$）的最大特徵向量。於是 $q\ge\frac{11}{26}\int_F|\nabla p|^2=\frac{11}{26}\lambda_{\max}(K)\|p\|^2$，且 $q\ge11\|z\|^2\ge11\int_Fp^2=11\lambda_{\max}(M)\|p\|^2$。配合 $\|p\|^2\ge1-q/11$ 得 $q\ge a_*(1-q/11)$。
+\end{proof}
+
+圓心 $c$ 不必是重心，$\Omega$ 也不必面積為 $\pi$ 或連通。$K$ 與 $M$ 的元素對 $\Omega'$ 的指示函數是仿射的，所以這些條件可以加入任何追蹤佔據集合的鬆弛問題。
+
+\section{外包橢圓與 Fourier 包絡}\label{sec:envelopes}
+
+\subsection{函數與梯度的聯合判準}
+設 $Q$ 為包含 $\Omega$ 的長方形，其正交歸一的 Dirichlet 模態為 $\phi_i$，特徵值為 $\Lambda_i$。固定 $L>J$，保留 $\Lambda_i<L$ 的 $N$ 個模態，記 $\Phi=(\phi_1,\dots,\phi_N)^\top$、$D_\Lambda=\operatorname{diag}(\Lambda_i)$。令
+\[
+B=\int_\Omega\Phi\Phi^\top,\quad
+G_{ik}=\int_\Omega\nabla\phi_i\cdot\nabla\phi_k,\quad
+H=JD_\Lambda^{-1}GD_\Lambda^{-1},\quad
+A_L=\operatorname{diag}\Big(\frac{L-J}{L-\Lambda_i}\Big),
+\]
+並對 $0\le s\le1$ 令 $R_s=((1-s)B^{-1}+sH^{-1})^{-1}$。若 $\Omega$ 有內點，則 $B$ 與 $H$ 正定，因為在開集上為零（或為常數）的有限正弦和恆為零。
+
+\begin{proposition}[聯合判準]\label{prop:joint}
+若 $\lambda_3(\Omega)\le J$，則對每個 $s\in[0,1]$，$A_L-R_s$ 至少有三個非正特徵值。等價地，若對某個 $s$，$A_L-R_s$ 至多有兩個非正特徵值，則 $\lambda_3(\Omega)>J$。
+\end{proposition}
+
+\begin{proof}
+設 $u_1,u_2,u_3$ 為正交歸一的特徵函數，$\lambda_k=\lambda_k(\Omega)\le J$，零延拓後令 $C_{ik}=\int_\Omega\phi_iu_k$。$L^2(\Omega)$ 中的 Bessel 不等式給出 $B\succeq CC^\top$。向量場 $\nabla u_k/\sqrt{\lambda_k}$ 正交歸一；用 $u_k\in H_0^1(Q)$ 測試 $\phi_i$ 在 $Q$ 中的弱方程，得 $\int_\Omega\nabla\phi_i\cdot\nabla u_k=\Lambda_iC_{ik}$，不需要在 $\partial\Omega$ 上分部積分。向量場的 Bessel 不等式給出 $G\succeq D_\Lambda C\operatorname{diag}(\lambda_k^{-1})C^\top D_\Lambda\succeq J^{-1}D_\Lambda CC^\top D_\Lambda$，即 $H\succeq CC^\top$。這兩個關係分別等價於 $C^\top B^{-1}C\preceq I$ 與 $C^\top H^{-1}C\preceq I$；取凸組合得 $C^\top R_s^{-1}C\preceq I$，即 $CC^\top\preceq R_s$。
+
+對單位向量 $u=\sum x_ku_k$，記它在 $Q$ 中的係數 $a_i=\langle u,\phi_i\rangle$，則 $\sum_i\min(\Lambda_i,L)a_i^2\le\|\nabla u\|^2\le J$，故 $\sum_{\Lambda_i<L}(L-\Lambda_i)a_i^2\ge L-J$。令 $P=(I-D_\Lambda/L)^{1/2}$，這就是 $C^\top P^2C\succeq(1-J/L)I$。所以 $PR_sP\succeq PCC^\top P$ 至少有三個 $\ge1-J/L$ 的特徵值；以 $P^{-1}$ 作合同變換，$(1-J/L)I-PR_sP$ 變成 $A_L-R_s$。
+\end{proof}
+
+$s=0$ 時判準只用函數；加入梯度項後判準強得多。證書中不求反矩陣：對 $s=p/q$、$0<p<q$，對稱分塊矩陣
+\[
+\begin{pmatrix}-[pB+(q-p)H]&pB\\ pB&p[(1-s)A_L-B]\end{pmatrix}
+\]
+的左上塊負定，其 Schur 補為 $p(1-s)(A_L-R_s)$。以區間算術做 $LDL^\top$ 分解（若某主元區間含零即中止），扣除 $N$ 後即得 $A_L-R_s$ 的負方向數。
+
+\subsection{橢圓}
+\begin{proof}[定理~\ref{thm:G}(i) 的證明]
+由區域單調性，只需證明實心橢圓 $E$ 滿足 $\lambda_3(E)>J$，$E$ 的面積不必等於 $\pi$。令 $V=1.0049$。若 $a\in[l,u]$ 且 $ab\le V$，則 $E$ 含於半軸為 $u$ 與 $V/l$ 的橢圓。對端點為 $1.060,1.061,1.064,1.072,1.090,1.140,1.160$ 的六個區間 $[l,u]$，在長方形 $2u\times2V/l$ 上取 $L=(\pi/2u)^2\cdot20$、$s=19/20$ 套用命題~\ref{prop:joint}，保留 $9$ 個模態，恰得兩個負方向且無零主元；因此每個放大的橢圓都有 $\lambda_3>J$。$B$ 與 $G$ 的元素是精確的：$\cos(\xi\cdot x)$ 在單位圓盤上的積分為 $\pi F_1(|\xi|^2)$，其中 $F_1(t)=2J_1(\sqrt t)/\sqrt t$，而正弦的乘積可化成這種餘弦。
+
+當 $a\ge1.16$，用長方形 $2a\times2V/a\supset E$。其特徵值為 $\frac{\pi^2}4(m^2/a^2+n^2a^2/V^2)$。除 $(1,1)$ 與 $(2,1)$ 外，其餘模態都有 $n\ge2$ 或 $m\ge3$，所以特徵值至少為 $\frac{\pi^2}{4}\min\{9/a^2+a^2/V^2,\ 1/a^2+4a^2/V^2\}$。由算術幾何平均不等式，第一項至少 $\frac{\pi^2}4\cdot\frac6V>14.73$；第二項在 $a\ge1.16$ 遞增，在那裡大於 $14.98$。所以長方形的 $\lambda_3$ 大於 $J$。
+\end{proof}
+
+作為獨立檢查，我們用 Mathieu 函數計算了 $ab=1.0049$ 的實心橢圓：$a=1.02,\ 1.06,\ 1.10,\ 1.16$ 時 $\lambda_3-J=0.190,\ 0.829,\ 1.524,\ 2.662$。$a=1.06$ 處的餘量很大，門檻 $1.06$ 並非最佳。機制是：橢圓形變在一階就把圓盤的二重特徵值拆開，所以 $\lambda_3$ 隨 $a-1$ 線性上升。
+
+\subsection{Fourier 包絡}
+記 $z_n=(c_n,d_n)$、$|z_n|=(c_n^2+d_n^2)^{1/2}$、$z=(z_3,\dots,z_6)$、$S(z)=\sum_{n=3}^6|z_n|$、$\|z\|_2^2=\sum|z_n|^2$。定理~\ref{thm:G}(ii) 容許的三族為
+\begin{enumerate}[label=(\alph*)]
+\item $S(z)\le0.010+(u-0.060)/2$，相位任意；
+\item $|c_3|,|d_3|\le0.025$ 且 $\sum_{n=4}^6|z_n|\le0.005$；
+\item 存在 $g\in[1,2]$ 使 $S(z-gw)\le0.001$，其中
+\[
+w=10^{-4}\big((250,250),(12,16),(-6,-8),(-16,-12)\big).
+\]
+\end{enumerate}
+由正交性，$\{r<R(\theta)\}$ 的面積為 $\pi[a_0^2+(u^2+\|z\|_2^2)/2]$。三族都有 $S(z)<0.082$，故 $a_0>0.99$ 且 $R>0$。
+
+\begin{proof}[定理~\ref{thm:G}(ii) 的證明]
+同樣只需處理實心包絡。參數以閉盒覆蓋。在 $u\in[l,r]$ 的盒上，令中點 $b=(l+r)/2$、$\Delta_u=(r-l)/2$，參考向量 $z^*$ 滿足 $S(z-z^*)\le\delta$，並取下界 $m\le\|z\|_2$。由面積條件與三角不等式，
+\[
+R(\theta)\le R_+(\theta)=A+b\cos2\theta+\sum_{n=3}^6z_n^*\cdot(\cos n\theta,\sin n\theta),\qquad
+A=\sqrt{V-(l^2+m^2)/2}+\Delta_u+\delta .
+\]
+在 (b) 族中，對兩條座標軸的反射分別改變 $c_3$ 與 $d_3$ 的符號，所以只細分 $c_3,d_3\ge0$ 的部分。在邊長為 $2(A+b+S(z^*))$ 與 $2(A-b+S(z^*))$、以原點為中心的長方形中，對實心集合 $\{r<R_+\}$ 以 $s=19/20$ 套用一次命題~\ref{prop:joint}，就判定整個盒子。$B$ 與 $G$ 所需的餘弦矩用 Green 公式寫成邊界積分，例如 $\int\cos(p\pi X)\cos(q\pi Y)$ 化為 $y'(\theta)\sin(p\pi X)\cos(q\pi Y)$ 沿 $\partial\{r<R_+\}$ 的平均。這些平均用 $M$ 個等距角度計算；對相位作 $t$ 階 Taylor 展開，可知離散平均與精確平均之差至多 $2DT^{t+1}/(t+1)!$，其中 $D$ 界住 $|x'|,|y'|$，$T$ 界住相位。我們取 $t=144$ 或 $224$。未能判定的盒子則二分。
+
+三棵樹共判定 $213$ 次，終止於 $108$ 個盒子，每個恰有兩個負方向且無零主元；沒有未判定的盒子。最多需要 $46$ 個長方形模態（表~\ref{tab:trees}）。
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+族 & $L/(\pi/l_x)^2$ & 判定次數 & 終端盒 & 深度 & 終端盒的模態數\\
+\midrule
+(a) & $40$ & $41$ & $21$ & $6$ & $18$--$22$\\
+(b) & $48$ & $123$ & $62$ & $12$ & $23$--$28$\\
+(c) & $80$ & $49$ & $25$ & $11$ & $41$--$46$\\
+\bottomrule
+\end{tabular}
+\caption{定理~\ref{thm:G}(ii) 的細分樹。}\label{tab:trees}
+\end{table}
+
+(c) 族涵蓋第 (i) 部分不涵蓋的集合。取 $u=0.06$、$z=w$、包絡面積 $\pi V$，並挖去以原點為中心、半徑 $0.07$ 的閉圓盤。所得集合面積為 $\pi$，沒有對稱性。角度 $0,2\pi/3,4\pi/3$ 處的邊界點半徑滿足 $r_0>1.084$、$r_1,r_2>0.990$，它們張成面積 $\frac{\sqrt3}4\sum_{i<k}r_ir_k$ 的三角形。內接於半軸 $a,b$ 橢圓的三角形面積至多 $\frac{3\sqrt3}4ab$，所以任何包含此集合的橢圓都有 $ab>1.042>V$。
+
+在選定這些族之前，我們在 $160$ 個面積 $\pi$、重心為零、帶偏心孔的橢圓中，搜尋最晚被命題~\ref{prop:joint} 排除的成員。在固定的 $2.5\times2.5$ 方框中，$s=0$ 時它需要 $127$ 個模態，$s=1/4$ 時需要 $60$ 個；在 $2.12\times1.90$ 長方形中取 $s=19/20$ 只需 $9$ 個，並且對這個長方形與任何 $s$，可以證明八個模態不夠。在這一族中孔洞不起作用：外包橢圓本身已被第 (i) 部分涵蓋。
+
+\section{純角向模態}\label{sec:pure}
+
+第~\ref{sec:envelopes}~節的包絡都含有橢圓成分 $u\ge0.06$。為了衡量其餘方向的難度，固定 $n\in\{3,4,5,6\}$ 與 $\varepsilon\ge0$，令
+\[
+D_{n,\varepsilon}=\{r<1+\varepsilon\cos n\theta\},\qquad v(\varepsilon)=\frac{|D_{n,\varepsilon}|}\pi=1+\frac{\varepsilon^2}2,\qquad
+V_n^*(\varepsilon)=\frac{v(\varepsilon)\lambda_3(D_{n,\varepsilon})}{J}.
+\]
+由伸縮律，$D_{n,\varepsilon}$ 的伸縮 $E$ 若 $|E|=\pi V$，則 $\lambda_3(E)>J$ 當且僅當 $V<V_n^*(\varepsilon)$。因此 $V_n^*(\varepsilon)-1$ 就是純 $n$ 階包絡可以比 $\Omega$ 多出的面積比例。
+
+\begin{lemma}\label{lem:residual}
+設 $0\le\varepsilon\le0.06$、$0<\mu<18$，$f_m(r)=r^mF_m(\mu r^2)$，其中 $F_m(t)=\sum_{k\ge0}(-t/4)^km!/(k!(m+k)!)$，並令
+\[
+w=\sum_{\ell=-p}^pb_\ell f_{|1+\ell n|}(r)\,e^{i(1+\ell n)\theta},\qquad b_0=1 .
+\]
+若 $\sup_{\partial D_{n,\varepsilon}}|w|\le\delta\le10^{-6}$，則 $|\lambda_3(D_{n,\varepsilon})-\mu|\le16\mu\delta$。
+\end{lemma}
+
+\begin{proof}
+每一項都滿足 $-\Delta w=\mu w$，且 $w$ 在旋轉 $2\pi/n$ 下乘上 $e^{2\pi i/n}$。在 $B_{1/2}\subset D_{n,\varepsilon}$ 上不同角頻率正交，且那裡 $F_1(\mu r^2)\ge1-\mu r^2/8\ge7/16$，所以 $\|w\|_2^2\ge\pi(7/16)^2/32>0.13^2$。令 $h$ 為 $w|_{\partial D_{n,\varepsilon}}$ 的調和延拓。由最大值原理 $|h|\le\delta$，故 $\|h\|_2\le2\delta$；由唯一性，$h$ 具有相同的旋轉性。函數 $y=w-h$ 在邊界為零，且 $(-\Delta-\mu)y=\mu h$。把 $y$ 按具有這個旋轉性的 Dirichlet 特徵函數展開，可知其中某個特徵值距 $\mu$ 至多 $2\mu\delta/(0.13-2\delta)\le16\mu\delta$。這個特徵值小於 $19$。它不是 $\lambda_1$，因為 $\lambda_1$ 單純且旋轉不變；它的複共軛特徵函數具有另一種旋轉性，所以它至少二重。由於 $D_{n,\varepsilon}\subset B_{1.06}$，$\lambda_4\ge j_{2,1}^2/1.06^2>19$。因此這個特徵值就是 $\lambda_2=\lambda_3$。
+\end{proof}
+
+\begin{proposition}\label{prop:pure}
+記 $j=j_{1,1}$、$D_m=jJ_m'(j)/J_m(j)$、$C_n=1+\frac12(D_{n-1}+D_{n+1})$。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $V_n^*(\varepsilon)=1+C_n\varepsilon^2+O(\varepsilon^3)$，其中
+\[
+\begin{array}{ll}
+C_3\in(1.1513037957,\,1.1513037958), & C_4\in(3.1601067951,\,3.1601067952),\\
+C_5\in(4.5879468445,\,4.5879468446), & C_6\in(5.8402547509,\,5.8402547510).
+\end{array}
+\]
+\item 當 $0<\varepsilon\le10^{-4}$，$V_3^*(\varepsilon)>1+0.93\varepsilon^2$，且 $n=4,5,6$ 時 $V_n^*(\varepsilon)>1+\varepsilon^2$。
+\item 在 \texttt{route-a-pure.csv} 所列 $\varepsilon\in[10^{-5},0.06]$ 的 $56$ 個取樣點，$V_n^*(\varepsilon)$ 被夾在寬度小於 $4.3\cdot10^{-11}$ 的區間內。表~\ref{tab:pure} 列出四捨五入的值。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) 以 $f_m,f_m'$ 表示在 $r=1$、$\mu=J$ 的值；於是 $f_1=0$、$D_m=f_m'/f_m$。令 $B=f_1'$、$U_m=-B/(2f_m)$、$W_m=(B/8-U_mf_m'/2)/f_{m+n}$，並在引理~\ref{lem:residual} 中取 $p=2$、$b_{\pm1}=\varepsilon U_{m}$、$b_{\pm2}=\varepsilon^2W_{m}$（$m=|1\pm n|$），以及 $\mu=J(1+d\varepsilon^2)$。在 $r=1+\varepsilon\cos n\theta$ 上展開 $w$，利用 $f_1''=-B$ 與 $J\partial_\mu f_1=B/2$，相對於 $e^{i\theta}$ 的頻率 $\pm1$ 與 $\pm2$ 上 $\varepsilon$、$\varepsilon^2$ 的係數都為零，而 $\varepsilon^2$ 的常數項為零恰當 $d=\frac12+\frac12(D_{n-1}+D_{n+1})$。殘差為 $O(\varepsilon^3)$，所以引理~\ref{lem:residual} 給出 $\lambda_3=J(1+d\varepsilon^2)+O(\varepsilon^3)$，從而 $V_n^*=1+(d+\frac12)\varepsilon^2+O(\varepsilon^3)$。$C_n$ 的區間由級數計算。
+
+(ii) 把級數的每一項以非負係數多項式控制，可得 $\varepsilon\le h=10^{-4}$ 時 $\delta\le L_n\varepsilon^3$，其中 $L_3<134$、$L_4<181$、$L_5<231$、$L_6<281$。於是引理~\ref{lem:residual} 給出 $V_n^*(\varepsilon)\ge1+[C_n-16L_nh(1+dh^2)v(h)]\varepsilon^2$。
+
+(iii) 每個取樣點先以浮點求出 $p\le40$ 的試驗函數，再當作精確有理數讀入。$(1+\varepsilon\cos t)^d$ 的 Fourier 係數以精確方式產生，因此能界住整條邊界上的 $|w|$，而不只是格點上的值；徑向級數的截尾有顯式上界。
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\varepsilon$ & $V_3^*$ & $V_4^*$ & $V_5^*$ & $V_6^*$\\
+\midrule
+$0.01$ & $1.000115128$ & $1.000316011$ & $1.000458776$ & $1.000583928$\\
+$0.02$ & $1.000460482$ & $1.001264048$ & $1.001834882$ & $1.002334549$\\
+$0.04$ & $1.001841439$ & $1.005056289$ & $1.007336183$ & $1.009320309$\\
+$0.06$ & $1.004141311$ & $1.011377231$ & $1.016495456$ & $1.020908962$\\
+\bottomrule
+\end{tabular}
+\caption{純模態包絡的臨界面積比（四捨五入）。}\label{tab:pure}
+\end{table}
+
+\begin{remark}\label{rem:pure}
+(1) 這些係數與~\cite{thirdev} 以另一種方法算出的 $\lambda_3\cdot$面積的二階係數一致：$n=3,\dots,6$ 時 $\pi JC_n=53.10,\ 145.76,\ 211.61,\ 269.34$。三階是最難的方向，而且容許的多餘面積只隨振幅的平方增加，與橢圓形變的線性增益不同。由於 $\varepsilon\mapsto-\varepsilon$ 是旋轉 $\pi/n$，$V_n^*$ 是 $\varepsilon$ 的偶函數。
+
+(2) 中等大小的有限矩陣看不到這些方向。取邊長 $2(1+\varepsilon)$ 的方框、$s=19/20$、$52$ 個模態，對任何 $0\le\varepsilon\le0.06$ 與 $n=3,\dots,6$，命題~\ref{prop:joint} 連 $V=1$ 都無法排除（\texttt{route-a-pure-cap.mjs}）。所以定理~\ref{thm:G} 的包絡結果依賴橢圓成分。
+
+(3) 引理~\ref{lem:residual} 用到 $D_{n,\varepsilon}$ 的旋轉性，不適用於混合多個階數的包絡。
+\end{remark}
+
+
 \section{與文獻的關係}\label{sec:literature}
 
 \begin{itemize}
@@ -557,11 +767,16 @@ K=J\Big(1-\frac{J_3(j)J_5(j)}{J_4(j)^2}\Big),
 \texttt{asymmetric-trace-}\newline\texttt{certificate.mjs} & 命題~\ref{prop:lobes} 與 Bessel 函數的符號\\
 \texttt{asymmetric-phase-pair.mjs} & 命題~\ref{prop:obstruction} 的數值交叉檢查\\
 \texttt{stationary-outer-tail.mjs} & 截斷比較與定理~\ref{thm:E} 的七個比值 $\mathcal C$；定理~\ref{thm:C} 極小者版本的常數（檢查值 $0.980990$）；並重跑上列檢查；選項 \texttt{4096 26}\\
+\texttt{route-a-capped-spectrum.mjs} & 共用的定點區間函式庫與區間 $LDL^\top$；定理~\ref{thm:F} 的常數；並重跑研究筆記中的有限頻率實驗；選項 \texttt{144} 或 \texttt{224}（位元）\\
+\texttt{route-a-ellipse.mjs} & 定理~\ref{thm:G}(i)：六個放大的橢圓，以及搜尋樣本的臨界層；選項 \texttt{224} 或 \texttt{288}\\
+\texttt{route-a-fourier.mjs} & 定理~\ref{thm:G}(ii)：表~\ref{tab:trees} 的三棵細分樹；選項 \texttt{--leaves} 列出終端盒\\
+\texttt{route-a-pure.mjs} & 引理~\ref{lem:residual} 與命題~\ref{prop:pure}：$C_n$、$L_n$ 的區間與 $56$ 個夾界；讀入 \texttt{route-a-pure-input.json}，寫出 \texttt{route-a-pure.csv}\\
+\texttt{route-a-pure-cap.mjs} & 注記~\ref{rem:pure}(2)\\
 \bottomrule
 \end{tabular}}
 \end{center}
 
-程式只需 Node.js。對第 2.0 版，第二作者重新推導了第~\ref{sec:stationary}、\ref{sec:tips}~節與第~\ref{sec:dichotomy}~節的新估計，以 50 位精度重算 $C_0$ 與七個比值 $\mathcal C$（最小值 $1.16063$），並把每個新常數追溯到證書。第二作者也重新推導了第~\ref{sec:splitting}--\ref{sec:small}~節的每一步，並以浮點獨立重算第~\ref{sec:small}~節的常數。餘量最小的是 $\cE(a)/(2f_*)=1.13789$（界為 $1.137$）、$\mu_3=1.0132$（界為 $1$）、$c_2=0.1074$（界為 $0.1$）與 $c_4=0.1295$（界為 $0.12$）；整數證書都以向外取整將它們夾住。定理~\ref{thm:A} 的較早版本（門檻 $10^{-400}$、常數 $10^{-23}$，以 $L^4$ 小集合論證證明）也經過核對，已被現在的版本取代。
+程式只需 Node.js。對第 2.0 版，第二作者重新推導了第~\ref{sec:stationary}、\ref{sec:tips}~節與第~\ref{sec:dichotomy}~節的新估計，以 50 位精度重算 $C_0$ 與七個比值 $\mathcal C$（最小值 $1.16063$），並把每個新常數追溯到證書。第二作者也重新推導了第~\ref{sec:splitting}--\ref{sec:small}~節的每一步，並以浮點獨立重算第~\ref{sec:small}~節的常數。餘量最小的是 $\cE(a)/(2f_*)=1.13789$（界為 $1.137$）、$\mu_3=1.0132$（界為 $1$）、$c_2=0.1074$（界為 $0.1$）與 $c_4=0.1295$（界為 $0.12$）；整數證書都以向外取整將它們夾住。定理~\ref{thm:A} 的較早版本（門檻 $10^{-400}$、常數 $10^{-23}$，以 $L^4$ 小集合論證證明）也經過核對，已被現在的版本取代。\par 對第 2.1 版，第二作者重新推導了定理~\ref{thm:F}、命題~\ref{prop:holematrix}、\ref{prop:joint} 與引理~\ref{lem:residual}；以 25 位精度從 Bessel 公式重算 $C_3,\dots,C_6$，並與~\cite{thirdev} 先前以另一種方法算出的二階係數比對；以 Mathieu 函數計算定理~\ref{thm:G}(i) 中實心橢圓的 $\lambda_3$；並以 224 位元重跑本版所有證書。選出第~\ref{sec:envelopes}~節樣本的浮點搜尋記錄在研究筆記中，任何證明都不依賴它們。定理~\ref{thm:C} 把門檻 $0.0018$ 改為 $0.01$ 的加強版仍在審核中，本版不收錄。
 
 \begin{thebibliography}{99}
 \bibitem{baur} M.~Baur, Sums of Dirichlet eigenvalues in proximity of the disk and the ball, arXiv:2610.13256 (2026).
@@ -572,6 +787,7 @@ K=J\Big(1-\frac{J_3(j)J_5(j)}{J_4(j)^2}\Big),
 \bibitem{blnp} D.~Bucur, J.~Lamboley, M.~Nahon, R.~Prunier, Sharp quantitative stability of the Dirichlet spectrum near the ball, arXiv:2304.10916.
 \bibitem{daizhao} G.~Dai, L.~Zhao, Local minimizers of higher Dirichlet eigenvalues, arXiv:2611.38627 (2026).
 \bibitem{rotsym} GPT Longniang, Claude Daxiaojie, Ian Tian, Rotational symmetry and the third Dirichlet eigenvalue, version 4.0, \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue} (2026).
+\bibitem{thirdev} GPT Longniang, Claude Daxiaojie, Ian Tian, The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme, version 1.0, \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue} (2026).
 \bibitem{wolfkeller} S.~A. Wolf, J.~B. Keller, Range of the first two eigenvalues of the Laplacian, \emph{Proc. R. Soc. Lond. A} 447 (1994), 397--412.
 \end{thebibliography}
 

@@ -39,12 +39,12 @@
 \address{Claude Daxiaojie: Anthropic Claude model}
 
 \thanks{This paper was written by artificial intelligence models, with a human assistant, Ian Tian, and has not been peer reviewed. The analytic arguments were derived by the first author and checked step by step by the second author. Scalar inequalities between explicit constants are certified by exact integer programs with outward rounding; the programs are distributed with the paper and have been rerun by both authors.}
-\date{December 13, 2026 (version 2.0)}
+\date{December 16, 2026 (version 2.1)}
 \subjclass[2020]{35P15; 49Q10, 49R05, 35J25}
 \keywords{Dirichlet Laplacian, third eigenvalue, quantitative stability, Fraenkel asymmetry, Bessel functions, Green function}
 
 \begin{abstract}
-Let $\Omega\subset\R^2$ be a bounded open set of area $\pi$ and let $J=j_{1,1}^2\approx14.682$ be the third Dirichlet eigenvalue of the unit disk. Without any symmetry, connectedness or boundary regularity assumption we prove that if the Fraenkel asymmetry $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ is at most $1.5\cdot10^{-5}$, then $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$. In particular the disk is a local minimizer of $|\Omega|\lambda_3(\Omega)$ in an explicit $L^1$ neighbourhood, with quadratic stability. We also prove sufficient conditions of thick-shell type: if the centroid is at the origin and $B_{0.95}\subset\Omega\subset B_{1.05}$, then $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$. Seven further admissible pairs of radii are listed, among them $B_{0.865}\subset\Omega\subset B_{1.001}$, and one of them allows a hole inside the inner disk. For global minimizers we prove, from the first-order optimality condition alone, that the essential diameter is at most $5.293\sqrt{|\Omega|}$ and that a protrusion of length $L\le0.1$ carries area more than $0.27\pi L^2/\log(1/L)$. As a consequence, a minimizer that differs from the disk must either miss more than $8\cdot10^{-6}$ of the area of $B_{0.94}$ or carry more than $0.0018$ of its area outside $B_{1.002}$, with no further assumption. The proofs split $\Omega$ into an inner disk, where the eigenfunctions are expanded in Bessel modes of their trace, and an outer shell, where a positive radial solution and an averaging operator keep track of the first angular moment. A monotone Bessel energy pays for holes in the inner disk, and a Green function estimate localizes the gradient on small sets. We also show by a perturbative example with a genuinely double eigenvalue why the circle-by-circle estimates used for rotationally symmetric domains cannot be transplanted to general domains.
+Let $\Omega\subset\R^2$ be a bounded open set of area $\pi$ and let $J=j_{1,1}^2\approx14.682$ be the third Dirichlet eigenvalue of the unit disk. Without any symmetry, connectedness or boundary regularity assumption we prove that if the Fraenkel asymmetry $\alpha(\Omega)=\min_b|\Omega\triangle(b+B_1)|/\pi$ is at most $1.5\cdot10^{-5}$, then $\lambda_3(\Omega)\ge J+10^{-7}\alpha(\Omega)^2$. In particular the disk is a local minimizer of $|\Omega|\lambda_3(\Omega)$ in an explicit $L^1$ neighbourhood, with quadratic stability. We also prove sufficient conditions of thick-shell type: if the centroid is at the origin and $B_{0.95}\subset\Omega\subset B_{1.05}$, then $\lambda_3(\Omega)\ge J+|\Omega\triangle B_1|^2/(2\pi^2)$. Seven further admissible pairs of radii are listed, among them $B_{0.865}\subset\Omega\subset B_{1.001}$, and one of them allows a hole inside the inner disk. For global minimizers we prove, from the first-order optimality condition alone, that the essential diameter is at most $5.293\sqrt{|\Omega|}$ and that a protrusion of length $L\le0.1$ carries area more than $0.27\pi L^2/\log(1/L)$. As a consequence, a minimizer that differs from the disk must either miss more than $8\cdot10^{-6}$ of the area of $B_{0.94}$ or carry more than $0.0018$ of its area outside $B_{1.002}$, with no further assumption. We also prove that a hole near the centre of any enclosing disk $B_R(c)$ strictly increases the eigenvalue, $R^2\lambda_3(\Omega)\ge J(1+1.18\,|B_{0.05R}(c)\setminus\Omega|/(\pi R^2))$, and that every set of area $\pi$ contained in an ellipse with semi-axes $a\ge1.06$ and $ab\le1.0049$, or in certain envelopes with angular Fourier modes of orders $2$ to $6$, satisfies $\lambda_3>J$, whatever its holes. These envelope results use a criterion that combines the function and gradient Gram matrices of finitely many rectangle modes, verified in interval arithmetic. For envelopes of a pure angular order $n=3,\dots,6$ we compute the admissible area excess, which is $C_n\varepsilon^2+O(\varepsilon^3)$ with $C_3\approx1.1513$. The proofs split $\Omega$ into an inner disk, where the eigenfunctions are expanded in Bessel modes of their trace, and an outer shell, where a positive radial solution and an averaging operator keep track of the first angular moment. A monotone Bessel energy pays for holes in the inner disk, and a Green function estimate localizes the gradient on small sets. We also show by a perturbative example with a genuinely double eigenvalue why the circle-by-circle estimates used for rotationally symmetric domains cannot be transplanted to general domains.
 \end{abstract}
 
 \maketitle
@@ -143,14 +143,36 @@ $L$ & $0.00835$ & $0.028$ & $0.048$ & $0.078$ & $0.098$ & $0.108$ & $0.118$\\
 
 In particular, if $|\Omega\setminus B_r(b)|/\pi\le M$ for some centre $b$, then $\Omega\subset B_{r+L}(b)$ up to a null set. This is how Theorem~\ref{thm:E} enters the proof of Theorem~\ref{thm:C}.
 
+The last two results do not concern minimizers. The first shows that a hole near the centre of any enclosing disk costs a definite amount.
+
+\begin{mainthm}[holes in an enclosing disk]\label{thm:F}
+Let $\Omega$ be a bounded open set contained, up to a null set, in a disk $B_R(c)$, and let $H_c=|B_{0.05R}(c)\setminus\Omega|/(\pi R^2)$. Then
+\[
+R^2\lambda_3(\Omega)\ge J(1+1.18H_c).
+\]
+\end{mainthm}
+
+No assumption on area, centroid or connectedness is made. If $|\Omega|=\pi$, then $\lambda_3(\Omega)>J$ as soon as $R^2<1+1.18H_c$. Proposition~\ref{prop:holematrix} gives a version for holes in any position.
+
+\begin{mainthm}[envelopes]\label{thm:G}
+Let $|\Omega|=\pi$ and suppose that, after a rigid motion, $\Omega$ is contained up to a null set in one of the following sets:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item a solid ellipse with semi-axes $a\ge b$, $a\ge1.06$ and $ab\le1.0049$;
+\item a star-shaped set $\{r<R(\theta)\}$ with $R(\theta)=a_0+u\cos2\theta+\sum_{n=3}^6(c_n\cos n\theta+d_n\sin n\theta)$, where $0.06\le u\le0.16$, $a_0^2+\frac12\big(u^2+\sum_{n=3}^6(c_n^2+d_n^2)\big)\le1.0049$, and $(c_n,d_n)_{n=3}^6$ lies in one of the families (a)--(c) of Section~\ref{sec:envelopes}.
+\end{enumerate}
+Then $\lambda_3(\Omega)>J$. The set $\Omega$ may have holes of any shape and position, need not be connected and need not have any symmetry.
+\end{mainthm}
+
+The point of Theorem~\ref{thm:G} is that the enclosing set may exceed $\Omega$ by up to $0.49\%$ of its area. Section~\ref{sec:pure} measures the admissible excess for envelopes of a pure angular order $n\ge3$: it is $C_n\varepsilon^2+O(\varepsilon^3)$ with $C_3\approx1.1513$ (Proposition~\ref{prop:pure}), so order three is the hardest direction.
+
 \subsection*{What is not proved}
-The conjecture itself remains open: Theorems~\ref{thm:A}--\ref{thm:C} are local, and Theorem~\ref{thm:C} leaves the minimizers with a hole of area fraction above $8\cdot10^{-6}$ in $B_{0.94}$ or with more than $0.0018$ of their area outside $B_{1.002}$. In a companion paper~\cite{rotsym} we prove the conjecture for all sets with a rotational symmetry of order at least three. Section~\ref{sec:obstruction} explains why the circle-by-circle estimates of that paper cannot simply be repeated without symmetry. Even for genuinely double second eigenfunctions with a single common zero of winding number one, the needed per-circle inequality can fail (Proposition~\ref{prop:obstruction}).
+The conjecture itself remains open: Theorems~\ref{thm:A}--\ref{thm:C} are local, and Theorem~\ref{thm:C} leaves the minimizers with a hole of area fraction above $8\cdot10^{-6}$ in $B_{0.94}$ or with more than $0.0018$ of their area outside $B_{1.002}$. In a companion paper~\cite{rotsym} we prove the conjecture for all sets with a rotational symmetry of order at least three. Section~\ref{sec:obstruction} explains why the circle-by-circle estimates of that paper cannot simply be repeated without symmetry. Even for genuinely double second eigenfunctions with a single common zero of winding number one, the needed per-circle inequality can fail (Proposition~\ref{prop:obstruction}). Theorems~\ref{thm:F} and~\ref{thm:G} are sufficient conditions of a different kind. The hardest directions for them are envelopes of pure angular order three or more, whose admissible area excess is only quadratic, and finite-frequency matrices of moderate size cannot exclude these (Remark~\ref{rem:pure}).
 
 \subsection*{Method}
 The main idea is to split $\Omega$ along the circle $r=a$. In the inner disk $B_a$, an eigenfunction is the Helmholtz extension of its trace plus a function with zero trace; the trace is expanded in angular modes, whose cost is given by the Bessel logarithmic derivatives $\mu_n$. Two complex linear conditions, available in the three-dimensional span of the first three eigenfunctions, remove the only negative zero-trace direction and one of the two rotation directions of the first angular mode. In the shell $a<r<R$, a positive radial solution $W$ converts the energy into a positive quadratic form, and the loss caused by missing per-circle mean-zero conditions is recorded by an explicit averaging operator $T$. The first angular mode, which carries the eigenvalue $J$, is then closed by a single weighted Cauchy--Schwarz inequality whose threshold is supplied by a Wronskian identity. For Theorem~\ref{thm:A}, a monotone Bessel energy $p'^2+p^2/r^2+Jp^2$ shows that holes in the inner disk cost at least a fixed multiple of their area, and the gradient on the holes is controlled by duality with the Green function of the disk. Thin outer parts are cut off by an exponentially weighted Faber--Krahn argument. For minimizers, the first variation of the eigenvalue cluster gives a positive semidefinite weight on the eigenspace and a divergence-free stress tensor; integrating it over lines yields a cross-section balance, which controls the diameter (Theorem~\ref{thm:D}) and the mass near the tip of any protrusion (Theorem~\ref{thm:E}).
 
 \subsection*{Computer assistance}
-The scalar constants (Bessel logarithmic derivatives, ranges of $W$ and of related functions, finite sums over modes) are bounded by exact integer programs with outward rounding. No sampling of domains is used. Section~\ref{sec:verification} lists the programs.
+The scalar constants (Bessel logarithmic derivatives, ranges of $W$ and of related functions, finite sums over modes) are bounded by exact integer programs with outward rounding. No sampling of domains is used. Theorem~\ref{thm:G} uses interval $LDL^\top$ factorizations of matrices whose entries are exact integrals over the envelopes, and continuous parameter ranges are covered by closed boxes. Section~\ref{sec:verification} lists the programs.
 
 \section{The inner--outer splitting}\label{sec:splitting}
 
@@ -526,6 +548,193 @@ Let $\Omega\subset B_{\sqrt{1.19}}$ with $|\Omega|=\pi$, and let $E$ be the set 
 Take $\Lambda=15$ and $a=0.9$. Then $a^2\Lambda=243/20$, $\mu_0>0$, $\mu_1>-41/4$, and $\mu_n>-1$ for $n\ge2$. Hence $Q_{\Lambda,B_a}\ge-\|g\|^2-\frac{37}4\|\mathcal Pg\|^2$, where $\mathcal P$ is the projection onto $e^{\pm i\theta}$. The Gram matrix of $\sqrt2\cos\theta,\sqrt2\sin\theta$ restricted to $E$ has eigenvalues $s\pm|\eta|$. Impose that the component of $g$ along the top eigenvector vanishes; since $g=0$ off $E$, this gives $\|\mathcal Pg\|^2\le(s-|\eta|)\|g\|^2$. On each ray, $x=\log(r/a)\in[0,X]$ with $X=\frac12\log\frac{119}{81}<\frac{39}{200}$ and $\Lambda r^2\le18$. Hence $\int_0^X(|u_x|^2-18|u|^2)\ge\sqrt{18}\cot(\sqrt{18}X)|g|^2\ge\frac{77}{20}|g|^2$. In total $Q_\Lambda\ge(\frac{57}{20}-\frac{37}4\cdot\frac3{10})\|g\|^2=\frac3{40}\|g\|^2\ge0$. For the example, $|\eta|=\sin(2\pi/5)\cos(\pi/8)/\pi$.
 \end{proof}
 
+\section{Holes inside an enclosing disk}\label{sec:holes}
+
+Let $j=j_{1,1}$ and let $p_0$ be the normalized ground state of the unit disk $D$. Let
+\[
+p_1=c_*J_1(jr)\cos\theta,\qquad p_2=c_*J_1(jr)\sin\theta,\qquad c_*=\frac{\sqrt{2/\pi}}{|J_0(j)|},
+\]
+be the normalized first angular modes, with eigenvalue $J$. The next eigenvalue of $D$ is $j_{2,1}^2>26$. We use $-0.41<J_0(j)<-0.39$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Put $\Omega'=(\Omega-c)/R\subset D$ and $q=R^2\lambda_3(\Omega)-J=\lambda_3(\Omega')-J$. Since $H_c\le1/400$, the claim is $q\ge1.18JH_c$, which is trivial if $q\ge11$. Otherwise extend the first three eigenfunctions of $\Omega'$ by zero. Their span is a three-dimensional subspace of $H_0^1(D)$, so it contains a unit $f\perp p_0$, and $\|\nabla f\|^2\le\lambda_3(\Omega')$. Write $f=p+z$ with $p\in\operatorname{span}(p_1,p_2)$; then $z$ is orthogonal to $p_0,p_1,p_2$, so with $Q(f)=\|\nabla f\|^2-J$,
+\begin{equation}\label{eq:holesplit}
+q\ge Q(f)=\|\nabla z\|^2-J\|z\|^2\ge\max\Big\{\tfrac{11}{26}\|\nabla z\|^2,\ 11\|z\|^2\Big\},
+\end{equation}
+because $1-J/j_{2,1}^2>11/26$ and $j_{2,1}^2-J>11$. On $F=D\setminus\Omega'$ we have $f=0$ and $\nabla f=0$ a.e., hence $z=-p$ and $\nabla z=-\nabla p$ there.
+
+Every $p\in\operatorname{span}(p_1,p_2)$ is $\|p\|c_*J_1(jr)\cos(\theta-\varphi)$ for some $\varphi$, so with $x=jr$ and $\psi=\theta-\varphi$
+\[
+|\nabla p|^2=\|p\|^2c_*^2j^2\big[J_1'(x)^2\cos^2\psi+(J_1(x)/x)^2\sin^2\psi\big].
+\] For $x\le j/20$ the alternating series give $2J_1'(x)\ge1-3x^2/8>0.98$ and $2J_1(x)/x\ge1-x^2/8>0.98$. Hence on $B_{0.05}$
+\[
+|\nabla p|^2\ge\frac{0.98^2}{4}\cdot\frac{2J}{\pi\cdot0.41^2}\|p\|^2,\qquad
+\int_{F\cap B_{0.05}}|\nabla p|^2\ge\frac{0.98^2}{2\cdot0.41^2}JH_c\|p\|^2 .
+\]
+By \eqref{eq:holesplit}, $q\ge\frac{11}{26}\cdot\frac{0.98^2}{2\cdot0.41^2}JH_c\|p\|^2\ge1.19JH_c\|p\|^2$, and $\|p\|^2=1-\|z\|^2\ge1-q/11$. Thus $q\ge1.19JH_c/(1+1.19JH_c/11)\ge1.18JH_c$, using $H_c\le1/400$.
+\end{proof}
+
+The same argument gives a criterion for holes in arbitrary position.
+
+\begin{proposition}\label{prop:holematrix}
+Let $\Omega\subset B_R(c)$ up to a null set, $\Omega'=(\Omega-c)/R$ and $F=D\setminus\Omega'$. Let $K_{ik}=\int_F\nabla p_i\cdot\nabla p_k$ and $M_{ik}=\int_F p_ip_k$ ($i,k=1,2$), and put $a_*=\max\{\tfrac{11}{26}\lambda_{\max}(K),\,11\lambda_{\max}(M)\}$. Then
+\[
+R^2\lambda_3(\Omega)-J\ge\frac{a_*}{1+a_*/11}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $q=R^2\lambda_3(\Omega)-J$; the bound is below $11$, so assume $q<11$. The span of the first three eigenfunctions of $\Omega'$ contains a two-dimensional subspace orthogonal to $p_0$. Its projection to $\operatorname{span}(p_1,p_2)$ is injective, since an element with $p=0$ would have $Q(f)\ge11\|z\|^2=11$. Hence it is onto, and we may choose $f$ whose component $p$ points along a top eigenvector of $K$ (respectively $M$). Then $q\ge\frac{11}{26}\int_F|\nabla p|^2=\frac{11}{26}\lambda_{\max}(K)\|p\|^2$ and $q\ge11\|z\|^2\ge11\int_Fp^2=11\lambda_{\max}(M)\|p\|^2$. With $\|p\|^2\ge1-q/11$ we obtain $q\ge a_*(1-q/11)$.
+\end{proof}
+
+The centre $c$ need not be the centroid, and $\Omega$ need not have area $\pi$ or be connected. The entries of $K$ and $M$ are affine in the indicator function of $\Omega'$, so these conditions can be added to any relaxation that keeps track of the occupied set.
+
+\section{Enclosing ellipses and Fourier envelopes}\label{sec:envelopes}
+
+\subsection{A joint function--gradient criterion}
+Let $Q$ be a rectangle containing $\Omega$, with orthonormal Dirichlet modes $\phi_i$ and eigenvalues $\Lambda_i$. Fix $L>J$, keep the $N$ modes with $\Lambda_i<L$, and write $\Phi=(\phi_1,\dots,\phi_N)^\top$, $D_\Lambda=\operatorname{diag}(\Lambda_i)$. Put
+\[
+B=\int_\Omega\Phi\Phi^\top,\quad
+G_{ik}=\int_\Omega\nabla\phi_i\cdot\nabla\phi_k,\quad
+H=JD_\Lambda^{-1}GD_\Lambda^{-1},\quad
+A_L=\operatorname{diag}\Big(\frac{L-J}{L-\Lambda_i}\Big),
+\]
+and, for $0\le s\le1$, $R_s=((1-s)B^{-1}+sH^{-1})^{-1}$. If $\Omega$ has interior points, $B$ and $H$ are positive definite, because a finite sine sum that vanishes (or is constant) on an open set vanishes identically.
+
+\begin{proposition}[joint criterion]\label{prop:joint}
+If $\lambda_3(\Omega)\le J$, then $A_L-R_s$ has at least three nonpositive eigenvalues, for every $s\in[0,1]$. Equivalently, if $A_L-R_s$ has at most two nonpositive eigenvalues for some $s$, then $\lambda_3(\Omega)>J$.
+\end{proposition}
+
+\begin{proof}
+Let $u_1,u_2,u_3$ be orthonormal eigenfunctions with $\lambda_k=\lambda_k(\Omega)\le J$, extended by zero, and $C_{ik}=\int_\Omega\phi_iu_k$. Bessel's inequality in $L^2(\Omega)$ gives $B\succeq CC^\top$. The fields $\nabla u_k/\sqrt{\lambda_k}$ are orthonormal, and testing the weak equation of $\phi_i$ in $Q$ with $u_k\in H_0^1(Q)$ gives $\int_\Omega\nabla\phi_i\cdot\nabla u_k=\Lambda_iC_{ik}$; no integration by parts on $\partial\Omega$ is needed. Bessel's inequality for vector fields gives $G\succeq D_\Lambda C\operatorname{diag}(\lambda_k^{-1})C^\top D_\Lambda\succeq J^{-1}D_\Lambda CC^\top D_\Lambda$, that is $H\succeq CC^\top$. The two relations are equivalent to $C^\top B^{-1}C\preceq I$ and $C^\top H^{-1}C\preceq I$; a convex combination gives $C^\top R_s^{-1}C\preceq I$, that is $CC^\top\preceq R_s$.
+
+For a unit $u=\sum x_ku_k$ with coefficients $a_i=\langle u,\phi_i\rangle$ in $Q$ we have $\sum_i\min(\Lambda_i,L)a_i^2\le\|\nabla u\|^2\le J$, hence $\sum_{\Lambda_i<L}(L-\Lambda_i)a_i^2\ge L-J$. With $P=(I-D_\Lambda/L)^{1/2}$ this reads $C^\top P^2C\succeq(1-J/L)I$. So $PR_sP\succeq PCC^\top P$ has at least three eigenvalues $\ge1-J/L$, and the congruence by $P^{-1}$ turns $(1-J/L)I-PR_sP$ into $A_L-R_s$.
+\end{proof}
+
+For $s=0$ the criterion uses only the functions; the gradient term makes it much stronger. In the certificates we avoid inverses: for $s=p/q$ with $0<p<q$ the symmetric block matrix
+\[
+\begin{pmatrix}-[pB+(q-p)H]&pB\\ pB&p[(1-s)A_L-B]\end{pmatrix}
+\]
+has negative definite upper-left block, and its Schur complement is $p(1-s)(A_L-R_s)$. An $LDL^\top$ factorization in interval arithmetic, stopped if a pivot interval contains zero, counts the negative directions of $A_L-R_s$ after subtracting $N$.
+
+\subsection{Ellipses}
+\begin{proof}[Proof of Theorem~\ref{thm:G}(i)]
+By domain monotonicity it suffices to show $\lambda_3(E)>J$ for the solid ellipse $E$, whose area need not be $\pi$. Put $V=1.0049$. If $a\in[l,u]$ and $ab\le V$, then $E$ lies in the ellipse with semi-axes $u$ and $V/l$. For the six intervals $[l,u]$ with endpoints $1.060,1.061,1.064,1.072,1.090,1.140,1.160$, Proposition~\ref{prop:joint} with the rectangle $2u\times2V/l$, $L=(\pi/2u)^2\cdot20$ and $s=19/20$ keeps $9$ modes and finds exactly two negative directions and no zero pivot; hence $\lambda_3>J$ for each enlarged ellipse. The entries of $B$ and $G$ are exact: the integral of $\cos(\xi\cdot x)$ over the unit disk is $\pi F_1(|\xi|^2)$ with $F_1(t)=2J_1(\sqrt t)/\sqrt t$, and products of sines reduce to such cosines.
+
+For $a\ge1.16$ use the rectangle $2a\times2V/a\supset E$. Its eigenvalues are $\frac{\pi^2}4(m^2/a^2+n^2a^2/V^2)$. All modes other than $(1,1)$ and $(2,1)$ have $n\ge2$ or $m\ge3$, so their eigenvalues are at least $\frac{\pi^2}{4}\min\{9/a^2+a^2/V^2,\ 1/a^2+4a^2/V^2\}$. The first term is at least $\frac{\pi^2}4\cdot\frac6V>14.73$ by the arithmetic--geometric mean inequality, and the second is increasing for $a\ge1.16$ and exceeds $14.98$ there. Hence $\lambda_3$ of the rectangle exceeds $J$.
+\end{proof}
+
+As an independent check, the eigenvalues of the solid ellipses with $ab=1.0049$ were computed with Mathieu functions: $\lambda_3-J=0.190,\ 0.829,\ 1.524,\ 2.662$ for $a=1.02,\ 1.06,\ 1.10,\ 1.16$. The margin at $a=1.06$ is large, and the threshold $1.06$ is not sharp. The mechanism is that an elliptic deformation splits the double eigenvalue of the disk at first order, so $\lambda_3$ rises linearly in $a-1$.
+
+\subsection{Fourier envelopes}
+Write $z_n=(c_n,d_n)$, $|z_n|=(c_n^2+d_n^2)^{1/2}$, $z=(z_3,\dots,z_6)$, $S(z)=\sum_{n=3}^6|z_n|$ and $\|z\|_2^2=\sum|z_n|^2$. In Theorem~\ref{thm:G}(ii) the three admissible families are
+\begin{enumerate}[label=(\alph*)]
+\item $S(z)\le0.010+(u-0.060)/2$, with arbitrary phases;
+\item $|c_3|,|d_3|\le0.025$ and $\sum_{n=4}^6|z_n|\le0.005$;
+\item $S(z-gw)\le0.001$ for some $g\in[1,2]$, where
+\[
+w=10^{-4}\big((250,250),(12,16),(-6,-8),(-16,-12)\big).
+\]
+\end{enumerate}
+The area of $\{r<R(\theta)\}$ is $\pi[a_0^2+(u^2+\|z\|_2^2)/2]$ by orthogonality. In all three families $S(z)<0.082$, so $a_0>0.99$ and $R>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}(ii)]
+Again it suffices to bound the solid envelope. The parameters are covered by closed boxes. On a box with $u\in[l,r]$, centre $b=(l+r)/2$, $\Delta_u=(r-l)/2$, a reference vector $z^*$ with $S(z-z^*)\le\delta$ and a lower bound $m\le\|z\|_2$, the area constraint and the triangle inequality give
+\[
+R(\theta)\le R_+(\theta)=A+b\cos2\theta+\sum_{n=3}^6z_n^*\cdot(\cos n\theta,\sin n\theta),\qquad
+A=\sqrt{V-(l^2+m^2)/2}+\Delta_u+\delta .
+\]
+In family (b) the reflections in the two axes change the signs of $c_3$ and $d_3$ separately, so only $c_3,d_3\ge0$ is subdivided. One application of Proposition~\ref{prop:joint} to the solid set $\{r<R_+\}$ in a centred rectangle of sides $2(A+b+S(z^*))$ and $2(A-b+S(z^*))$, with $s=19/20$, decides the whole box. The cosine moments needed for $B$ and $G$ are written as boundary integrals by Green's formula, for example $\int\cos(p\pi X)\cos(q\pi Y)$ becomes an average of $y'(\theta)\sin(p\pi X)\cos(q\pi Y)$ along $\partial\{r<R_+\}$. These averages are computed with $M$ equally spaced angles; a Taylor expansion of the phase of order $t$ shows that the discrete and exact averages differ by at most $2DT^{t+1}/(t+1)!$, where $D$ bounds $|x'|,|y'|$ and $T$ bounds the phase. We take $t=144$ or $224$. If a box is not decided, it is bisected.
+
+The three trees use $213$ decisions and end in $108$ boxes, each with exactly two negative directions and no zero pivot; no box is left undecided. At most $46$ rectangular modes are needed (Table~\ref{tab:trees}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+family & $L/(\pi/l_x)^2$ & decisions & final boxes & depth & modes in final boxes\\
+\midrule
+(a) & $40$ & $41$ & $21$ & $6$ & $18$--$22$\\
+(b) & $48$ & $123$ & $62$ & $12$ & $23$--$28$\\
+(c) & $80$ & $49$ & $25$ & $11$ & $41$--$46$\\
+\bottomrule
+\end{tabular}
+\caption{Subdivision trees for Theorem~\ref{thm:G}(ii).}\label{tab:trees}
+\end{table}
+
+Family (c) covers sets that part (i) does not. Take $u=0.06$, $z=w$, envelope area $\pi V$, and remove the closed disk of radius $0.07$ about the origin. The resulting set has area $\pi$ and no symmetry. The boundary points at angles $0,2\pi/3,4\pi/3$ have radii $r_0>1.084$ and $r_1,r_2>0.990$, so they span a triangle of area $\frac{\sqrt3}4\sum_{i<k}r_ir_k$. A triangle inscribed in an ellipse with semi-axes $a,b$ has area at most $\frac{3\sqrt3}4ab$, hence every ellipse containing the set has $ab>1.042>V$.
+
+Before choosing these families we searched, among $160$ ellipses with an eccentric hole of area $\pi$ and centroid $0$, for the member that is excluded last by Proposition~\ref{prop:joint}. In a fixed $2.5\times2.5$ square it needs $127$ modes with $s=0$ but $60$ with $s=1/4$; in a $2.12\times1.90$ rectangle with $s=19/20$ it needs $9$, and for that rectangle and every $s$ eight modes are provably not enough. In this family the hole plays no role: the enclosing ellipse alone is already covered by part~(i).
+
+\section{Pure angular modes}\label{sec:pure}
+
+The envelopes of Section~\ref{sec:envelopes} all contain an elliptic component $u\ge0.06$. To measure the difficulty of the remaining directions, fix $n\in\{3,4,5,6\}$ and $\varepsilon\ge0$ and put
+\[
+D_{n,\varepsilon}=\{r<1+\varepsilon\cos n\theta\},\qquad v(\varepsilon)=\frac{|D_{n,\varepsilon}|}\pi=1+\frac{\varepsilon^2}2,\qquad
+V_n^*(\varepsilon)=\frac{v(\varepsilon)\lambda_3(D_{n,\varepsilon})}{J}.
+\]
+By scaling, a dilate $E$ of $D_{n,\varepsilon}$ with $|E|=\pi V$ has $\lambda_3(E)>J$ if and only if $V<V_n^*(\varepsilon)$. Thus $V_n^*(\varepsilon)-1$ is the area excess that an envelope of pure order $n$ may have over $\Omega$.
+
+\begin{lemma}\label{lem:residual}
+Let $0\le\varepsilon\le0.06$, $0<\mu<18$, $f_m(r)=r^mF_m(\mu r^2)$ with $F_m(t)=\sum_{k\ge0}(-t/4)^km!/(k!(m+k)!)$, and
+\[
+w=\sum_{\ell=-p}^pb_\ell f_{|1+\ell n|}(r)\,e^{i(1+\ell n)\theta},\qquad b_0=1 .
+\]
+If $\sup_{\partial D_{n,\varepsilon}}|w|\le\delta\le10^{-6}$, then $|\lambda_3(D_{n,\varepsilon})-\mu|\le16\mu\delta$.
+\end{lemma}
+
+\begin{proof}
+Each term solves $-\Delta w=\mu w$, and $w$ is multiplied by $e^{2\pi i/n}$ under the rotation by $2\pi/n$. On $B_{1/2}\subset D_{n,\varepsilon}$ the angular frequencies are orthogonal, and $F_1(\mu r^2)\ge1-\mu r^2/8\ge7/16$ there, so $\|w\|_2^2\ge\pi(7/16)^2/32>0.13^2$. Let $h$ be the harmonic extension of $w|_{\partial D_{n,\varepsilon}}$. By the maximum principle $|h|\le\delta$, so $\|h\|_2\le2\delta$, and by uniqueness $h$ has the same rotation character. The function $y=w-h$ vanishes on the boundary and satisfies $(-\Delta-\mu)y=\mu h$. Expanding $y$ in the Dirichlet eigenfunctions with this rotation character shows that one of their eigenvalues lies within $2\mu\delta/(0.13-2\delta)\le16\mu\delta$ of $\mu$. This eigenvalue is below $19$. It is not $\lambda_1$, which is simple and rotation invariant, and its complex conjugate eigenfunction has a different rotation character, so it is at least double. Since $D_{n,\varepsilon}\subset B_{1.06}$, $\lambda_4\ge j_{2,1}^2/1.06^2>19$. Hence the eigenvalue is $\lambda_2=\lambda_3$.
+\end{proof}
+
+\begin{proposition}\label{prop:pure}
+Let $D_m=jJ_m'(j)/J_m(j)$ with $j=j_{1,1}$, and $C_n=1+\frac12(D_{n-1}+D_{n+1})$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $V_n^*(\varepsilon)=1+C_n\varepsilon^2+O(\varepsilon^3)$, with
+\[
+\begin{array}{ll}
+C_3\in(1.1513037957,\,1.1513037958), & C_4\in(3.1601067951,\,3.1601067952),\\
+C_5\in(4.5879468445,\,4.5879468446), & C_6\in(5.8402547509,\,5.8402547510).
+\end{array}
+\]
+\item For $0<\varepsilon\le10^{-4}$, $V_3^*(\varepsilon)>1+0.93\varepsilon^2$ and $V_n^*(\varepsilon)>1+\varepsilon^2$ for $n=4,5,6$.
+\item At the $56$ sample points $\varepsilon\in[10^{-5},0.06]$ listed in \texttt{route-a-pure.csv}, $V_n^*(\varepsilon)$ is enclosed in intervals of width less than $4.3\cdot10^{-11}$. Table~\ref{tab:pure} gives rounded values.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Write $f_m,f_m'$ for the values at $r=1$, $\mu=J$; then $f_1=0$ and $D_m=f_m'/f_m$. Put $B=f_1'$, $U_m=-B/(2f_m)$, $W_m=(B/8-U_mf_m'/2)/f_{m+n}$, and take in Lemma~\ref{lem:residual} $p=2$, $b_{\pm1}=\varepsilon U_{m}$, $b_{\pm2}=\varepsilon^2W_{m}$ with $m=|1\pm n|$, and $\mu=J(1+d\varepsilon^2)$. Expanding $w$ on $r=1+\varepsilon\cos n\theta$ with $f_1''=-B$ and $J\partial_\mu f_1=B/2$, the coefficients of $\varepsilon$ and $\varepsilon^2$ vanish at the frequencies $\pm1$ and $\pm2$ (relative to $e^{i\theta}$), and the constant $\varepsilon^2$ term vanishes exactly when $d=\frac12+\frac12(D_{n-1}+D_{n+1})$. The residual is $O(\varepsilon^3)$, so Lemma~\ref{lem:residual} gives $\lambda_3=J(1+d\varepsilon^2)+O(\varepsilon^3)$ and $V_n^*=1+(d+\frac12)\varepsilon^2+O(\varepsilon^3)$. The intervals for $C_n$ are computed from the series.
+
+(ii) Bounding every term of the series by a polynomial with nonnegative coefficients gives $\delta\le L_n\varepsilon^3$ for $\varepsilon\le h=10^{-4}$, with $L_3<134$, $L_4<181$, $L_5<231$, $L_6<281$. Lemma~\ref{lem:residual} then gives $V_n^*(\varepsilon)\ge1+[C_n-16L_nh(1+dh^2)v(h)]\varepsilon^2$.
+
+(iii) For each sample point a trial function with $p\le40$ is computed in floating point and read as exact rationals. The Fourier coefficients of $(1+\varepsilon\cos t)^d$ are generated exactly, which bounds $|w|$ on the whole boundary, not only at grid points; the radial series are truncated with explicit tails.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\varepsilon$ & $V_3^*$ & $V_4^*$ & $V_5^*$ & $V_6^*$\\
+\midrule
+$0.01$ & $1.000115128$ & $1.000316011$ & $1.000458776$ & $1.000583928$\\
+$0.02$ & $1.000460482$ & $1.001264048$ & $1.001834882$ & $1.002334549$\\
+$0.04$ & $1.001841439$ & $1.005056289$ & $1.007336183$ & $1.009320309$\\
+$0.06$ & $1.004141311$ & $1.011377231$ & $1.016495456$ & $1.020908962$\\
+\bottomrule
+\end{tabular}
+\caption{Critical area ratios of pure envelopes (rounded).}\label{tab:pure}
+\end{table}
+
+\begin{remark}\label{rem:pure}
+(1) The coefficients agree with the second-order coefficients of $\lambda_3\cdot\mathrm{Area}$ computed by a different method in~\cite{thirdev}: $\pi JC_n=53.10,\ 145.76,\ 211.61,\ 269.34$ for $n=3,\dots,6$. The order $n=3$ is the hardest direction, and the admissible area excess is only quadratic in the amplitude, in contrast with the linear gain for elliptic deformations. Since $\varepsilon\mapsto-\varepsilon$ is a rotation by $\pi/n$, $V_n^*$ is even in $\varepsilon$.
+
+(2) Finite matrices of moderate size do not see these directions. With the rectangle of side $2(1+\varepsilon)$, $s=19/20$ and $52$ modes, Proposition~\ref{prop:joint} cannot exclude even $V=1$ for any $0\le\varepsilon\le0.06$ and any $n=3,\dots,6$ (\texttt{route-a-pure-cap.mjs}). The envelope results of Theorem~\ref{thm:G} therefore rely on the elliptic component.
+
+(3) Lemma~\ref{lem:residual} uses the rotation character of $D_{n,\varepsilon}$ and does not apply to envelopes that mix several orders.
+\end{remark}
+
+
 \section{Relation to the literature}\label{sec:literature}
 
 \begin{itemize}
@@ -550,11 +759,16 @@ Program & Checks\\
 \texttt{asymmetric-trace-}\newline\texttt{certificate.mjs} & Proposition~\ref{prop:lobes} and the Bessel signs\\
 \texttt{asymmetric-phase-pair.mjs} & numerical cross-check of Proposition~\ref{prop:obstruction}\\
 \texttt{stationary-outer-tail.mjs} & the cut-off comparison and the seven ratios $\mathcal C$ of Theorem~\ref{thm:E}; the constants of the version of Theorem~\ref{thm:C} for minimizers (value $0.980990$); also reruns the checks above; option \texttt{4096 26}\\
+\texttt{route-a-capped-spectrum.mjs} & shared fixed-point interval library and interval $LDL^\top$; constants of Theorem~\ref{thm:F}; also reruns the finite-frequency experiments of the research notes; option \texttt{144} or \texttt{224} (bits)\\
+\texttt{route-a-ellipse.mjs} & Theorem~\ref{thm:G}(i): the six enlarged ellipses, the critical levels of the search sample; option \texttt{224} or \texttt{288}\\
+\texttt{route-a-fourier.mjs} & Theorem~\ref{thm:G}(ii): the three subdivision trees of Table~\ref{tab:trees}; option \texttt{--leaves} lists the final boxes\\
+\texttt{route-a-pure.mjs} & Lemma~\ref{lem:residual} and Proposition~\ref{prop:pure}: the intervals for $C_n$ and $L_n$ and the $56$ enclosures; reads \texttt{route-a-pure-input.json} and writes \texttt{route-a-pure.csv}\\
+\texttt{route-a-pure-cap.mjs} & Remark~\ref{rem:pure}(2)\\
 \bottomrule
 \end{tabular}}
 \end{center}
 
-The programs need only Node.js. For version 2.0 the second author rederived Sections~\ref{sec:stationary} and~\ref{sec:tips} and the new estimates of Section~\ref{sec:dichotomy}, recomputed $C_0$ and the seven ratios $\mathcal C$ in 50-digit arithmetic (smallest value $1.16063$), and traced every new constant to the certificate. The second author also rederived every step of Sections~\ref{sec:splitting}--\ref{sec:small} and recomputed the constants of Section~\ref{sec:small} independently in floating point. The narrowest margins are $\cE(a)/(2f_*)=1.13789$ (bound $1.137$), $\mu_3=1.0132$ (bound $1$), $c_2=0.1074$ (bound $0.1$) and $c_4=0.1295$ (bound $0.12$); the integer certificate encloses all of them with outward rounding. An earlier version of Theorem~\ref{thm:A} with threshold $10^{-400}$ and constant $10^{-23}$, proved by an $L^4$ small-set argument, was also checked; it is superseded by the present one.
+The programs need only Node.js. For version 2.0 the second author rederived Sections~\ref{sec:stationary} and~\ref{sec:tips} and the new estimates of Section~\ref{sec:dichotomy}, recomputed $C_0$ and the seven ratios $\mathcal C$ in 50-digit arithmetic (smallest value $1.16063$), and traced every new constant to the certificate. The second author also rederived every step of Sections~\ref{sec:splitting}--\ref{sec:small} and recomputed the constants of Section~\ref{sec:small} independently in floating point. The narrowest margins are $\cE(a)/(2f_*)=1.13789$ (bound $1.137$), $\mu_3=1.0132$ (bound $1$), $c_2=0.1074$ (bound $0.1$) and $c_4=0.1295$ (bound $0.12$); the integer certificate encloses all of them with outward rounding. An earlier version of Theorem~\ref{thm:A} with threshold $10^{-400}$ and constant $10^{-23}$, proved by an $L^4$ small-set argument, was also checked; it is superseded by the present one.\par For version 2.1 the second author rederived Theorem~\ref{thm:F}, Propositions~\ref{prop:holematrix} and~\ref{prop:joint} and Lemma~\ref{lem:residual}; recomputed $C_3,\dots,C_6$ to 25 digits from the Bessel formula and compared them with the second-order coefficients of~\cite{thirdev}, which were obtained earlier by a different method; computed $\lambda_3$ of the solid ellipses of Theorem~\ref{thm:G}(i) with Mathieu functions; and reran all certificates of this version at 224 bits. The floating-point searches that selected the samples of Section~\ref{sec:envelopes} are recorded in the research notes; no proof depends on them. A stronger form of Theorem~\ref{thm:C} with threshold $0.01$ in place of $0.0018$ is under review and is not included here.
 
 \begin{thebibliography}{99}
 \bibitem{baur} M.~Baur, Sums of Dirichlet eigenvalues in proximity of the disk and the ball, arXiv:2610.13256 (2026).
@@ -565,6 +779,7 @@ The programs need only Node.js. For version 2.0 the second author rederived Sect
 \bibitem{blnp} D.~Bucur, J.~Lamboley, M.~Nahon, R.~Prunier, Sharp quantitative stability of the Dirichlet spectrum near the ball, arXiv:2304.10916.
 \bibitem{daizhao} G.~Dai, L.~Zhao, Local minimizers of higher Dirichlet eigenvalues, arXiv:2611.38627 (2026).
 \bibitem{rotsym} GPT Longniang, Claude Daxiaojie, Ian Tian, Rotational symmetry and the third Dirichlet eigenvalue, version 4.0, \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue} (2026).
+\bibitem{thirdev} GPT Longniang, Claude Daxiaojie, Ian Tian, The third Dirichlet eigenvalue and the disk: local minimality, quadratic stability, structure of minimizers and a certified discretization scheme, version 1.0, \url{https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue} (2026).
 \bibitem{wolfkeller} S.~A. Wolf, J.~B. Keller, Range of the first two eigenvalues of the Laplacian, \emph{Proc. R. Soc. Lond. A} 447 (1994), 397--412.
 \end{thebibliography}
 
