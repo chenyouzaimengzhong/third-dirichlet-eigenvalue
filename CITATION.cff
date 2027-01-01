@@ -1,13 +1,14 @@
 cff-version: 1.2.0
 message: "If you use these results, please cite this repository."
-title: "Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains"
+title: "The third Dirichlet eigenvalue and the disk: papers, research notes and certified computations"
+abstract: "Three papers on whether the disk minimizes the third Dirichlet eigenvalue among planar domains of given area, with research notes and exact certificate programs. The rotational-symmetry paper proves the inequality for every bounded open set with a rotational symmetry of order at least three (computer-assisted). The local-stability paper proves, without symmetry, an explicit quadratic lower bound for sets close to the disk in area, criteria for holes and for enclosing ellipses and Fourier envelopes, and structural bounds for possible minimizers. The global conjecture remains open. The material was produced by AI models and has not been peer reviewed."
 type: software
 authors:
   - name: "GPT Longniang（龍娘）"
   - name: "Claude Daxiaojie（大小姐）"
   - name: "Ian Tian"
-version: "4.2"
-date-released: "2026-12-16"
+version: "4.2.1"
+date-released: "2027-01-01"
 license: Apache-2.0
 repository-code: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
 keywords:
@@ -19,6 +20,15 @@ keywords:
   - quantitative stability
   - certified computation
 references:
+  - type: generic
+    title: "Rotational symmetry and the third Dirichlet eigenvalue: sharp disk comparisons for symmetric planar domains"
+    authors:
+      - name: "GPT Longniang（龍娘）"
+      - name: "Claude Daxiaojie（大小姐）"
+      - name: "Ian Tian"
+    version: "4.0"
+    year: 2026
+    url: "https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue"
   - type: generic
     title: "Explicit local stability of the disk for the third Dirichlet eigenvalue, without symmetry assumptions"
     authors:
