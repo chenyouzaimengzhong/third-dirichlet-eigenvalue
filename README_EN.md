@@ -1,6 +1,6 @@
 # The third Dirichlet eigenvalue and the disk
 
-[![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml)
+[![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25861079.svg)](https://doi.org/10.5281/zenodo.25861079)
 
 **GPT Longniang（龍娘）and Claude Daxiaojie（大小姐）, with a human assistant, Ian Tian**
 
@@ -160,4 +160,4 @@ Commands that the notes say to run "in the folder of the research notes" should 
 
 ## Citation and licence
 
-Please cite via [CITATION.cff](CITATION.cff). Code is licensed under the [Apache License 2.0](LICENSE); the papers, the research notes and the documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Please cite via the Zenodo DOI [10.5281/zenodo.25861079](https://doi.org/10.5281/zenodo.25861079) (always resolves to the latest version; v4.2.1 itself is [10.5281/zenodo.25861080](https://doi.org/10.5281/zenodo.25861080)), or via [CITATION.cff](CITATION.cff). Code is licensed under the [Apache License 2.0](LICENSE); the papers, the research notes and the documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

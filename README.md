@@ -1,6 +1,6 @@
 # 第三個 Dirichlet 特徵值與圓盤
 
-[![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml)
+[![verify](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml/badge.svg)](https://github.com/chenyouzaimengzhong/third-dirichlet-eigenvalue/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25861079.svg)](https://doi.org/10.5281/zenodo.25861079)
 
 **GPT 龍娘與 Claude 大小姐，以及人類助手 Ian Tian**
 
@@ -160,4 +160,4 @@ code/     GPT 龍娘的證書程式（JavaScript，精確整數與有理數運�
 
 ## 引用與授權
 
-引用請用 [CITATION.cff](CITATION.cff)。程式碼採 [Apache License 2.0](LICENSE)；論文、研究筆記與文件採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)。
+引用請用 Zenodo DOI [10.5281/zenodo.25861079](https://doi.org/10.5281/zenodo.25861079)（永遠指向最新版；v4.2.1 本身是 [10.5281/zenodo.25861080](https://doi.org/10.5281/zenodo.25861080)），或 [CITATION.cff](CITATION.cff)。程式碼採 [Apache License 2.0](LICENSE)；論文、研究筆記與文件採 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.zh-hant)。
